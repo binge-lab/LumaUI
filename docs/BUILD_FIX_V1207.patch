@@ -1,0 +1,72 @@
+--- a/LumaUI/include/LumaUI/UI/FloatPanel.h
++++ b/LumaUI/include/LumaUI/UI/FloatPanel.h
+@@ -166,7 +166,7 @@
+         void BeginAutoHideTransition(bool reveal, unsigned long long now);
+         void AdvanceAutoHideTransition(unsigned long long now);
+         // Called once per existing Window master tick, not from synthetic MouseMove.
+-        void TickAutoHide(unsigned long long now, bool near, bool protectedInput, bool paused);
++        void TickAutoHide(unsigned long long now, bool pointerNearPanel, bool protectedInput, bool paused);
+ 
+         bool m_autoHide = false;
+         unsigned int m_autoHideDelay = 800;
+--- a/LumaUI/src/FloatPanel.cpp
++++ b/LumaUI/src/FloatPanel.cpp
+@@ -961,7 +961,7 @@
+         }
+     }
+ 
+-    void FloatPanel::TickAutoHide(unsigned long long now, bool near, bool protectedInput, bool paused)
++    void FloatPanel::TickAutoHide(unsigned long long now, bool pointerNearPanel, bool protectedInput, bool paused)
+     {
+         if (!AutoHideEffective())
+         {
+@@ -985,7 +985,7 @@
+             return;
+         }
+         AdvanceAutoHideTransition(now);
+-        if (near)
++        if (pointerNearPanel)
+         {
+             m_hideDue = 0;
+             if (m_autoHideState == FloatPanelAutoHideState::Collapsing)
+--- a/LumaUI/src/WindowFloatPanels.cpp
++++ b/LumaUI/src/WindowFloatPanels.cpp
+@@ -138,17 +138,18 @@
+             FloatPanel* panel = FloatPanelAt(i);
+             const bool protectedInput = Inside(m_focused, panel) || Inside(m_captured, panel) ||
+                                         (m_popup && Inside(m_popupOwner, panel));
+-            bool near = false;
++            bool pointerNearPanel = false;
+             if (overHost && !m_popup && !paused)
+             {
+                 if (panel->IsAutoHidden())
+-                    near = hoveredPanel == panel && panel->AutoHideActivationRect().Contains(point);
++                    pointerNearPanel = hoveredPanel == panel && panel->AutoHideActivationRect().Contains(point);
+                 else
+-                    near = (!hoveredPanel || hoveredPanel == panel) && panel->AutoHideKeepOpenRect().Contains(point);
++                    pointerNearPanel = (!hoveredPanel || hoveredPanel == panel) &&
++                                       panel->AutoHideKeepOpenRect().Contains(point);
+             }
+             const FloatPanelAutoHideState before = panel->AutoHideState();
+-            panel->TickAutoHide(now, near, protectedInput, paused);
+-            if (near && before == FloatPanelAutoHideState::Hidden &&
++            panel->TickAutoHide(now, pointerNearPanel, protectedInput, paused);
++            if (pointerNearPanel && before == FloatPanelAutoHideState::Hidden &&
+                 panel->AutoHideState() != FloatPanelAutoHideState::Hidden)
+                 raise = panel;
+         }
+--- a/LumaUI/src/PopupMenuView.cpp
++++ b/LumaUI/src/PopupMenuView.cpp
+@@ -689,12 +689,6 @@
+ 
+     void PopupMenuView::OnRender(RenderContext& context)
+     {
+-        const Color surface = ResolveThemeColor(ThemeColorRole::Surface, Color::FromRgb(15, 23, 42));
+-        const Color hover = ResolveThemeColor(ThemeColorRole::SurfaceHover, Color::FromRgb(51, 65, 85));
+-        const Color border = ResolveThemeColor(ThemeColorRole::Border, Color::FromRgb(51, 65, 85));
+-        const Color text = ResolveThemeColor(ThemeColorRole::Text, Color::FromRgb(226, 232, 240));
+-        const Color muted = ResolveThemeColor(ThemeColorRole::MutedText, Color::FromRgb(100, 116, 139));
+-        const Color accent = ResolveThemeColor(ThemeColorRole::Accent, Color::FromRgb(124, 58, 237));
+         for (int level = 0; level < m_openDepth; ++level)
+         {
+             const PopupMenu* menu = m_levels[level];

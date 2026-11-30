@@ -1,0 +1,48 @@
+LumaSln v1.19.4 - verification record (2026-10-11)
+Baseline: LumaSln_v1193_2026_10_11.zip
+
+Executed in the Linux container with a portable C++17 compiler:
+
+1. python Tests/TabHeaderRegression/run.py
+PASS: 260 assertions against actual TabItem/TabControl methods (mock Window/base/render environment).
+
+2. python Tests/InteractionRegression/run.py
+PASS: 372 interaction assertions (actual Splitter/Tab/cursor/navigation; mocked OS/layout/TreeView).
+
+3. python Tests/ListViewRegression/run.py --sanitize
+PASS: 2894 ListView assertions (production model/geometry/input/scroll; mocked OS/render host).
+
+   The ListView suite also performs syntax-only checks of Property.cpp and
+   extracted ComboBox, TextBox Suggestions and Breadcrumb migration methods.
+   AddressSanitizer / UndefinedBehaviorSanitizer were enabled for this run.
+
+4. python Tests/validate_v1194.py
+PASS: 497 source/config/XAML/resource checks; 4 projects; 38 gallery pages.
+Embedded encrypted XAML matches disk; no active ListBox; Release policy retained.
+This validates source packaging, not Windows compilation or runtime behavior.
+
+Logical assertion total across the three independent C++ suites: 3,526.
+Separate structural/source/config/XAML/resource checks: 497.
+Repeated runs are not added to these totals.
+
+The actual new ListView.cpp, production scroll model and cursor implementation
+are compiled, but OS, rendering and portions of the Window/base-control host
+are mocked. Million-item tests are source/model/geometry tests, not Windows
+GUI performance measurements. No Windows SDK/MSBuild/RC build, PE link, HWND
+runtime, IME, real UI Automation or Direct2D/GPU rendering acceptance test was
+executed. A clean VS2022 build and Windows UI verification remain necessary.
+
+ListBox.h and ListBox.cpp are removed. The production sources, all active XAML
+and project/filter entries have no ListBox class/factory/consumer references.
+The root-layout encrypted ZIP matches disk MainWindow.xaml byte for byte.
+
+Recommended Windows acceptance:
+- Clean + Rebuild the root solution in Release|x64, then Release|Win32 if used.
+- Test all five ListView modes plus SingleColumn; sort/group each direction.
+- Scroll 100,000 grouped rows, jump to final group, verify pinned-header clicks.
+- Custom-height/mark/drag/load-more demos: check release, cancel and boundaries.
+- ComboBox: single acceptance, editable input/IME/arrows, multi-select tags/marks.
+- TextBox Suggestions: typing, arrows, Enter, click acceptance and retained caret.
+- Breadcrumb folders: keyboard and mouse navigation, dismissal and focus return.
+- Confirm no root ListBox page, and 38 gallery pages synchronize with the tree.
+- Recheck Tab static icons, hover/actions, Splitter drag/cancel and cursors.

@@ -1,0 +1,22 @@
+LumaSln v1.19.3 - validation record
+
+Portable executable regression tests:
+PASS: 260 assertions against actual TabItem/TabControl methods (mock Window/base/render environment).
+PASS: 378 interaction assertions (actual Splitter/Tab/cursor/navigation; mocked OS/layout/TreeView).
+Total: 638 assertions.
+
+Syntax-only: whole Cursor.cpp and GalleryNavigation.cpp compile as C++17 against test-only Windows SDK declarations.
+
+PASS: parsed 12 project/filter/XAML XML files.
+PASS: 4 projects: all compile/header/resource/reference paths exist; build settings unchanged from v1.19.2.
+PASS: root solution includes LumaDemo; GalleryNavigation.cpp/.h and LumaDemo.rc each appear once.
+PASS: XAML has 65 unique named controls; 39 gallery pages covered once by 7 categories; sidebar is outside Tabs.
+PASS: DemoResources.zip: 2 STORE entries decrypt and pass CRC validation.
+PASS: MainWindowPackage.zip: 3 STORE entries decrypt and pass CRC validation.
+PASS: RC IDs 201/202/203 map to embedded assets, raw XAML and root ZIP; packaged XAML matches disk exactly.
+PASS: added production code contains no std::, template definitions or SetTimer calls.
+PASS: git diff --check.
+
+Scope limitations: Windows SDK/MSBuild compile/link was not run. OS message dispatch, layout host, TreeView internals and painting are mocked in portable tests. No native Windows/Direct2D rendering or mouse-capture UI test was run.
+Run Clean Solution -> Rebuild Solution -> Release | x64 in VS2022. The new UIElement virtual method requires rebuilding all consumers; do not mix old object/library files.
+Manual scenarios are documented in SPLITTER_NAVIGATION_V1193.md.

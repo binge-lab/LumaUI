@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window Title="LumaUI v1.0.0" Width="960" Height="600" Back="#0B1020">
+    <StackPanel Orientation="Vertical" Spacing="16" Back="#10172A" Margin="48">
+        <TextBlock Text="LumaUI" FontSize="42" Foreground="#FFFFFF" Height="72" />
+        <TextBlock Text="Lightweight native Windows UI with color." FontSize="18" Foreground="#A7B0C8" Height="48" />
+        <Button Name="helloButton" Text="Glow with Luma" Width="220" Height="52" Back="#7C3AED" Foreground="#FFFFFF" CornerRadius="14" Padding="16,8,16,8" />
+        <Button Text="Direct2D + DirectWrite" Width="260" Height="52" Back="#06B6D4" Foreground="#07131A" CornerRadius="14" Padding="16,8,16,8" />
+    </StackPanel>
+</Window>

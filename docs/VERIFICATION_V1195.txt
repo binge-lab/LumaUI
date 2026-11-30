@@ -1,0 +1,34 @@
+LumaSln v1.19.5 verification (2026-10-12)
+
+Actual completed runs:
+- Tests/ControlSplitRegression/run.py: 20 standalone public headers and 23 real source files passed portable C++17 syntax checks.
+- Tests/TabHeaderRegression/run.py: PASS 260 assertions.
+- Tests/InteractionRegression/run.py: PASS 378 assertions (39 root gallery pages).
+- Tests/ListViewRegression/run.py --sanitize: PASS 2894 assertions; no ASan/UBSan finding in this run.
+- Tests/TextBlockRegression/run.py --sanitize: PASS 1092 assertions; no ASan/UBSan finding in this run.
+- Tests/validate_v1195.py: PASS 834 packaging/config/resource assertions.
+- Examples/LumaDemo/TextBlockDemo.cpp: portable C++17 syntax check passed.
+
+Refactor comparison against the supplied v1.19.4 archive:
+- 286 CommonControls.cpp member definitions: none missing; no normalized body changes.
+- 26 original Cursor.cpp member definitions: none missing; no normalized body changes.
+- 42 original Button.cpp/FloatButton member definitions: none missing; no normalized body changes.
+
+Resources:
+- 4 .vcxproj files parsed and their declared files checked.
+- Release /MT, /GS-, /sdl-, application /NXCOMPAT:NO retained.
+- MainWindowPackage.zip uses STORE entries plus the existing ZipCrypto password.
+- MainWindow.xaml bytes are identical on disk, in MainPackageInput and in the encrypted resource ZIP.
+- Wrong resource ZIP password is rejected.
+
+Limitations:
+These tests compile real selected framework implementations using explicitly mocked
+Win32, text-metrics and rendering/Window services. They do not constitute Windows SDK
+compilation, MSBuild linking, real XmlLite/RC startup tests, screenshot validation,
+GPU/DirectWrite execution, native DPI interaction or performance benchmarking.
+ASan/UBSan results apply to the tested portable code paths, not the untested platform.
+
+Release acceptance on Windows still required:
+Clean + Rebuild (both Win32/x64 and Debug/Release where used); launch all four layout
+sources; exercise TextBlock actions/close/reset, Tab navigation and themes; rerun the
+existing Tabs, Splitter, ListView and navigation-tree demo interactions.

@@ -1,0 +1,47 @@
+LumaSln v1.19.8 validation report
+Source baseline: LumaSln_v1197_2026_10_13.zip
+Baseline SHA256: 4ccf27adf9b4bce04df0117261113509de066d019eb146dc5446c5d10d23115a
+
+Executed portable checks (actual production logic; Win32/render/clipboard/host test doubles):
+
+[masked] returncode=0
+PASS: 3164 masked-input model assertions
+PASS: 174 production masked TextBox assertions; OS/render doubles
+
+[validator] returncode=0
+PASS: 361 production validator assertions
+PASS: 4356 generated oracle cases
+
+[legacy_editor] returncode=0
+PASS: 70 Demo format scenarios through TextBox
+PASS: 133 production TextBox editor assertions (OS/render doubles)
+
+[listview] returncode=0
+PASS: 2894 ListView assertions (production model/geometry/input/scroll; mocked OS/render host).
+
+[tab] returncode=0
+PASS: 260 assertions against actual TabItem/TabControl methods (mock Window/base/render environment).
+
+[interaction] returncode=0
+PASS: 378 interaction assertions (actual Splitter/Tab/cursor/navigation; mocked OS/layout/TreeView).
+
+[textblock] returncode=0
+PASS: 1092 TextBlock Alert assertions (production TextBlock/Control/Button/Measure/Arrange/Render; mocked OS, text metrics and drawing).
+
+[popover] returncode=0
+PASS: 1116 Popover/Popconfirm + parent layout assertions (real controls/layout/popup lifecycle; mocked OS/text/drawing).
+
+[split_syntax] returncode=0
+PASS: 20 standalone public headers and 24 real split translation units; test SDK, not Windows compilation/link.
+
+[packaging]
+PASS: 1417 source/config/XAML/resource checks; 4 projects; 39 gallery pages; 9 live masks and 36 validation examples.
+Encrypted layout equals disk; Release policy and separate class files retained.
+This validates packaging, not Windows SDK/MSBuild or runtime GUI behavior.
+
+Masked model and production masked editor: AddressSanitizer + UndefinedBehaviorSanitizer enabled.
+Validator and ValidationOnly compatibility editor: AddressSanitizer + UndefinedBehaviorSanitizer enabled.
+Other suites above were run without sanitizer in this turn.
+MaskedInputDemo.cpp also passed independent C++17 syntax checking with test SDK declarations.
+No Windows SDK/MSBuild build/link, native clipboard/IME, or real Windows GUI run was performed.
+No FPS/performance benchmark or screenshot certification is claimed.

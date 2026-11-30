@@ -1,0 +1,1927 @@
+v1.20.25 - 2026-11-14 - Windows SDK caption macro compatibility fix
+- Rename the new caption state queries to IsWindowMinimized and IsWindowMaximized, avoiding windowsx.h IsMinimized/IsMaximized macro expansion.
+- Update runtime calls, Demo, public API index and usage examples; preserve the Win32 macros for application code.
+- Add macro-before-header and macro-after-header regression checks with the actual public header and production methods, plus a pre-fix negative control.
+- Repeat Caption behavior regression with both macros active and check the complete Demo translation unit with strict diagnostics.
+- Keep Visual Studio project output/link dependencies and all caption/Glass/Splitter behavior unchanged. Native Windows SDK/MSBuild/GUI NOT RUN here.
+- See docs/WINDOWS_MACRO_FIX_V12025.md for migration, cause, executed checks and the dependent LumaUI.lib linker error.
+
+v1.20.24 - 2026-11-14 - Application-defined Window caption
+- Add an owned Window.Caption visual root and C++ SetCaptionContent/CaptionContent, sharing normal layout, input, focus, bindings, theme and automation.
+- Add CaptionHitTest Auto/Drag/Client and native nonclient drag/resize hit routing while preserving client control capture and hover.
+- Expose Minimize, Maximize, Restore, window-state queries, native system-menu helpers and a CaptionChanged callback for title/state synchronization.
+- Demo uses a left system-menu icon, a truly centered title, and separate About, Minimize, Restore and Maximize buttons; About opens a LumaUI FloatPanel Dialog.
+- Support Caption property slots and hit-test properties in XAML and Designer; reject conflicting, duplicate or malformed slots.
+- Retain release-only Splitter preview and event-only automatic Glass refresh. No new timer, thread, LumaUI popup HWND or Duilib runtime dependency.
+- See docs/CUSTOM_CAPTION_V12024.md and docs/VERIFICATION_V12024.md for behavior and executed checks. Native Windows SDK/MSBuild/GUI NOT RUN here.
+
+v1.20.23 - 2026-11-13 - Focus, current-row, Tab hover, event-driven glass and Splitter preview
+- Draw Classic Radio focus and explicit FocusBackColor on its circular indicator; retain Block segmented-button presentation.
+- Add a theme-aware dashed outline to the caret row in TextBox/Edit code mode and the shared standalone CodeEditor view.
+- Treat left Tab icons as part of the header body for continuous hover/pressed feedback and selection, preserving separate right-side action hit regions.
+- Remove Glass environment hooks/fingerprints: automatic capture follows initial enable, actual Window geometry changes and activation; explicit API refresh remains one-shot.
+- Default Splitter to dashed Lazy preview; commit pane sizes only on left-button release. The 2026-11-13 revision removes the initial 100 ms idle commit and drag timer registration; explicit Lazy=false retains live resizing.
+- Keep document offsets, folding, selection and text unchanged by these visual updates.
+- Update Radio and Input -> Code demo checks, synchronize embedded XAML and retain the existing Application Master Timer.
+- See docs/FOCUS_CURRENT_LINE_V12023.md and docs/VERIFICATION_V12023.md for behavior and actually executed checks. Native Windows SDK/MSBuild/GUI NOT RUN here.
+
+v1.20.22 - 2026-11-12 - Edit code mode and indicator focus
+- Add opt-in TextBox/Edit code mode and a public windowless CodeEditor for C, C++, JavaScript, HTML, CSS and Python (with XML retained).
+- Add lexical highlighting, line numbers, document-offset folding, indentation guides, editing/clipboard/IME routes and bounded undo/redo.
+- Conservative formatting reindents existing lines while preserving protected literals, comments, macro continuations, JS line breaks and HTML mixed/raw content; it is not a full AST formatter.
+- Register C++/XAML/PropertyEngine and Designer properties, and add Input -> Code Demo with six samples and format/fold/history controls.
+- Draw CheckBox focus on the checkbox indicator and ToggleSwitch focus on its track; long labels no longer enlarge either focus frame.
+- Keep ARGB Back alpha isolated from text/icons/borders, use the existing Application Master Timer and add no native Edit HWND or external runtime dependency.
+- Include real core/editor/focus portable regressions and new native smoke assertions. Windows SDK/MSBuild and Windows GUI tests NOT RUN here.
+- See docs/CODE_EDITING_V12022.md and docs/VERIFICATION_V12022.md for usage and exact validation boundaries.
+
+v1.20.21 - 2026-11-03 - Designer FloatPanel placement targets
+- PlacementTarget uses a real target-picker ComboBox, including unnamed visual hosts with atomic Name assignment; None clears the reference and legacy alias.
+- FloatPanel tree middle-row drops set the placement association, not visual parenthood. New panels can attach to the selection or the control under a canvas drop.
+- Selecting a panel or its child reveals the placement host's Tab/Collapse in the design copy; the selected panel outlines its placement region.
+- Source, tree and preview commit atomically with existing history/serialization. Invalid targets and stale queued edits are rejected; unresolved references are preserved, not replaced silently.
+- DesignerSample includes Fixed tools over a multiline editor and a Free panel confined to a separate region.
+- Framework/LumaKit/LumaDemo production code and resources remain byte-identical to v1.20.20; no new timer or runtime API.
+- Portable tests and declaration-level syntax checks executed; native Windows SDK/MSBuild and GUI NOT RUN.
+
+v1.20.20 - 2026-11-03 - LumaUI-hosted Designer shell
+- Replace visible native BUTTON/tree/list/editor HWNDs with LumaUI MenuBar/PopupMenu, TreeView, ListView+TextBox/ComboBox, and windowless authoring Controls.
+- Use three real Splitters for the five workspace panes/four dividers; detach/restore XAML pane (F8/menu/header close) without losing editor history or creating timers.
+- Toolbox categories/items and source tree nodes use the existing semantic SVG icon catalog.
+- Render the hidden isolated design document into the host D2D target; no child HWND sits over menus. Keep original source/runtime preview separate.
+- Keep source-authoritative drag/drop/property/history transactions; serial-guard delayed property commits.
+- Opt-in captured drag cursor and TreeView geometry helpers; remove manual DesignerWorkspace from production (legacy regression only).
+- Update native smoke source to windowless surface. Native Windows SDK/MSBuild/GUI NOT RUN here.
+
+v1.20.19 - 2026-11-02 - Designer workspace and custom XAML source editor
+- Five working panes now use four adjustable splitters, including the outline/property boundary; constraints, cancellation and double-click reset are included.
+- Outline nodes can be reparented directly inside the tree or inserted before/after a sibling. Candidate XAML and runtime preview validate before commit; selection/Tab activation/source/history stay synchronized.
+- Replace the system source EDIT with DesignerCodeEditor (Direct2D/DirectWrite): syntax tokens, line numbers, fold maps, colored dotted XML nesting guides, editing/clipboard/IME routes and bounded history.
+- Add conservative four-space formatting, preserving mixed content, xml:space, attribute values, bindings, entities, comments and CDATA.
+- No new Win32 timer, no STL/templates, no LumaUI/LumaKit production-runtime changes, no LumaDemo/resource changes. Native Windows build and GUI tests NOT RUN here.
+
+v1.20.18 - 2026-11-01 - LumaDesigner visual authoring
+- Upgrade the existing Designer project with categorized toolbox, embedded real LumaUI design Window, source outline and grouped editable properties.
+- Add source-span-preserving XML edits, constrained container drops, Canvas movement, resize commit, rename/reference updates and 64-entry/32MiB undo-redo.
+- Preserve file/ZIP workflow and standalone runtime preview; reject invalid candidates before replacing the design tree.
+- Add a mixed Canvas/Grid/Tab sample, portable model/syntax regression and native catalog/child-window smoke coverage. Native Windows build/GUI NOT RUN here.
+- No LumaUI runtime behavior changes; version branding and embedded Demo layout synchronized.
+
+v1.20.17 - 2026-10-31 - targeted PropertyEngine build fix
+- Fixed two C2440 errors in Property.cpp GetDouble: DataGrid RowCount/ColumnCount now convert directly to double instead of using the Integer() string formatter.
+- ColumnCount is converted from usize directly, without an intermediate int narrowing conversion.
+- Complete Property.cpp is now compiled by the portable syntax/macro gates and the real Windows SDK syntax script.
+- Added a pre-fix-negative/fixed-positive whole-translation-unit regression, object compilation at O0/O2, 15 exact-branch assertions, and six native smoke assertions (native smoke NOT RUN here).
+- No runtime API/signature, control behavior, project dependencies, library paths, or Release security/runtime policy changes.
+- Demo/Designer branding and encrypted root XAML synchronized; no production-ready claim.
+
+v1.20.16 - 2026-10-31 - release-readiness developer preview
+- Fixed queued ElementName/TwoWay propagation, OneTime snapshots, forward references and binding diagnostics.
+- Added generic UIElement input/property observers and Window KeyUp routing; existing semantic callbacks remain.
+- DataGrid now supports deselection (-1), property notifications, public cell reading and explicit source refresh.
+- Added memory XAML loading, whole-document validation, optional strict attributes, line/column diagnostics and Window-relative asset paths.
+- Cached decoded ZIP image pixels before their temporary encoded buffer expires.
+- Reworked the source-first Designer: SaveAs/dirty prompts, safe UTF-8 replacement saves, retained valid previews, selected assets ZIP and read-only runtime inspection.
+- Added Events & Data Demo, current documentation hub and API index, native Windows smoke project, build gate script/CI template and explicit release checklist.
+- Native Windows SDK/MSBuild/GUI and license/security approval remain NOT RUN / NOT APPROVED. This is not a production-certification claim.
+
+v1.20.15 - 2026-10-23
+- Fixed C2062/C2143 in WindowFloatPanels.cpp and WindowFloatPresentations.cpp: renamed local small arrays to stackSnapshot to avoid the Windows SDK rpcndr.h macro (#define small char).
+- Added the RPC small macro to portable Windows fixtures and a baseline-negative / fixed-positive compilation check for both source files.
+- No changes to FloatPanel behavior, interfaces, runtime dependencies, Release configuration or library output paths.
+- Updated release branding and regenerated the embedded layout ZIP with the same content except the version title.
+
+v1.20.14 - 2026-10-21
+
+- Added Popover and Dialog modes to the existing FloatPanel host, not parallel public controls.
+- Removed standalone Popover/PopoverPopup/ModalDialog sources, factories and Window modal APIs.
+- Anchored Hover/Click/Focus/Manual presentations share pointer, popup and modal focus routing.
+- Optional standard content supports confirm/KeepOpen/Pending, cancel/action and stale-token rejection.
+- Reusable timed feedback, hover pause and countdown progress support composed Message/Notification examples.
+- Demo adds Message, four-corner Notification, migrated Popover/confirmation and retained Dialog forms
+  under FloatPanel. Three reusable slots per feedback position cap retained objects.
+- Keep Fixed/Free/SnapEdges/AutoHide/Drawer and child layouts; distinguish AnchorTarget from PlacementTarget.
+- Disk XAML and encrypted RCDATA layouts are synchronized; gallery has 41 pages.
+- See docs/FLOAT_PRESENTATIONS_V12014.md and docs/VERIFICATION_V12014.md for breaking migrations and tests.
+- Portable regressions do not replace Windows SDK/MSBuild linking or native GUI verification.
+
+v1.20.13 - 2026-10-21
+- WrapPanel now defaults to dense masonry, not rows aligned by the tallest item.
+- Equal flow extents use the shortest available lane; mixed sizes retain rectangular
+  gaps, including holes below a spanning item, for later fitting children.
+- Reuse packing buffers and cached positions during scroll; no child re-creation or
+  source-index reorder. Existing Width/Height, Margin, Padding and spacing contracts remain.
+- Updated all three resizable demos and embedded encrypted XAML; added independent
+  first-fit coordinate tests. See docs/WRAPPANEL_DENSE_V12013.md.
+
+v1.20.12 - 2026-10-21
+- Added WrapPanel and three live-resize gallery examples with uniform-width, uniform-height
+  and mixed-size items. Preserves child state and supports finite-width text wrapping.
+- Registered XAML/properties, shared icons, project sources, and refreshed encrypted layout.
+- See docs/WRAPPANEL_V12012.md and docs/VERIFICATION_V12012.md.
+
+v1.20.11 - 2026-10-19
+- Added Collapse/CollapseItem as multi-child retained expander layouts: multiple active keys,
+  accordion, nested groups, header/icon/disabled triggers, extra content, themed header and
+  border/ghost variants. Height and arrow animations use the existing master timer.
+- Extended FloatPanel with Mode=Drawer: four-edge slide, mask, header close, Escape,
+  local placement target and stacked drawers. No public Drawer class or new HWND/timer.
+- Drawer and collapse input routing excludes hidden bodies; a masked Window drawer traps
+  focus, cancels stale pointer/popup input and restores the opener after animated close.
+- Added independent CollapseDrawerDemo, a categorized Collapse gallery page and
+  Window/local/stacked Drawer examples in the existing FloatPanel page.
+- Synchronized source XAML and encrypted RCDATA root-layout package. Added real-source
+  portable behavior/SDK-macro checks; native Windows/MSBuild/GUI verification not run.
+
+v1.20.10 - 2026-10-19
+- ComboBox no longer calculates horizontal scrolling before a nonempty arranged viewport exists.
+- Arrange reconciles text/font/Padding/tag extents; offsets are clamped and text that fits resets to zero.
+- Editable drawing, caret geometry and pointer hit testing share a finite layout rectangle.
+- Added measured-text regression with an active v1.20.9 negative control; retained the existing caret/hover fixes.
+- Refreshed Demo XAML and embedded encrypted resource package. No new runtime source unit or dependency.
+
+v1.20.9 - 2026-10-18
+- Removed Transfer, its public data types, parser, properties, gallery and icon entry.
+  Compose ListView + Button + layout in application code when a transfer workflow is needed.
+- Badge adds Mode=Ribbon with folded-corner decoration, corner alignment, offset,
+  ribbon height/inset/overhang and existing target/clip/input pass-through semantics.
+- ComboBox now draws its caret as a pixel-aligned filled rectangle inside the edit
+  viewport. Empty text does not draw a glyph and the shell back is painted only once.
+  Focus and caret blink use existing Window/master-timer paths. Popup cleanup clears
+  stale hover flags; click on an unfocusable page clears actual keyboard focus.
+- TextBlock paragraph actions use blue More / Up and Copy / Check icons; no focus
+  border, but Tab/keyboard activation remains available. Text values are unchanged.
+- Button auto width uses cached DirectWrite text metrics (including CJK); fallback
+  metrics are limited to detached/test hosts. Default focus border is inset so an
+  enclosing FloatPanel cannot clip the ring. Toolbar examples omit per-button Width.
+- ProgressBar adds Circle/Dashboard and Steps for all three shapes. Value changes
+  animate up/down and re-target from the displayed value; hidden animation clients
+  advance without requesting paint. Duration zero or AnimationEnabled=false snaps.
+- The existing master-client loop does not skip a neighbor when a completed client
+  unregisters itself. No new HWND, timer, dependency or project template was added.
+- New independent ProgressBarDemo, six live shapes, decrease/increase/0/50/100 and
+  animation toggle. Embedded encrypted XAML is regenerated. See docs/COMPONENT_POLISH_V1209.md.
+
+v1.20.8 - 2026-10-18
+- Added wrapped TextBlock ellipsis/expand/collapse/full-copy and Divider mode while preserving Alert.
+- Added Transfer with source/target checks, search/filter, stable keys, disabled records, paging and one-way mode.
+- Added passive Badge target adornments, count/dot/text/overflow/status, named/direct targets and lifecycle cleanup.
+- FloatPanel optionally restricts positioning/drag/snap/auto-hide to an attached target's visible rectangle.
+- Added split Button secondary region with independent hover/pressed/mouse/keyboard commands.
+- Expanded TextBlock, Button and FloatPanel demos; added Transfer and Badge gallery pages and shared icons.
+- Synchronized raw XAML, packaged source and the encrypted RCDATA ZIP. Preserved v1.20.7 SDK macro hotfix.
+- See docs/COMPONENT_UPGRADE_V1208.md and docs/VERIFICATION_V1208.md.
+
+v1.20.7 - 2026-10-18
+- Fixed Windows SDK near macro collisions in FloatPanel::TickAutoHide and Window::UpdateFloatPanelAutoHide; renamed to pointerNearPanel without changing parameter types or state-machine logic.
+- Removed the unused outer surface/hover/text/muted/accent/border declarations from PopupMenuView::OnRender; per-menu palette behavior is unchanged.
+- Added realistic legacy macros to portable Windows.h, fixed test-only near/far identifiers, and added macro/shadow negative-control compilation regression checks.
+- Refreshed version branding and encrypted embedded layout. Project references, library paths, Release configuration and auto-hide behavior are unchanged.
+- See BUILD_FIX_V1207.md and VERIFICATION_V1207.md for reproduced failures, fixes and verification limits.
+
+v1.20.6 - 2026-10-16
+- Added opt-in SnapEdges auto-hide: a retained FloatPanel retracts to a 3-DIP edge line after pointer leave; a nearby pointer reveals it without clicking.
+- Exposed AutoHide/Delay/RevealDelay/Duration/LineThickness/RevealDistance/LineColor and read-only state. Defaults: off / 800 ms / 80 ms / 160 ms / 3 DIP / 12 DIP.
+- Reuse Window's Master Timer, with one pointer sample per relevant Window. No child layout during transitions, no child drawing while hidden, and no old-footprint hit/focus/occlusion interception.
+- Guard focus, capture, popup owners, modals, window move/resize, minimize/hide and external HWND cover. Fixed/Free and expanded placement are preserved.
+- Updated FloatPanel Demo, literal property branch tests, host regression fixtures and the encrypted RCDATA layout archive.
+
+v1.20.5 - 2026-10-16
+- Removed FloatButton; public FloatPanel : Panel hosts arbitrary retained children.
+- Added Fixed/SnapEdges/Free placement; default left/right/bottom snap mask is configurable.
+- Dedicated grip starts dragging; Escape/capture loss cancel, release commits. Window resize clamps/restores placement without a new timer.
+- Window.FloatPanels and AddFloatPanel use a permanent overlay separate from PopupMenu/Popover. Added focus, hit-test, FindName, FPS tree statistics and UIA root integration.
+- Migrated the gallery, tree icon and global action; added real Button/Nav/TextBox/ToggleSwitch examples, show/hide/reset and mode controls.
+- Updated projects, readable sources, tests and encrypted embedded XAML. See FLOAT_PANEL_V1205.md and VERIFICATION_V1205.md.
+
+v1.20.4 readability revision - 2026-10-15
+- Expanded compact control flow and executable function bodies across LumaUI,
+  LumaKit, LumaDesigner and both example applications; no runtime code changes.
+- Added a solution-wide .clang-format policy and an optional formatting/check tool.
+- Added whitespace-independent source fingerprint checks. Navigation's test parser
+  extraction no longer depends on exact spaces in production statements.
+- Existing XAML, embedded resource ZIPs, solution/project files and version macros
+  remain byte-identical to the v1.20.4 baseline where applicable.
+
+v1.20.4 - 2026-10-15
+- Added 56 shared semantic control icons, with unchanged legacy icon indices and names.
+- Added distinct icons to all 40 root gallery pages and category headings; tree leaves copy their corresponding TabItem IconName.
+- Added icons to all 100 XAML TabItem instances and dynamic Add examples; preserved static header-icon interaction rules.
+- Added shared icon gallery preview, catalog tests and synchronized encrypted layout resources.
+
+v1.20.3 - 2026-10-15
+- Collapsed side navigation now draws only first-level icons: no text/extra labels, group headings, separators or inline descendants. Missing icons use shared Menu/File glyphs.
+- Added canonical Collapsed/SetCollapsed with InlineCollapsed as an alias. Inline and Vertical share the compact rail; Horizontal ignores the preference until returning to a side mode.
+- A collapsed rail and its nested flyouts always open on hover, even if the expanded trigger is Click. The configured trigger, expanded width, selection and inline open state are preserved.
+- Root hover switching, disabled items, leaf tooltips, popup-boundary flipping, static-pointer/keyboard separation and actual pointer re-entry have regression coverage. Clicking an already-hover-open root keeps the menu open.
+- Navigation Demo now starts at Collapsed sidebar with a real collapsed icon rail, explicit Expand/Collapse button, state text and a three-level menu. The encrypted root-layout ZIP is regenerated.
+- See docs/NAVIGATION_COLLAPSED_V1203.md and docs/VERIFICATION_V1203.md. Tests use a simulated OS/renderer; no Windows SDK/MSBuild or real GUI certification.
+
+v1.20.2 - 2026-10-14
+- Added Navigation and NavigationItem as independent public classes/files. Items are keyed data, not individual HWNDs or UIElements.
+- Horizontal, Vertical and Inline layouts, collapsible icon rail, sibling accordion, grouped/disabled/danger items, SVG icons, extra labels, single/multiple selection and retained inline open state.
+- Horizontal overflow uses the shared PopupMenu; flyouts support leading-anchor alignment, local Light/Dark palettes, selected/danger/group presentation, hover/click trigger and bounded master-timer delays.
+- Keyboard focus is separate from selection; one Tab stop, arrow/Home/End/Page keys, Enter/Space and shared ampersand access keys. Pointer activation requires a matching release and honors capture cancellation.
+- Added Navigation XAML/property parsing and three Demo pages with six configured samples. The existing category TreeView remains; Navigation is a new gallery entry.
+- The encrypted root-layout package is regenerated. Release options and the sole Application Master Timer are unchanged.
+- See docs/NAVIGATION_V1202.md and docs/VERIFICATION_V1202.md; portable tests are not Windows SDK/MSBuild or real GUI certification.
+
+v1.20.1 - 2026-10-14
+- Cursor menus now flip up/left before clamping. When the opposite side fits, bottom/right edges align with the cursor, not the editor or client edge.
+- Root placement uses only the root menu's size. Submenus are positioned independently, flip left at the right edge, and stay in the client content viewport.
+- Oversized menu columns clip and scroll with wheel and keyboard; hit testing follows the visible rows. Empty column-union gaps are outside-click areas.
+- Popup content can resolve its own bounds without the owner's legacy fallback overwriting them; normal control-anchored popup placement is preserved.
+- MenuBar, PopupMenu and private PopupMenuView implementations are now in their own files. Menu / edge placement demonstrates bottom/right editors, submenus and tall menus.
+- See docs/MENU_PLACEMENT_V1201.md and docs/VERIFICATION_V1201.md. Portable tests are not Windows SDK/MSBuild or real GUI certification.
+
+
+v1.20.0 - 2026-10-13
+- TextBox unifies Ctrl+A/C/X/V, undo/redo, legacy Insert shortcuts and the default context menu through one command dispatcher.
+- Ordinary, numeric and masked editors now share bounded 64-step undo/redo. Word deletion/navigation, logical-line/document selection and UTF-16 surrogate-safe boundaries are included.
+- The default themed PopupMenu contains Undo, Redo, Cut, Copy, Paste, Delete and Select all; mouse and keyboard context-menu invocation preserve editing focus and the existing selection.
+- Local editing shortcuts precede Window accelerators. Read-only, password, disabled, clipboard and mask policies are checked both on opening and command invocation.
+- Added ContextMenuEnabled and customizable opening/command callbacks. Input / Editing demonstrates default, extended, read-only, password, masked and disabled menus.
+- Window and Modal editors are supported. A TextBox already owned by the single general popup slot deliberately refuses a second popup to avoid destroying itself; keyboard editing remains available.
+- See docs/TEXT_EDITING_CONTEXT_MENU_V1200.md and docs/VERIFICATION_V1200.md. Portable tests are not Windows SDK/MSBuild or real GUI certification.
+
+v1.19.9 - 2026-10-13
+- Empty mask cells draw faint example glyphs rather than underscores. Separators and cell positions remain fixed.
+- Added TextBox MaskExample, MaskGhostOpacity (default 0.35), MaskDisplayText and MaskExampleApplied, including XAML/property support.
+- Example text is presentation-only: data, validation, caret, selection, clipboard and undo remain isolated from hints.
+- Partially entered variable-width IPv4/IPv6 groups leave unused trailing cells blank, so an entered 1 does not appear to be 100.
+- Existing MaskedText()/MaskPromptChar retain reversible structural snapshots; they are no longer the visual presentation.
+- Input / Masked demos and embedded encrypted layout are synchronized. See docs/MASK_GHOST_EXAMPLES_V1199.md.
+
+v1.19.8 - 2026-10-13
+- Added real slot-based masked TextBox editing: persistent prompts and fixed literals, not commit-only normalization.
+- IPv4 uses four independently ranged 1-3 digit groups; SN uses 5-5-5-5 alphanumeric slots by default.
+- Automatic fixed masks for IPv6, GUID, MAC, OTP, Date, and explicit custom masks; variable formats retain ValidationOnly support.
+- Added fixed-cell drawing/hit testing, separator-aware movement, atomic paste/assignment, selection-safe deletion, and bounded undo/redo.
+- Added MaskedText/RawInputText/IsMaskComplete/TrySetText/TryGetInputValue APIs and XAML InputEditMode/MaskPromptChar properties.
+- Added independent MaskedInput and MaskedInputDemo file pairs; Input page opens on the new empty-template Masked examples.
+- Synchronized embedded encrypted layout and retained build settings. See docs/MASKED_INPUT_V1198.md and verification report.
+
+v1.19.7 - 2026-10-13
+- Added standalone InputFormatValidator.h/.cpp and integrated opt-in format rules into the existing TextBox.
+- Format families: IPv4/IPv6/IP/CIDR/endpoints/ports/MAC, email/tel/E164/domain/URL, GUID/serial/OTP/mask, numeric encodings, date/time/SemVer and custom callbacks.
+- Added validation states/error codes, Required/length checks, atomic input filtering, commit normalization, custom validator/rejection/change handlers and guarded submit.
+- Existing Number mode, selection, clipboard, IME pre-edit, cursor and chrome remain shared. Plain editors do not run format validation on each edit.
+- Added InputFormatDemo.h/.cpp with 36 samples; rebuilt encrypted MainWindowPackage.zip and synchronized XAML.
+- Added portable validator/oracle/editor regression tests; not a Windows SDK or GUI certification.
+
+v1.19.6 - 2026-10-12
+- Constrain child Measure to explicit dimensions, add StackPanel/Grid Padding and viewport-width scrolling, and keep TextBlock examples compact with auto-width children.
+- Integrate confirmation into Popover: localized OK/Cancel, warning/custom icon, conditional open, disabled options, async Pending/CompleteConfirm token, real buttons with keyboard/cursor feedback and shared 12-direction placement.
+- Move private popup presentation into PopoverPopup.h/.cpp. Recompute geometry with Window resize, scroll long messages and stack long button labels.
+- Tag deferred popup closes with a generation; detach removed owners and notify closed state only after focus restoration.
+- Add PopoverDemo.h/.cpp, update encrypted embedded XAML, and add real-control/layout/popup-lifecycle portable regression tests.
+
+v1.19.5 - 2026-10-12
+- Moved all 20 public controls out of CommonControls.cpp into named header/source pairs. CommonControls.h and AdvancedControls.h are include-only compatibility surfaces; both old implementation/stub translation units are removed.
+- Control-specific cursor/capture methods now live next to their owning controls. Cursor.cpp retains only shared Window routing. BreadcrumbEditor has a private header/source pair. FloatButton implementation now lives in FloatButton.cpp rather than Button.cpp.
+- TextBlock keeps plain text as its default and adds Alert presentation: Info/Success/Warning/Error, title/description, optional named SVG icon, banner, outlined/filled variants, close button/text, disabled close, cancellable close and after-close callback, ActionText and a collection of real Button actions.
+- Alert closing uses the existing master clock, absolute-time fade/collapse, hidden-animation invalidation suppression and ResetAlert; it never deletes its sender in input dispatch. Ordinary text is still non-decorated by default.
+- XAML supports TextBlock.Actions with Button children and CommandId. C++ events use function pointers plus context, not templates or STL.
+- The gallery adds a TextBlock page under Feedback, with 10 alert examples, action/close callbacks, restore/veto controls and synchronized encrypted embedded layout resources.
+- See docs/CONTROL_SPLIT_TEXTBLOCK_ALERT_V1195.md for APIs, refactor mapping, close/ownership contracts and verification limitations.
+
+v1.19.4 - 2026-10-11
+- Consolidated ListBox into ListView and removed the former standalone header, implementation, build entries, XAML factory and gallery page; no compatibility alias is retained.
+- Added explicit single-column list layout, sticky group headers, variable-height rows, custom row rendering and item marks, selection animation, drag display ordering, deferred load-more requests and item/group scroll APIs.
+- Added implicit natural indices, optional order/inverse arrays, transient sort scratch, interned group captions and binary-searched group/height caches for source-backed data.
+- Migrated ComboBox, TextBox Suggestions, Breadcrumb, property/binding/animation adapters, accessibility and the entire Demo XAML tree to ListView. Popup acceptance preserves editable-owner focus and uses copied labels.
+- LumaDemo has one ListView gallery entry containing view/sort, 100,000-row grouped single-column, drag, custom-row/mark and incremental-load examples. The gallery tree now contains 38 root page headers.
+- Rebuilt the encrypted RCDATA root-layout ZIP. Added ListView regression and migration syntax tests plus an executable package validator. Historical version-specific docs remain for reference.
+
+v1.19.3 - 2026-10-11
+- Removed the captured-pointer refresh -> drag -> layout self-posting cycle. Posted refresh bookkeeping is cleared only when its message is consumed.
+- Splitter commits pane pairs atomically with one layout, suppresses unchanged/clamped deltas, and uses the common capture-stable SizeWE/SizeNS cursor path.
+- Left Tab icons are decoration only; right menu/close and overflow/add buttons retain their existing state feedback and behavior. Decorative pointer actions cannot take keyboard focus or capture.
+- Added GalleryNavigation plus a persistent categorized TreeView for all current gallery pages; labels are sourced from TabItem::Header, selection maps by page identity, and synchronization is reentrancy-guarded.
+- Made the Splitter demo scrollable and added a Lazy preview case. Updated the embedded encrypted root XAML and preserved all Release build settings.
+
+v1.19.2 - 2026-10-11
+- Added TabControl/TabItem HoverBackColor, HoverTextColor, HoverBorderColor and matching Pressed properties.
+- Added per-part Tab header hover/pressed tracking, an index-change hover callback, left-menu-icon handling and independent close/menu/overflow/add feedback.
+- Close/menu/add now activate only on release over the same target; capture loss cancels the gesture. Overflow single-step/double-page and wheel-selection behavior is preserved.
+- Tab state rendering preserves explicit Back alpha and gradient coordinates without double compositing; vertical viewport offsets and menu/close text reservations are corrected.
+- Added automatic point-aware system cursors, an optional Cursor property, WM_SETCURSOR handling and capture-stable cursors; existing splitter and DataGrid resize cursors are retained.
+- Regenerated the encrypted embedded MainWindowPackage.zip and added Tabs/Cursors demo acceptance cases.
+
+v1.19.1 - 2026-10-11
+- TabControl overflow paging buttons and the editable + button now inherit the TabControl Back brush, gradient and ARGB alpha. Explicitly transparent TabControl chrome stays transparent; default Card chrome still follows the theme surface.
+- Added ListView with Icon, List, Details, Tile and Content views over one stable source-index/display-order model.
+- Added IListViewSource, local item/subitem APIs, viewport rendering, columns, icons, selection, keyboard navigation and overlay scrolling.
+- Added custom comparison and group-key callbacks with independent ascending/descending directions; Details header clicks toggle sort direction.
+- LumaDemo adds a complete ListView acceptance page and a transparent editable/overflow TabControl example. Added docs/LISTVIEW_TAB_CHROME_V1191.md.
+
+v1.19.0 - 2026-10-10
+- Added the canonical Examples/LumaDemo/resource.h and rebuilt LumaDemo.rc with explicit RCDATA entries for MainWindow.xaml, MainWindowPackage.zip and DemoResources.zip.
+- LumaDemo.vcxproj now explicitly compiles LumaDemo.rc in every configuration and supplies the project directory as an RC include path.
+- ResourceIds.h remains as a compatibility wrapper; Main.cpp now includes resource.h directly.
+- Added a resource preflight diagnostic and docs/LUMADEMO_RESOURCE_BUILD_FIX_V1190.md.
+
+v1.18.9 - 2026-10-08
+- XamlReader now accepts four root Window layout sources through one parser: disk MainWindow.xaml, disk main.zip, raw XAML RCDATA and ZIP RCDATA.
+- Disk *.zip and resource ZIP sources use MainWindow.xaml by default, support a custom entry name, and may be plain or protected by the existing PKZIP/ZipCrypto password mode.
+- A ZIP used as the root layout source automatically becomes Window::AssetResources(), so res:// images/text are resolved from the same package. It takes precedence over an in-XAML ResourceZipId to avoid a circular dependency.
+- Added XamlWindowLoadOptions / XamlWindowSourceKind plus LoadWindowFromZip, LoadWindowFromResource and LoadWindowFromZipResource convenience APIs.
+- LumaDemo embeds both IDC_FILE_MAIN_WINDOW_XAML and IDC_MAIN_ZIP examples and defaults to loading its encrypted RCDATA ZIP. Added docs/WINDOW_LAYOUT_SOURCES_V1189.md.
+
+v1.18.8 - 2026-10-08
+- Added `FrostedGlassMoveResizeMode` with backward-compatible `SolidColor` and new `OutlineFrame` behavior.
+- OutlineFrame temporarily applies a hollow HWND region, renders only a theme-focus-colored frame, and skips the normal visual tree while native move/resize is active.
+- The full Window is restored immediately when movement settles; the existing solid fallback remains until region validation or a new backdrop capture completes. Programmatic move/resize sequences use the same 90 ms coalesced path.
+- Added C++/XAML mode and frame-thickness settings, LumaDemo controls, and docs/FROSTED_MOVE_RESIZE_MODES_V1188.md.
+
+v1.18.7 - 2026-10-08
+- Fixed TrayIcon hidden owner-window creation failure. During CreateWindowExW, WM_NCCREATE arrives before EnsureWindow receives the return HWND; StaticWndProc now installs the real HWND into both GWLP_USERDATA and TrayIcon::m_window before any instance WndProc/DefWindowProc path runs.
+- WM_NCCREATE now returns TRUE explicitly after successful instance binding; WM_NCDESTROY clears GWLP_USERDATA and m_window safely.
+- EnsureWindow now validates stale HWND state, registers the helper class without overwriting the registration structure, and uses a hidden 1x1 WS_POPUP/WS_EX_TOOLWINDOW owner suitable for TrackPopupMenu.
+
+v1.18.6 - 2026-10-08
+- Added Tab/Shift+Tab traversal with TabIndex/IsTabStop ordering.
+- Added Window accelerator registration and Windows-style MenuBar/PopupMenu access keys (Alt/F10 + ampersand mnemonics); menu items now support SVG icons and shortcut labels.
+- Added ResourceArchive for file/memory/RCDATA STORE-ZIP resources with optional traditional ZipCrypto password support; ImageControl supports res:// URIs and XAML Window can load ResourceZipId/ResourceZipPassword before attaching content.
+- Added Tools/PackResources.py and an encrypted LumaDemo resource ZIP embedded as RCDATA; the demo resolves a packaged image through Window.Resources StaticResource.
+- TrayIcon now supports a built-in right-click menu, balloon notifications and Master-Timer-driven flashing; LumaDemo adds hide/restore and a dedicated tray page.
+- Added docs/INPUT_RESOURCES_TRAY_V1186.md and updated branding to v1.18.6.
+
+v1.18.5 - 2026-10-08
+- Expanded the background-free FPS overlay: lower-opacity red text now reports FPS, frame ms, total UI elements, actually rendered UI elements, process Working Set/Private memory and active animation-client count.
+- Added `ITreeViewSource` source-backed virtualization. TreeView supports 100K/1M-scale flattened pre-order sources without allocating TreeNode/UIElement/string objects per source row; only viewport labels/icons are requested. LumaDemo adds a 1,000,000-node acceptance source.
+- Added render-aware animation invalidation to Button Loading, Icon Spin, ToggleSwitch, Carousel transition/autoplay, Timeline loading and FloatButton flyout, while retaining the v1.18.4 BorderBeam behavior. Logical animation state continues while hidden/occluded, but redundant HWND invalidation stops.
+- Added docs/PERFORMANCE_TREE_VIRTUALIZATION_V1185.md and updated branding to v1.18.5.
+
+v1.18.4 - 2026-10-08
+- FPS overlay now renders red text only; removed the dark background panel and red outline.
+- Added conservative render visibility culling using the current Window/ancestor clip bounds, avoiding Direct2D work for controls entirely outside the visible region.
+- Added opaque-sibling occlusion culling for default Panel/Border child rendering. Lower controls are skipped only when a later sibling is guaranteed to cover them with a fully opaque rectangular visual.
+- Border Beam now preserves its animation epoch while hidden/occluded but stops invalidating the Window until the Border is actually rendered again.
+- Added docs/RENDER_VISIBILITY_V1184.md and updated LumaDemo branding to v1.18.4.
+
+v1.18.3 - 2026-10-08
+- Frosted Windows now use solid Window Back during interactive move/resize; no live desktop capture/blur is performed while geometry is changing.
+- Added shared SetWinEventHook monitoring for top-level create/destroy/show/hide/reorder/location, foreground and move/size-system changes.
+- Before rebuilding the backdrop, LumaUI fingerprints visible top-level Windows intersecting the frosted Window screen rectangle; events outside the covered region are ignored.
+- Programmatic move/resize sequences use a 90 ms settle window; external WinEvent bursts use a 70 ms coalescing window. Both reuse the existing 10 ms Master Timer and create no additional Win32 timers.
+- Added docs/FROSTED_GLASS_EVENT_REFRESH_V1183.md.
+
+v1.18.2 - 2026-10-08
+- Fixed missing `Window::SetFpsOverlayEnabled(bool)` implementation that caused LumaDemo LNK2001/LNK1120 in v1.18.1.
+- FPS diagnostics now reuses the existing 10 ms Master Timer to keep the visible Window rendering continuously while the overlay is enabled; no additional Win32 timer is created.
+- v1.18.1 theme/FPS APIs and four new wallpaper-inspired themes remain unchanged.
+
+v1.18.1 - 2026-10-07
+- Added a Window-level optional red FPS performance overlay with recent FPS + last-frame milliseconds diagnostics. Exposed as C++ APIs and as the XAML root attribute `ShowFpsOverlay`.
+- Added four new wallpaper-inspired themes: Sunset Surf, Orchid Haze, Solar Bloom and Pearl Silk. Theme parsing, palette generation and demo/menu integration are all included.
+- LumaDemo now enables the FPS overlay by default and exposes the new themes through the Themes page, MenuBar popup hierarchy and global FloatButton.
+- Added docs/THEMES_FPS_V1181.md and updated demo branding to v1.18.1.
+
+v1.18.0 - 2026-10-07
+- Added LumaDemo directly to the root LumaSln.sln with Debug/Release Win32/x64 build mappings and explicit LumaKit/LumaUI dependencies.
+- All Release project configurations now use the static CRT (/MT) and disable MSVC buffer security checks (/GS-) and set /sdl- so SDL does not re-enable/override GS.
+- Release executable targets (LumaDesigner and LumaDemo) disable NX compatibility (/NXCOMPAT:NO); static-library targets have no PE linker setting to change.
+- Debug configurations are unchanged, and the standalone Examples/LumaDemo/LumaDemo.sln is retained.
+- Added docs/BUILD_CONFIGURATION_V1180.md and updated version branding to v1.18.0.
+
+v1.17.9 - 2026-10-06
+- Fixed MenuBar/PopupMenu pointer focus across top-level menus: while a PopupMenu is open, moving to another MenuBar item switches the popup and active highlight without another click.
+- PopupMenu row highlight now clears when the pointer is on separator/padding space instead of leaving stale focus behind.
+- TabControl wheel now changes SelectedIndex across all tabs rather than scrolling only the visible header viewport; disabled tabs are skipped and the selection is always made visible.
+- Overflow Left/Right and Up/Down buttons now single-click one enabled tab immediately and double-click one visible page. The double-click path uses the first click's original SelectedIndex as its page base, so the final selection is one page away instead of one tab plus one page.
+- AddTab/CloseTab now immediately reconcile overflow scroll bounds and selection-indicator geometry, fixing navigation after the editable LumaDemo Tab page grows into overflow.
+
+v1.17.8 - 2026-10-06
+- Added one asynchronous FrostedGlassWorker producer thread. Capture/downsample/blur no longer runs synchronously on the UI thread during normal modern frosted-glass operation.
+- Interactive move/resize uses adaptive 1/4, 1/5 or 1/6 downsample based on client pixel count; the final frame after WM_EXITSIZEMOVE uses the configured normal quality.
+- Added latest-generation replacement/discard: pending work is overwritten by newer geometry and completed obsolete frames never replace the current backdrop.
+- Worker publication swaps only blurred CPU buffers and placement metadata; HWND Direct2D rendering remains on the UI thread.
+- Movement inside the existing expanded cache still requires no new capture/blur. Outside-cache refreshes are requested at FrostedGlassInteractiveFps.
+- Added FrostedGlassWorkerActive/FrostedGlassWorkerBusy diagnostics; legacy no-capture-exclusion systems retain the prior safe synchronous fallback.
+
+v1.17.7 - 2026-10-04
+- Link hotfix for v1.17.6 GPU frosted glass: added the Windows SDK dxguid.lib default-library directive so CLSID_D2D1GaussianBlur and CLSID_D2D1Crop resolve from a static LumaUI build.
+- No runtime behavior changed.
+
+v1.17.6 - 2026-10-03
+- Frosted glass now uses a GPU-first Direct2D Gaussian effect after GPU crop/downsample; only the reduced blurred surface is read back for the current HWND render target.
+- Added Auto/High/Normal/Performance downsample quality, expanded movement cache, source-rectangle cache reuse, and low-resolution interactive refresh when the Window leaves the cache.
+- CPU fallback now uses downsample + three running-sum box-blur passes instead of the old full-resolution radius-dependent Gaussian.
+- Added FrostedGlassQuality, FrostedGlassCacheMargin, FrostedGlassInteractiveFps and FrostedGlassPreferGpu Window/XAML settings, plus FrostedGlassGpuAccelerated() diagnostics.
+
+v1.17.5 - 2026-10-03
+- Fixed LumaDemo Themes acceptance layout: the page is scrollable and ARGB Back / frosted-glass controls are visible near the top.
+- Added a high-contrast alpha-compositing sample (`#66FFFFFF` over opaque blue) so Back alpha can be verified visually.
+- No change to the v1.17.4 frosted-glass engine; this release fixes the missing/hidden Demo acceptance surface.
+
+v1.17.4 - 2026-10-03
+- Control/Panel Back colors now explicitly use ARGB alpha as the background-layer transparency contract. `#AARRGGBB` is alpha-composited by Direct2D; UIElement `Opacity` remains a separate whole-element fade.
+- Added LumaUI-owned frosted Window background: DXGI Desktop Duplication captures the desktop composition, a separable CPU Gaussian blur is applied by LumaUI, and the blurred snapshot is painted as the Window back with an optional theme-aware ARGB tint. No DWM/Acrylic blur effect API is used.
+- Frosted glass refreshes after move/resize (coalesced until interactive sizing ends), supports explicit refresh, blur radius and tint, and uses capture exclusion when the OS supports it to keep the LumaUI Window out of its own backdrop image.
+- Added Window/XAML options `FrostedGlass`, `FrostedGlassBlurRadius`, `FrostedGlassTint` and `FrostedGlassUseThemeTint`, plus a LumaDemo acceptance control row.
+
+v1.17.3 - 2026-10-03
+- Reworked the public appearance hierarchy: UIElement declares Back/state-back/border/focus/corner APIs, Control implements the shared state renderer, and concrete controls override appearance resolution/render phases only for real visual differences. Canonical naming is Back rather than Background; legacy aliases remain for compatibility.
+- Added native WIC + Direct2D ImageControl with common stretch/alignment/interpolation/opacity and unified geometry clipping.
+- Window custom caption colors now follow the active Theme for caption back/text, hover/pressed system buttons, separator and close danger state.
+
+v1.17.2 - 2026-10-02
+- Unified Control normal/hover/pressed/focus border rendering through ControlChromeState.
+- Chrome focus now honors FocusBorderColor/Thickness/Style and is drawn after content clipping.
+- TextBox no longer owns a separate focus/shell renderer; variants and validation status only modify the shared Control chrome state.
+- ComboBox, DatePicker and ColorPicker now opt into the same 1-DIP normal / 2-DIP focus Control chrome path used by the other bordered data/input controls.
+- Added generic Control BorderColor/HoverBorderColor/PressedBorderColor/BorderThickness/BorderStyle/ChromeBorderEnabled property handling.
+- Chrome-enabled controls suppress the independent UIElement focus ring to prevent duplicate focus borders.
+
+v1.17.1 - 2026-10-02
+- Added FloatButton floating-action group presentation alongside the existing PopupMenu presentation.
+- Added Linear Top/Right/Bottom/Left expansion and Directional multi-branch expansion with repeated actions per direction.
+- Floating actions use real Button children, master-timer open animation, central Close action, tooltip/hover/pressed states and standard popup dismissal.
+- Added FloatMenuItems XAML parsing, AddFloatingMenuItem C++ API, FloatingItemSize/FloatingGap and built-in Message SVG icon.
+- Expanded LumaDemo FloatButton acceptance coverage.
+
+v1.17.0 - 2026-10-02
+- Expanded FloatButton with menu trigger/placement, menu commands, badge dot and controlled open/close methods.
+- Added PopupMenu::ShowAdjacent and generic UIElement horizontal/vertical alignment.
+- Added a persistent bottom-right quick appearance FloatButton to LumaDemo.
+
+v1.16.9 - 2026-10-02
+- Fixed MSVC C2026 in Examples/LumaDemo/MapDemoData.cpp by splitting oversized wide SVG path literals into runtime LKT::String chunks.
+- No map geometry or rendering behavior changed.
+
+v1.16.8 - 2026-10-02
+- Unified geometry/clip pipeline: UIElement chooses lightweight rectangular clips or cached Direct2D geometry masks; cached geometry is shared by clipping, hit testing and custom-shape chrome/focus rendering while ordinary rectangle rendering stays on the fast path. Generic SVG ClipPath + view-box metadata are available to every UIElement.
+- RenderContext adds reusable SVG/rounded geometry creation, arbitrary geometry masks, geometry fill/stroke/hit testing and correctly nested Direct2D transforms.
+- Added Map/MapLayer/MapRegion/MapAnchor with SVG fragment stitching, per-layer SVG masks, cached vector geometry, region and landmark hover/invoke behavior, pointer-centred wheel zoom, drag pan, drill-down, labels and landmark metadata.
+- LumaDemo adds World -> China -> Beijing -> Chaoyang -> Sanlitun drill navigation. Beijing/Chaoyang samples exercise SVG layer clipping. World geometry uses a Natural Earth low-resolution sample; deeper demo polygons are intentionally illustrative.
+
+v1.16.7 - 2026-10-02
+- Tab header menus now use PopupMenu for hover, keyboard and outside-click dismissal.
+- Removed GridSplitter from Grid, XAML and demo; interactive pane resizing remains the responsibility of Splitter.
+- DataGrid uses geometric rounded clipping so headers/rows/scrollbars do not bleed through rounded corners.
+- ListBox grouped mode now uses opaque accent-tinted headers, separators, correct sticky push-off behavior and a dedicated grouped demo while preserving virtual rendering.
+
+v1.16.6 - 2026-10-02
+- Hotfix: implemented missing TabControl::HeaderMenuButtonRect, HeaderMenuPopupRect and HeaderMenuItemAt definitions that caused three linker errors in v1.16.5.
+- Header menu popup geometry supports all TabPlacement values and avoids overlapping a closable tab's close button.
+
+v1.16.5 - 2026-10-02
+- Grid: improved spanning desired-size propagation; added GridSplitter with row/column resizing, preview mode and reset.
+- Tabs: removed Bookmark presentation; adaptive text-width headers by default, optional fixed HeaderWidth, and attached header dropdown menus.
+- Docking: added DockManager/DockPane drag docking with five-way guide, preview and in-workspace floating panes.
+- Carousel: demos for Top/Bottom/Left/Right indicator placement.
+- Chrome: reusable hover/focus/pressed border states; ListBox/TreeView/DataGrid enable normal borders by default. Fixed sticky ListBox group-header bleed-through.
+- TreeView: expanded Ant-style check, line/icon, disabled/selectable, directory expand action, switcher icon, async-load, search, drag/drop and virtual behaviors.
+- Watermark: added reusable overlay Panel and demo.
+
+Current packaged release: 1.20.25
+Current build tag: v12018
+Current archive: LumaSln_v12018_2026_11_01.zip
+
+v1.16.4 - 2026-10-01
+- Splitter visual/interaction polish: 1-DIP default seam, wider invisible resize hit target, resize cursor, compact center grip, paired collapsible arrows, ShowCollapsibleIcon Auto/True/False, and safe in-bounds expand affordances for collapsed panes.
+- Anchor end-of-scroll selection fix: explicitly selected final items remain active even when ScrollViewer max offset prevents exact TargetOffset alignment; normal scroll tracking resumes after the scroll offset changes.
+- Tab overflow arrows now page several headers at a time instead of one header. Paging and wheel scrolling preserve full visibility of the selected header, while the Line indicator remains aligned.
+
+Current packaged release: 1.16.4
+Current build tag: v1164
+Current archive: LumaSln_v1164_2026_10_01.zip
+
+v1.16.3 - 2026-10-01
+- Build fix: restored the ProgressBar constructor definition that was accidentally dropped during the v1.16.2 Slider expansion. This resolves the LNK2019/LNK1120 unresolved external symbol for LUI::ProgressBar::ProgressBar().
+
+LumaUI v1.16.0 (2026-10-01)
+- Tab header overflow uses wheel scrolling without a visible scrollbar: horizontal for Top/Bottom, vertical for Left/Right.
+- Default focus borders were removed from generic controls; button-family and input-family controls keep local focus feedback.
+- Separator adds Resizable and MinimumPaneSize for adjacent-pane drag resizing.
+- Breadcrumb adds editable Explorer-style address mode with Enter/Escape/Ctrl+L/F4 interaction and a path-committed callback.
+- Popover arrow fill and border are both SVG Icon layers derived from Theme.Surface/Theme.Border.
+- Internal glyphs are centralized through the shared SVG Icon catalog, including Window caption, TreeView, PopupMenu, Tab bookmark and Popover glyphs.
+
+Current packaged release: 1.16.0
+Current build tag: v1160
+Current archive: LumaSln_v1160_2026_10_01.zip
+
+LumaUI v1.15.4 (2026-10-01)
+- Card tabs are now contiguous and visually connected to the page body. The selected header and body share Theme.Surface and the border seam under/next to the selected tab is removed.
+- Card tabs no longer use the animated full-header selection block; Line tabs retain their indicator animation.
+- Removed the Window-level focus sliding/color transition overlay. Focus visuals are rendered immediately and exclusively by the focused control.
+- Compatibility method Window::FocusTransitionAnimating() remains and always returns false.
+
+LumaUI v1.15.3 (2026-10-01)
+- GroupBox header text moved slightly upward for better visual alignment with the top-border gap.
+- Persistent marked ListBox rows now use a stronger theme Selection surface plus Accent outline/check glyph.
+- ComboBox multi-select popup therefore clearly distinguishes already-selected values from unselected items in Light and other themes.
+
+LumaUI v1.15.2 (2026-10-01)
+- ComboBox multi-select popup de-duplicates equal source items.
+- Already-selected popup values are visibly marked with Theme.Selection and the shared SVG Check icon.
+- Multi-select popup clicking toggles one unique value and repaints immediately without closing.
+- Custom and programmatic selected values remain unique.
+
+LumaUI v1.15.1 (2026-10-01)
+- TabControl editable tabs: built-in add button, closable TabItem headers, AddRequested/CloseRequested callbacks and CloseTab/AddTab APIs.
+- Added TabType=Bookmark with theme-driven bookmark-shaped SVG headers.
+- Slider track, active range and thumb now resolve from Window Theme when colors are not explicitly set.
+- ProgressBar track, fill and value text now resolve from Window Theme when colors are not explicitly set.
+- LumaDemo adds editable-card and bookmark tab examples.
+
+v1.15.0 control consolidation and theme consistency (2026-09-30)
+- Radio supports two primary presentations in XAML/demo: classic and Block segmented groups, both horizontal and vertical.
+- Theme coverage expanded to CheckBox, ToggleSwitch, TreeView and GroupBox.
+- AutoComplete behavior moved into TextBox Suggestions; legacy AutoComplete is a compatibility wrapper.
+- TextBox number spinner rounded-hover overflow and divider color corrected.
+- ToggleSwitch adds text/icons, optional icon rotation and shared-master-timer animation.
+- ComboBox adds multiple selection, removable tags and optional custom tags.
+- Dotted borders use round dot caps.
+
+Current packaged release: 1.15.3
+Current build tag: v1153
+Current archive: LumaSln_v1153_2026_10_01.zip
+
+v1.14.1
+- Theme coverage fix: ComboBox/AutoComplete popup ListBox, ListBox, DataGrid, ColorPicker and DatePicker no longer default to dark hard-coded chrome.
+- Default visual colors now resolve Window Theme tokens unless explicitly overridden.
+- Overlay scrollbars use theme-derived border/muted colors.
+
+v1.14.0 RadioGroup block and segmented geometry (2026-09-30)
+- Added RadioGroup with Block, Orientation, RadioVariant, ButtonStyle, RadioSize and CornerRadius.
+- Block button groups stretch to parent width and distribute segment widths evenly.
+- Shared group border preserves rounding only on the external corners; internal segment edges remain square.
+- RadioButton selection inside RadioGroup is mutually exclusive without requiring GroupName.
+- Demo updated with theme-only RadioGroup examples.
+
+v1.13.0 hierarchical menus and theme-only demo (2026-09-29)
+- Added arbitrary-depth PopupMenu::AddSubMenu() hierarchy without HMENU or additional HWNDs.
+- Added mouse and keyboard navigation across nested menu levels.
+- MenuBar and PopupMenu now use Window semantic theme colors by default.
+- LumaDemo removed all literal hexadecimal control colors from MainWindow.xaml so the whole gallery validates theme coverage.
+- Added View > Theme submenu with all six themes and a deeper Tools > Diagnostics > Rendering > Advanced menu sample.
+- ModalDialog default overlay, surface and border now follow Window theme tokens unless explicitly overridden.
+
+Current packaged release: 1.15.3
+Current build tag: v1153
+Current archive: LumaSln_v1153_2026_10_01.zip
+
+v1.12.1 theme presets (2026-09-29)
+- Added OceanBlue, NeonViolet, CrimsonEmber and MintTeal Window themes based on the supplied Color Hunt palettes.
+- Theme switching now uses the destination preset accent unless a Window accent override is explicitly active.
+- Added Window::ClearThemeAccent() and a LumaDemo Themes page with runtime theme switching.
+- Existing explicit-control-color precedence remains unchanged.
+- Tooltip scheduling now snapshots text before OnMouseEnter and delayed display never dereferences the tooltip target after re-entrant callbacks.
+
+Current packaged release: 1.15.3
+Current build tag: v1153
+
+v1.12.0 hover re-entrancy hotfix (2026-09-28)
+- Fixed Window::ProcessMouseMove crash when OnMouseEnter synchronously opens/closes a popup and clears m_hovered before tooltip scheduling.
+- Mouse enter/leave dispatch now treats callbacks as re-entrant and does not dereference m_hovered after callbacks unless the same hover target is still active.
+- Mouse move target is re-resolved after enter/leave callbacks because popup/capture state may have changed.
+- ProcessMouseLeave uses the same safe dispatch pattern.
+- No API or feature version change.
+
+v1.12.0 build fix (2026-09-28)
+- Fixed 13 unresolved externals for Anchor, AnchorItem, Breadcrumb, Carousel, Rate, Popover, Timeline, TimelineItem and FloatButton.
+- Advanced controls now compile through the long-lived CommonControls.cpp translation unit; FloatButton compiles through Button.cpp. The standalone new .cpp files remain compatibility stubs.
+- No API or feature behavior change.
+
+Current packaged release: 1.15.3
+Current build tag: v1153
+
+v1.12.0
+- Added Anchor/AnchorItem, Breadcrumb, Carousel, Rate, Popover, Timeline/TimelineItem.
+- Expanded TabControl and RadioButton instead of creating duplicate tab/radio types.
+- Added LumaDemo coverage for all new navigation/information controls.
+- All recurring animation/active tracking continues to use the existing Application 10 ms master timer.
+
+v1.11.0
+- Added SVG-path Icon collection with runtime color/rotation/spin and reusable framework glyphs.
+- Expanded Button semantic variants, sizes, shapes, icons, loading, ghost, danger, disabled and block modes.
+- Added windowless FloatButton with tooltip/content/badge support.
+- Added LumaDemo Icons and FloatButton pages and expanded Button coverage.
+
+v1.10.1
+- BorderBeam animated border using the shared master timer.
+- Window Theme and AccentColor semantic defaults with explicit-control overrides.
+
+LumaSln Release History
+=======================
+
+Current packaged release: 1.15.3
+Current build tag: v1153
+Current archive: LumaSln_v1153_2026_10_01.zip
+
+
+Version: 0.0.1
+Build tag: v001
+Release date: 2026-09-09
+Archive naming rule: LumaSln_vNNN_YYYY_MM_DD.zip
+This archive: LumaSln_v001_2026_09_09.zip
+
+v0.0.1 - Initial development baseline
+-------------------------------------
+
+Solution and build system
+1. Created the Visual Studio 2022 solution named LumaSln.
+2. Created the LumaKit static library project.
+3. Created the LumaUI static library project.
+4. Added the LumaUI -> LumaKit project dependency.
+5. Added Debug and Release configurations for Win32 and x64.
+6. Set the language standard to C++17 for both projects.
+7. Enabled Unicode for both projects.
+8. Added /utf-8 so source files, comments and string literals can be maintained consistently.
+9. Set WINVER and _WIN32_WINNT to 0x0A00 so the declared minimum OS is Windows 10.
+10. Enabled a high compiler warning level and conforming preprocessor behavior for new code.
+11. Added solution-level version information and a repeatable archive naming convention.
+
+LumaKit (namespace LKT)
+12. Added LumaKit umbrella header: LumaKit/LumaKit.h.
+13. Added LumaKit version macros for 0.0.1.
+14. Added common Win32-safe type definitions and utility macros.
+15. Added NonCopyable for classes that must not be copied.
+16. Added StringUtil with Trim, ToLower, case-insensitive comparison and numeric parsing helpers.
+17. Added File helpers for reading and writing binary and UTF-8 text files.
+18. Added Path helpers for path combine, file name, extension and parent path operations.
+19. Added Time helpers for monotonic milliseconds and local ISO-like timestamps.
+20. Kept LumaKit independent from Direct2D, DirectWrite and LumaUI.
+21. Kept LumaKit free of MFC and ATL dependencies.
+
+LumaUI (namespace LUI)
+22. Added LumaUI umbrella header: LumaUI/LumaUI.h.
+23. Added LumaUI version macros for 0.0.1.
+24. Added Application to initialize COM, Direct2D and DirectWrite and to own the native message loop.
+25. Added a native Window wrapper with HWND creation, registration and destruction.
+26. Added a Win32 message bridge based on GWLP_USERDATA.
+27. Added WM_PAINT handling using an ID2D1HwndRenderTarget.
+28. Added WM_SIZE handling and automatic render-target resize.
+29. Added runtime DPI-awareness initialization with per-monitor-v2 preference, legacy fallback, and WM_DPICHANGED resizing behavior.
+30. Added WM_MOUSEMOVE, WM_MOUSELEAVE, WM_LBUTTONDOWN and WM_LBUTTONUP input handling.
+31. Added mouse hit testing against the windowless LumaUI visual tree.
+32. Added hover and mouse-capture behavior for UIElement instances.
+33. Added basic routed mouse event argument types.
+34. Added Point, Size, Rect and Thickness geometry structures.
+35. Added Color with #RRGGBB and #AARRGGBB parsing and a small named-color set.
+36. Added RenderContext as the Direct2D/DirectWrite drawing abstraction.
+37. Added rectangle and rounded-rectangle fills.
+38. Added DirectWrite text drawing with selectable horizontal alignment.
+39. Added UIElement as the root visual/layout/input abstraction.
+40. Added FrameworkElement as the first semantic extension point for future layout/property work.
+41. Added element names and recursive FindName lookup.
+42. Added explicit Width, Height and Margin handling.
+43. Added invalidation propagation back to the owning Window.
+44. Added Panel with owned child visual elements.
+45. Added StackPanel with Vertical and Horizontal orientation and configurable Spacing.
+46. Added Control with Background, Foreground, CornerRadius and Padding properties.
+47. Added TextBlock with Text, FontSize and Foreground properties.
+48. Added Button with Text, FontSize, hover state, pressed state and Click callback.
+49. Added simple automatic button state shading while preserving the requested base color.
+50. Added Window background/clear color support.
+
+XAML v0.0.1
+51. Added XamlReader backed by the Windows XmlLite API.
+52. Added loading of a top-level Window directly from a XAML file.
+53. Added XAML object creation for StackPanel, TextBlock and Button.
+54. Added Window XAML attributes: Title, Width, Height and Background.
+55. Added common element XAML attributes: Name, Width, Height and Margin.
+56. Added StackPanel XAML attributes: Orientation, Spacing and Background.
+57. Added TextBlock XAML attributes: Text, FontSize and Foreground.
+58. Added Button XAML attributes: Text, FontSize, Background, Foreground, CornerRadius and Padding.
+59. Added color parsing in XAML for hexadecimal colors and common named colors.
+60. Added one-content-root validation for Window.
+61. Added human-readable English XAML parser error strings.
+
+Documentation and examples
+62. Added an architecture document describing the v0.0.1 dependency and message flow.
+63. Added an XAML subset document listing currently supported elements and attributes.
+64. Added a HelloLuma source example without adding a third Visual Studio project.
+65. Added a matching MainWindow.xaml example showing a colorful native UI.
+66. Added a repository .gitignore suitable for Visual Studio output.
+
+Known limitations in v0.0.1
+67. LumaUI is a static library only; DLL ABI/export design is intentionally deferred.
+68. XAML supports only the initial subset documented in docs/XAML.md.
+69. XAML does not yet support styles, templates, resources, data binding or property-element syntax.
+70. There is no keyboard focus system yet.
+71. There is no TextBox/editing control yet.
+72. There is no retained brush cache yet; simple drawing resources are created on demand.
+73. There is no animation subsystem yet.
+74. There is no Grid layout yet.
+75. There is no image/WIC subsystem yet.
+76. There is no accessibility/UI Automation layer yet.
+77. The example source is intentionally not a third project because LumaSln v0.0.1 is defined to contain exactly LumaKit and LumaUI.
+
+Next-version candidates
+78. Add Grid and Canvas layout containers.
+79. Add keyboard focus and keyboard event routing.
+80. Add TextBox and CheckBox controls.
+81. Add ResourceDictionary, Style and reusable theme resources.
+82. Add WIC bitmap/image support.
+83. Add cached brushes and text formats for lower per-frame allocation overhead.
+84. Add animation/easing primitives.
+85. Add a formal dependency-property or lightweight property metadata system if XAML needs it.
+86. Add UI Automation support before declaring production accessibility readiness.
+
+Version: 0.0.2
+Build tag: v002
+Release date: 2026-09-09
+Archive naming rule: LumaSln_vNNN_YYYY_MM_DD.zip
+This archive: LumaSln_v002_2026_09_09.zip
+
+v0.0.2 - Layout, focus, text input, brushes and acceptance demo
+-----------------------------------------------------------------
+
+Version and project maintenance
+87. Updated the LumaUI version macros from 0.0.1 to 0.0.2.
+88. Updated the LumaKit version macros from 0.0.1 to 0.0.2 so the packaged solution has one consistent release identity.
+89. Preserved LumaSln.sln as the two-project core solution containing only LumaKit and LumaUI.
+90. Changed the LumaUI include path for LumaKit from a SolutionDir-relative path to a ProjectDir-relative path so LumaUI can also be referenced safely from sample solutions.
+91. Updated the Visual Studio filters to include all new v0.0.2 headers and source files.
+92. Updated the HelloLuma legacy example text to identify LumaUI v0.0.2.
+
+Brush and gradient system
+93. Added the abstract LUI::Brush rendering description.
+94. Added LUI::SolidColorBrush.
+95. Added LUI::LinearGradientBrush.
+96. Added normalized gradient start and end points so a gradient can be horizontal, vertical or diagonal without pixel-specific coordinates.
+97. Added Brush::Parse for lightweight XAML brush parsing.
+98. Added XAML solid brush parsing from existing color syntax such as #7C3AED.
+99. Added XAML linear-gradient syntax: LinearGradient(startColor,endColor).
+100. Added optional linear-gradient coordinates: LinearGradient(startColor,endColor,startX,startY,endX,endY).
+101. Changed Panel background storage from a raw Color value to the Brush abstraction.
+102. Changed Control background storage from a raw Color value to the Brush abstraction.
+103. Preserved convenient SetBackground(Color) APIs by internally constructing SolidColorBrush instances.
+104. Added RenderContext overloads that fill rectangles and rounded rectangles from Brush objects.
+105. Added RenderContext rectangle, rounded-rectangle and line outline drawing helpers.
+106. Added RenderContext text measurement for caret positioning and future text-layout work.
+107. Added RenderContext axis-aligned clipping helpers.
+108. Kept native Direct2D brush creation transient in v0.0.2; retained native resource caching remains future performance work.
+
+Grid layout
+109. Added LUI::Grid.
+110. Added GridLength and GridUnitType.
+111. Added fixed-pixel Grid definitions.
+112. Added Auto Grid definitions.
+113. Added Star Grid definitions.
+114. Added weighted Star syntax such as 2* and 3*.
+115. Added XAML Grid Rows and Columns attributes using compact comma-separated definitions.
+116. Added attached Grid.Row layout metadata to UIElement.
+117. Added attached Grid.Column layout metadata to UIElement.
+118. Added attached Grid.RowSpan layout metadata to UIElement.
+119. Added attached Grid.ColumnSpan layout metadata to UIElement.
+120. Added Grid measurement for fixed, Auto and remaining Star space.
+121. Added Grid arrange logic with row/column offsets and span support.
+
+Canvas layout
+122. Added LUI::Canvas.
+123. Added attached Canvas.Left metadata to UIElement.
+124. Added attached Canvas.Top metadata to UIElement.
+125. Added Canvas measurement based on child desired extents.
+126. Added Canvas absolute child arrangement.
+127. Added XAML Canvas element support.
+128. Added XAML Canvas.Left and Canvas.Top attribute support.
+
+Keyboard and focus
+129. Added KeyEventArgs.
+130. Added TextInputEventArgs.
+131. Added FocusEventArgs.
+132. Added focusable and focused state to UIElement.
+133. Added UIElement::Focus as the public logical-focus request API.
+134. Added Window-owned logical focus without creating child HWND controls.
+135. Added focus transition callbacks for OnGotFocus and OnLostFocus.
+136. Added visual-tree focusable collection and traversal.
+137. Added Tab forward focus traversal.
+138. Added Shift+Tab reverse focus traversal.
+139. Added focus assignment to the nearest focusable visual ancestor on mouse-down.
+140. Added WM_KEYDOWN routing to the logically focused UIElement.
+141. Added WM_CHAR routing to the logically focused UIElement.
+142. Added modifier-state reporting for Shift, Control and Alt in KeyEventArgs.
+143. Added keyboard repeat-state reporting.
+144. Added button keyboard activation with Enter and Space.
+145. Added button focus visualization.
+
+TextBox
+146. Added LUI::TextBox as a windowless single-line editable control.
+147. Added TextBox Text and Placeholder properties.
+148. Added TextBox FontSize, BorderColor and FocusBorderColor properties.
+149. Added TextBox rendering through Direct2D and DirectWrite.
+150. Added TextBox caret rendering.
+151. Added approximate mouse caret positioning.
+152. Added Unicode character insertion through WM_CHAR.
+153. Added Left and Right caret navigation.
+154. Added Home and End caret navigation.
+155. Added Backspace editing.
+156. Added Delete editing.
+157. Added focused and unfocused border states.
+158. Added TextBox XAML parsing for Text, Placeholder, FontSize, Background, Foreground, CornerRadius, Padding, BorderColor and FocusBorderColor.
+
+XAML v0.0.2
+159. Added Grid XAML object creation.
+160. Added Canvas XAML object creation.
+161. Added TextBox XAML object creation.
+162. Extended common attached-property parsing for Grid and Canvas placement.
+163. Extended Thickness parsing to support one-value, two-value and four-value forms.
+164. Extended panel and control Background parsing to use the Brush parser.
+165. Updated XAML parser diagnostics to identify v0.0.2 where version-specific restrictions are reported.
+166. Updated docs/XAML.md with the complete supported v0.0.2 subset and examples.
+
+LumaDemo
+167. Added Examples/LumaDemo as the visual acceptance application for v0.0.2.
+168. Added a standalone LumaDemo Visual Studio 2022 solution so the core LumaSln.sln can remain a two-project library solution.
+169. Added the LumaDemo Win32 executable project with references to LumaKit and LumaUI.
+170. Added automatic post-build copying of MainWindow.xaml next to LumaDemo.exe.
+171. Added a colorful two-column demonstration shell.
+172. Added multiple solid and linear-gradient surfaces to demonstrate Brush rendering.
+173. Added a Grid demonstration using fixed, Auto and Star layout definitions.
+174. Added a Canvas demonstration using absolute positioning.
+175. Added two interactive TextBox controls.
+176. Added a Launch Demo button that reads TextBox content and updates a named TextBlock.
+177. Added a Clear button that resets the fields and restores focus to the first TextBox.
+178. Added a Close button that closes the native Window.
+179. Added Demo instructions and an acceptance checklist in Examples/LumaDemo/README.md.
+180. Updated the root README with the v0.0.2 feature set and the recommended demo validation path.
+181. Updated docs/ARCHITECTURE.md for Grid, Canvas, logical focus, TextBox and Brush architecture.
+
+Validation performed for v0.0.2 package
+182. Verified the LumaKit, LumaUI and LumaDemo .vcxproj files are well-formed XML.
+183. Verified the LumaUI .vcxproj.filters file is well-formed XML.
+184. Verified the LumaDemo and HelloLuma XAML files are well-formed XML.
+185. Verified every static source/header/content reference declared in each .vcxproj exists in the package.
+186. Verified the core LumaSln.sln still declares only LumaKit and LumaUI.
+187. Verified the LumaDemo sample solution declares LumaKit, LumaUI and LumaDemo with matching project GUIDs.
+188. Verified comments, diagnostics, documentation and demo-facing development text added in v0.0.2 are written in English.
+
+Known limitations in v0.0.2
+189. The current environment cannot run Visual Studio 2022 or the MSVC v143 compiler, so final Windows compilation and runtime rendering must be validated on a Windows development machine.
+190. Grid Auto sizing is intentionally lightweight and currently derives Auto size from single-span child desired sizes; complex WPF-equivalent Grid negotiation is not implemented.
+191. TextBox is single-line and does not yet implement selection ranges.
+192. TextBox does not yet implement Ctrl+C, Ctrl+X, Ctrl+V or clipboard integration.
+193. TextBox does not yet implement IME composition UI; East Asian IME production support remains future work.
+194. TextBox mouse caret hit testing uses an approximate character width; DirectWrite hit testing is planned for a later release.
+195. TextBox does not horizontally scroll when content exceeds the available width.
+196. Button keyboard activation currently raises Click on key-down rather than maintaining a full key-down/key-up pressed state.
+197. There is no native Direct2D brush or text-format cache yet.
+198. LinearGradientBrush currently supports two color stops only.
+199. XAML still does not support property-element brush syntax, ResourceDictionary, Style, ControlTemplate, data binding or markup extensions.
+200. There is no UI Automation/accessibility provider yet.
+201. There is no animation subsystem yet.
+202. There is no WIC image control yet.
+
+Next-version candidates after v0.0.2
+203. Add DirectWrite HitTestPoint/HitTestTextPosition support to TextBox.
+204. Add TextBox selection and clipboard editing.
+205. Add robust IME composition and candidate-window positioning.
+206. Add CheckBox, RadioButton and ToggleSwitch.
+207. Add Border and basic shape primitives such as Rectangle and Ellipse.
+208. Add ScrollViewer before implementing large list/content controls.
+209. Add ResourceDictionary, reusable brushes and a small style system.
+210. Add cached Direct2D/DirectWrite resources.
+211. Add WIC-based Image support.
+212. Add animation and easing primitives.
+
+================================================================================
+LumaSln v0.0.3
+Release archive: LumaSln_v003_2026_09_12.zip
+Development baseline: Visual Studio 2022 / MSVC v143 / Windows 10+
+================================================================================
+
+DPI and mouse hit-testing correction
+213. Investigated the LumaDemo hover/focus offset reported on scaled Windows displays.
+214. Identified the root cause as mixed coordinate systems: Win32 mouse messages supplied client pixels while LumaUI layout and Direct2D rendering needed a consistent DIP coordinate space.
+215. Standardized LumaUI layout coordinates on DIPs.
+216. Added per-window DPI state to LUI::Window.
+217. Added client-pixel-to-DIP conversion before mouse hit testing.
+218. Added client-pixel-to-DIP conversion before mouse event dispatch.
+219. Added client-pixel-to-DIP conversion before Measure and Arrange.
+220. Added DIP-to-pixel conversion for requested native window client sizes.
+221. Added runtime window-DPI querying with a GetDpiForWindow compatibility lookup.
+222. Added a LOGPIXELSX fallback when GetDpiForWindow is unavailable.
+223. Added AdjustWindowRectExForDpi runtime lookup with AdjustWindowRectEx fallback.
+224. Explicitly synchronized the Direct2D HWND render-target DPI with the current LUI::Window DPI.
+225. Updated Direct2D DPI when WM_DPICHANGED is received.
+226. Re-ran layout after WM_DPICHANGED.
+227. Preserved Direct2D render-target Resize dimensions in physical pixels while visual layout remains in DIPs.
+228. Updated the LumaUI native window class identifier to the v0.0.3 class name.
+229. Documented 100%, 125%, 150% and 200% display-scaling acceptance checks for LumaDemo.
+
+LumaKit foundation refactor
+230. Established a hard v0.0.3 policy that project-owned C++ code does not use std::, STL strings/containers, WTL, ATL or MFC.
+231. Added LKT::String as the primary LumaKit Unicode string class.
+232. Added LKT::String copy and move construction.
+233. Added LKT::String copy and move assignment.
+234. Added LKT::String reserve, resize, clear, append and substring operations.
+235. Added LKT::String literal comparison and concatenation helpers.
+236. Added LKT::Vector<T> as the primary lightweight dynamic-array container.
+237. Added LKT::Vector<T> copy and move support for copyable element types.
+238. Added LKT::Vector<T> reserve, resize, push, pop, clear and indexed access operations.
+239. Added LKT::OwnPtr<T> for lightweight exclusive ownership without std::unique_ptr.
+240. Added derived-to-base move conversion support to LKT::OwnPtr<T> for visual-tree ownership.
+241. Added LKT::ByteBuffer as the byte-storage type used by file operations.
+242. Added LKT::StringArray as the standard LumaKit string-array type.
+243. Added LKT::Move, LKT::Min, LKT::Max and LKT::Clamp utility helpers.
+244. Replaced std fixed-width integer aliases in LumaKit Types with compiler/native typedefs.
+245. Reworked LKT::StringUtil to use LKT::String and LKT::StringArray.
+246. Reworked LKT::File to use LKT::String and LKT::ByteBuffer.
+247. Reworked UTF-8 file decoding to use Win32 MultiByteToWideChar with LumaKit storage.
+248. Reworked UTF-8 file encoding to use Win32 WideCharToMultiByte with LumaKit storage.
+249. Reworked LKT::Path without std::filesystem.
+250. Added LKT::Path::TempFile for tooling and temporary preview files.
+251. Reworked LKT::Time return types to use LKT primitives.
+252. Updated the LumaKit aggregate header to expose the new foundation types.
+253. Updated LumaKit project and filter files for the new foundation headers.
+254. Updated LumaKit version macros to v0.0.3.
+
+LumaUI STL removal and ownership refactor
+255. Replaced LumaUI std::wstring usage with LKT::String.
+256. Replaced LumaUI std::vector usage with LKT::Vector.
+257. Replaced LumaUI std::unique_ptr usage with LKT::OwnPtr.
+258. Replaced LumaUI std::shared_ptr brush ownership with exclusive LKT::OwnPtr ownership.
+259. Replaced Button std::function click handlers with a function pointer plus void* context.
+260. Removed STL algorithm dependencies from layout and input code.
+261. Removed STL numeric accumulation from Grid layout code.
+262. Removed STL memory, vector, string, functional, filesystem, algorithm and numeric headers from project-owned C++ code.
+263. Reworked UIElement names and FindName to use LKT::String.
+264. Reworked focusable-element collection to use LKT::Vector<UIElement*>.
+265. Reworked Panel child ownership to use LKT::Vector<LKT::OwnPtr<UIElement>>.
+266. Reworked Grid row/column definition storage to use LKT::Vector<GridLength>.
+267. Reworked Grid axis-size calculations to use LKT::Vector<float>.
+268. Reworked SolidColorBrush and LinearGradientBrush parsing ownership to use LKT::OwnPtr<Brush>.
+269. Reworked RenderContext text APIs to use LKT::String.
+270. Reworked TextBlock storage and APIs to use LKT::String.
+271. Reworked TextBox text, placeholder and caret editing to use LKT::String.
+272. Reimplemented TextBox character insertion and deletion without STL string operations.
+273. Reworked XamlReader attributes, strings, temporary collections and element ownership to use LumaKit types.
+274. Updated XAML version-specific diagnostics to v0.0.3.
+275. Added optional quitOnClose control to XamlReader::LoadWindow.
+276. Added WindowOptions::quitOnClose.
+277. Updated LUI::Window destruction behavior so auxiliary preview windows can close without terminating the process.
+278. Added LUI::Window::Destroy for explicit synchronous native-window destruction.
+279. Updated LumaUI version macros to v0.0.3.
+
+LumaDemo v0.0.3 maintenance
+280. Reworked LumaDemo to use LKT::String rather than std::wstring.
+281. Reworked LumaDemo Button handlers to use the new function-pointer/context event API.
+282. Added a DemoContext structure for lightweight event state.
+283. Updated LumaDemo status output to identify DPI-safe input and LumaKit-container validation.
+284. Kept the existing Grid, Canvas, TextBox and gradient acceptance surfaces for regression testing.
+
+LumaDesigner
+285. Added LumaDesigner as the third formal project in LumaSln.sln.
+286. Added LumaDesigner project references to LumaKit and LumaUI.
+287. Added Debug/Release and Win32/x64 project configurations for LumaDesigner.
+288. Added a multiline XAML source editor using the native Win32 EDIT control.
+289. Added Open command for existing .xaml files.
+290. Added Save command for the current .xaml file.
+291. Added Save As behavior when the current document has no path.
+292. Added Preview command using LUI::XamlReader and a real LUI::Window.
+293. Added F5 as the primary preview shortcut.
+294. Added Ctrl+Enter as an alternate preview shortcut.
+295. Added Ctrl+S as the save shortcut.
+296. Added status-area reporting for modified, saved, opened, successful-preview and XAML-error states.
+297. Added UTF-8 temporary preview-file generation using LKT::File and LKT::Path.
+298. Added preview-window positioning next to the Designer window.
+299. Added safe preview-window replacement when F5 is pressed repeatedly.
+300. Configured preview windows with quitOnClose=false so closing a preview does not close LumaDesigner.
+301. Added a Consolas-based source-editor font for readable XAML editing.
+302. Added an 8 MB editor text limit for the initial Designer implementation.
+303. Added DesignerSample.xaml as the default editable/previewable document.
+304. Added LumaDesigner post-build copying of DesignerSample.xaml next to the executable.
+305. Added LumaDesigner/README.md with build and usage instructions.
+306. Documented that the v0.0.3 Designer shell uses native multiline EDIT until LumaUI gains a multiline/code-editor control.
+
+Documentation and rules
+307. Updated the root README for the three-project LumaSln structure.
+308. Updated docs/ARCHITECTURE.md for DIP coordinates, LumaKit primitives, ownership and LumaDesigner.
+309. Updated docs/XAML.md to identify Width, Height, Grid and Canvas coordinates as DIPs.
+310. Added docs/CODING_RULES.md.
+311. Documented the no-std/STL/WTL/ATL/MFC policy as an ongoing project rule.
+312. Documented that C++17 is a language-mode baseline and not permission to introduce STL dependencies.
+313. Kept all new comments, diagnostics, documentation and development-facing UI strings in English.
+
+Validation performed for v0.0.3 package
+314. Scanned project-owned .h and .cpp files for std:: usage; no matches are permitted in the release package.
+315. Scanned project-owned .h and .cpp files for STL container/string headers used by previous versions; no matches are permitted in the release package.
+316. Scanned project-owned .h and .cpp files for WTL, ATL and MFC usage; no matches are permitted in the release package.
+317. Verified LumaSln.sln declares LumaKit, LumaUI and LumaDesigner.
+318. Verified LumaDesigner depends on LumaKit and LumaUI.
+319. Verified LumaUI continues to depend on LumaKit only.
+320. Verified LumaKit has no LumaUI dependency.
+321. Verified project and filter XML files are well-formed.
+322. Verified packaged XAML files are well-formed XML.
+323. Verified static project file references resolve to files included in the package.
+324. Verified new source comments and development-facing strings contain no Chinese localization text.
+
+Known limitations in v0.0.3
+325. The current generation environment cannot execute Visual Studio 2022 or the MSVC v143 Windows toolchain; final compile and runtime validation must be performed on Windows.
+326. LumaDesigner preview is currently a separate LumaUI top-level window rather than an embedded designer surface.
+327. LumaDesigner does not yet provide syntax highlighting, XAML IntelliSense, completion, element tree inspection or property editing.
+328. LumaDesigner currently recreates the preview window on each preview command rather than incrementally patching the existing visual tree.
+329. The Designer editor currently uses a native Win32 EDIT control because LumaUI TextBox is single-line.
+330. TextBox selection, clipboard editing, IME composition UI and horizontal scrolling remain future work.
+331. TextBox mouse caret placement still uses approximate character width rather than DirectWrite HitTestPoint.
+332. LKT::Vector and LKT::String are intentionally small foundation implementations and do not attempt STL-compatible API coverage.
+333. The custom foundation classes have not yet received dedicated allocation-failure or fuzz testing.
+334. ResourceDictionary, Style, ControlTemplate, binding, UI Automation, WIC images and animation remain future work.
+
+Next-version candidates after v0.0.3
+335. Add a dedicated multiline/code-editor control to LumaUI and migrate LumaDesigner away from the native EDIT control.
+336. Add embedded child-window hosting so LumaDesigner can display the preview beside the XAML editor.
+337. Add XAML syntax coloring and line numbers to LumaDesigner.
+338. Add a visual element tree and selected-element property inspector to LumaDesigner.
+339. Add DirectWrite HitTestPoint/HitTestTextPosition support to TextBox.
+340. Add TextBox selection and clipboard commands.
+341. Add robust IME composition and candidate-window positioning.
+342. Add ScrollViewer before large-content controls.
+343. Add Border, Rectangle, Ellipse, CheckBox, RadioButton and ToggleSwitch.
+344. Add ResourceDictionary and a compact style system.
+345. Add cached Direct2D and DirectWrite resources.
+
+346. Added a Windows 10 DPI-awareness compatibility fallback through Shcore!SetProcessDpiAwareness before using the legacy SetProcessDPIAware fallback.
+
+======================================================================
+LumaSln v1.0.0 - 2026-09-12
+======================================================================
+
+Version and release baseline
+347. Promoted the codebase from v0.0.3 to the first v1.0.0 application-development baseline.
+348. Updated LumaKit version macros to 1.0.0.
+349. Updated LumaUI version macros to 1.0.0.
+350. Updated the native LumaUI Window class version identifier to v100.
+351. Updated LumaDemo, LumaDesigner sample content and documentation to v1.0.0.
+352. Defined the release archive name as LumaSln_v100_2026_09_12.zip.
+
+Control hierarchy expansion
+353. Added ItemsControl as the reusable base for text-item controls.
+354. Added Selector as the reusable selected-index/selected-item base above ItemsControl.
+355. Added SelectionChanged callback support without std::function.
+356. Changed Button from final to extensible so button-family controls can derive from it.
+357. Added the protected Button::OnClick extension point.
+358. Added ToggleButton above Button.
+359. Added ToggleButton checked-state management.
+360. Added CheckedChanged callbacks without std::function.
+361. Added CheckBox derived from ToggleButton.
+362. Added CheckBox keyboard/mouse toggle behavior through the Button input path.
+363. Added CheckBox visual check mark, focus border and text rendering.
+364. Added ListBox derived from Selector.
+365. Added ListBox selected-row rendering.
+366. Added ListBox mouse selection.
+367. Added ListBox Up/Down keyboard selection.
+368. Added ListBox mouse-wheel scrolling.
+369. Added ComboBox derived from Selector.
+370. Added ComboBox open/close state and in-surface drop-down rendering.
+371. Added ComboBox mouse selection.
+372. Added ComboBox Up/Down keyboard selection.
+373. Added ComboBox Enter/Space open behavior and Escape close behavior.
+374. Added TreeNode storage for lightweight tree data.
+375. Added TreeView parent/child hierarchy support.
+376. Added TreeView selection callbacks.
+377. Added TreeView expand/collapse behavior.
+378. Added TreeView mouse selection and expand/collapse hit regions.
+379. Added TreeView Up/Down/Left/Right keyboard navigation.
+380. Added TreeView mouse-wheel scrolling.
+381. Added MenuBar as a windowless LumaUI control.
+382. Added MenuBar command IDs and click callbacks.
+383. Added PopupMenu as a lightweight Win32 HMENU wrapper.
+384. Added PopupMenu items, separators, disabled state and TrackPopupMenuEx command return.
+385. Added UIElement ToolTip text support.
+386. Added ToolTip as a native tooltip wrapper owned by LumaUI Window.
+387. Added automatic ToolTip show/hide when the hovered UIElement changes.
+388. Added TrayIcon as a Shell_NotifyIconW wrapper.
+389. Added TrayIcon tooltip updates.
+390. Added TrayIcon balloon notification support.
+391. Added TrayIcon callback handling through a message-only Win32 window.
+392. Added TrayIcon resource-icon creation helper.
+
+Input and event routing
+393. Added MouseWheelEventArgs.
+394. Added UIElement::OnMouseWheel.
+395. Added WM_MOUSEWHEEL handling in LUI::Window.
+396. Added screen-pixel to client-DIP conversion for wheel-event hit testing.
+397. Routed mouse-wheel events to the windowless hit element.
+
+XAML v1.0.0
+398. Added CheckBox element creation to XamlReader.
+399. Added CheckBox Text, IsChecked and FontSize parsing.
+400. Added ListBox element creation to XamlReader.
+401. Added ComboBox element creation to XamlReader.
+402. Added pipe-delimited Items parsing for ListBox and ComboBox.
+403. Added SelectedIndex parsing for selector controls.
+404. Added ItemHeight and FontSize parsing for ListBox.
+405. Added TreeView element creation to XamlReader.
+406. Added compact root-node Items parsing for TreeView.
+407. Added MenuBar element creation to XamlReader.
+408. Added compact pipe-delimited menu-title parsing.
+409. Added common ToolTip attribute parsing for every UIElement.
+410. Updated version-specific XAML diagnostics to v1.0.0.
+
+Thread-safety architecture
+411. Added LKT::Mutex implemented with Win32 CRITICAL_SECTION.
+412. Added LKT::MutexGuard for scoped Mutex ownership without STL.
+413. Added LKT::ReadWriteLock implemented with Win32 SRWLOCK.
+414. Added LKT::Event implemented with Win32 event handles.
+415. Added LKT::AtomicInt32 implemented with Win32 Interlocked operations.
+416. Added LKT::CurrentThreadId helper.
+417. Added LUI::Dispatcher.
+418. Added Dispatcher UI-thread initialization and thread identity tracking.
+419. Added a thread-safe Dispatcher pending-work queue protected by LKT::Mutex.
+420. Added Dispatcher::Post for asynchronous worker-thread to UI-thread callbacks.
+421. Added Dispatcher::Invoke for synchronous worker-thread to UI-thread callbacks.
+422. Added Dispatcher shutdown handling.
+423. Integrated Dispatcher initialization into Application::Initialize.
+424. Integrated Dispatcher wake-message processing into Application::Run.
+425. Added Application::GetDispatcher.
+426. Added Window::CheckAccess.
+427. Added UIElement::CheckAccess.
+428. Added thread-affinity guards to core UIElement geometry/name/attached-layout setters.
+429. Added thread-affinity guards to Control visual-property setters.
+430. Added thread-affinity guards to TextBlock setters.
+431. Added thread-affinity guards to Button setters and handler registration.
+432. Added thread-affinity guards to TextBox setters.
+433. Added thread-affinity guards to Panel child/background mutation.
+434. Added thread-affinity guards to Grid and StackPanel layout mutation.
+435. Added thread-affinity guards to ItemsControl, Selector, ToggleButton, TreeView and MenuBar mutation paths.
+436. Added thread-affinity guards to Window content, title, focus and native-window mutation paths.
+437. Kept Direct2D on the UI thread using the existing single-threaded Direct2D factory.
+438. Documented that LumaKit String/Vector remain intentionally unsynchronized primitives and shared instances require LumaKit locks.
+
+LumaDemo v1.0.0
+439. Redesigned LumaDemo as a v1.0.0 control gallery.
+440. Added CheckBox acceptance surface.
+441. Added ListBox acceptance surface.
+442. Added ComboBox acceptance surface.
+443. Added TreeView acceptance surface with programmatic hierarchy creation.
+444. Added MenuBar and PopupMenu acceptance path.
+445. Added ToolTip acceptance text to multiple controls.
+446. Added TrayIcon acceptance path and tray popup commands.
+447. Added TrayIcon balloon-notification acceptance command.
+448. Added a real Win32 worker-thread acceptance path.
+449. Added Dispatcher::Post UI update from the worker thread.
+450. Added runtime status output for selector and TreeView changes.
+451. Kept TextBox, Grid, Canvas, brush/gradient and DPI regression surfaces.
+
+LumaDesigner and documentation
+452. Updated DesignerSample.xaml to exercise v1.0.0 CheckBox, ComboBox and ListBox parsing.
+453. Updated the root README for v1.0.0 controls and threading.
+454. Updated docs/ARCHITECTURE.md for the expanded hierarchy and Dispatcher model.
+455. Updated docs/XAML.md for new controls, Items syntax and ToolTip.
+456. Updated docs/CODING_RULES.md with UI-thread-affinity rules.
+457. Added docs/THREADING.md.
+458. Added docs/CONTROLS.md with the v1.0.0 inheritance tree and control categories.
+459. Updated LumaDemo README with v1.0.0 acceptance checks.
+460. Updated LumaDesigner README to v1.0.0.
+
+Known limitations in v1.0.0
+461. The current generation environment cannot execute Visual Studio 2022 or the MSVC v143 Windows toolchain; final Windows compile/runtime validation is still required.
+462. ComboBox currently renders its drop-down in the same LumaUI render surface rather than using a separate popup HWND.
+463. ListBox and TreeView use lightweight row scrolling rather than a reusable ScrollViewer/ScrollBar implementation.
+464. TreeView XAML Items currently creates root nodes only; hierarchical trees are richer through the C++ AddNode API.
+465. MenuBar XAML currently assigns sequential command IDs; programmatic construction is used for explicit IDs and richer command behavior.
+466. ToolTip currently appears immediately when the hovered element changes; configurable hover delay is not yet implemented.
+467. TextBox remains single-line and still lacks selection, clipboard commands, IME composition UI and DirectWrite hit-test caret placement.
+468. ResourceDictionary, Style, ControlTemplate, Binding, data templates, UI Automation, WIC image controls and animation remain future work.
+469. UI thread safety follows the thread-affinity model: callers must use Dispatcher for cross-thread reads/writes rather than directly sharing visual objects.
+
+Next candidates after v1.0.0
+470. Add ScrollViewer and ScrollBar and migrate ListBox/TreeView to the common scrolling layer.
+471. Add RadioButton and ToggleSwitch above ToggleButton.
+472. Add TabControl and TabItem.
+473. Add Border, Rectangle, Ellipse and Image/WIC support.
+474. Add multiline TextBox/code-editor primitives and migrate LumaDesigner away from native EDIT.
+475. Add resource/style/template infrastructure.
+476. Add UI Automation and accessibility providers.
+477. Add data binding and observable collection support using LumaKit primitives.
+478. Add popup-window infrastructure for ComboBox, ContextMenu and future flyouts.
+479. Add dedicated Windows/MSVC automated build and runtime acceptance coverage.
+480. Hardened Dispatcher::Invoke with reference-counted internal wait state so timeout, shutdown and later UI execution cannot signal a closed event handle.
+481. Added ReadLockGuard and WriteLockGuard for scoped LKT::ReadWriteLock usage.
+482. Added UI-thread-affinity guarding to UIElement parent mutation.
+483. TreeView mouse-wheel scrolling is clamped so repeated downward wheel input cannot scroll past the last visible node.
+484. PopupMenu now activates its owner window before TrackPopupMenuEx for more reliable Windows popup-menu dismissal behavior.
+485. TrayIcon explicitly includes the wide-character CRT declarations used by its bounded tooltip and balloon-text copies.
+486. Revalidated the new control hierarchy and Dispatcher sources with an independent C++17 syntax-only pass using Windows API interface stubs.
+487. Revalidated all Visual Studio project, filter and XAML XML files and confirmed that every concrete project source reference resolves to an existing file.
+488. Revalidated all project-owned C/C++ and XAML sources and confirmed no std::, STL string/container headers, WTL, ATL, MFC or CJK source text is present.
+489. Prepared the v1.0.0 release package using the established LumaSln_v100_YYYY_MM_DD.zip naming convention.
+
+
+Version: 1.1.0
+Build tag: v110
+Release date: 2026-09-12
+This archive: LumaSln_v110_2026_09_12.zip
+
+v1.1.0 - Framework completion pass
+----------------------------------
+490. Added an owned native popup-window path to LumaUI WindowOptions.
+491. Added owner-HWND support for LumaUI popup windows.
+492. Added close-on-deactivate behavior for popup windows.
+493. Added close-on-Escape behavior for popup windows.
+494. Changed ComboBox drop-down rendering from the parent render surface to a real owned WS_POPUP HWND.
+495. ComboBox popup now has its own LumaUI Window, Direct2D render target, focus path and DPI conversion.
+496. Added popup ListBox synchronization with the owning ComboBox selection.
+497. Added popup deactivation invalidation so the owning ComboBox immediately redraws its open state.
+498. Added ScrollState as the common viewport/extent/offset/clamping model.
+499. Added ScrollState thumb-size and thumb-offset calculations.
+500. Added the reusable single-content ScrollViewer control.
+501. Added ScrollViewer vertical and horizontal offsets.
+502. Added ScrollViewer clipping.
+503. Added ScrollViewer mouse-wheel handling.
+504. Added ScrollViewer lightweight vertical and horizontal scroll indicators.
+505. Migrated ListBox scrolling to the shared ScrollState model.
+506. Migrated TreeView scrolling to the shared ScrollState model.
+507. Preserved ListBox selection visibility while using shared scrolling.
+508. Preserved TreeView selection visibility while using shared scrolling.
+509. Added DirectWrite text hit testing to RenderContext.
+510. Added DirectWrite caret-position hit testing to RenderContext.
+511. Added DirectWrite selection-range rendering support to RenderContext.
+512. Added RenderContext opacity layers for animated UIElement opacity.
+513. Added TextBox mouse selection and drag selection.
+514. Added TextBox Shift+Arrow selection extension.
+515. Added TextBox Select, SelectAll, SelectionStart and SelectionLength APIs.
+516. Added Ctrl+A, Ctrl+C, Ctrl+X and Ctrl+V handling.
+517. Added CF_UNICODETEXT clipboard copy, cut and paste.
+518. Added TextBox read-only behavior.
+519. Added TextBox multiline input through AcceptsReturn.
+520. Added multiline DirectWrite word wrapping and hit testing.
+521. Added WM_IME_STARTCOMPOSITION handling.
+522. Added WM_IME_COMPOSITION handling for composition and result strings.
+523. Added WM_IME_ENDCOMPOSITION cleanup.
+524. Added ImmSetCompositionWindow positioning for windowless TextBox caret location.
+525. Added ImmSetCandidateWindow positioning for IME candidate UI.
+526. Added in-place IME composition rendering and composition underline.
+527. Added single-notification selection replacement during TextBox insertion.
+528. Added hierarchical TreeView XAML parsing with nested TreeViewItem.
+529. Added TreeViewItem Header/Text parsing.
+530. Added TreeViewItem IsExpanded parsing.
+531. Added TreeViewItem IsSelected parsing.
+532. Added UIElement ToolTipDelay with a 600 ms default.
+533. Added XAML ToolTipDelay property support.
+534. Added Window tooltip scheduling through a dedicated timer.
+535. Added delayed tooltip cancellation on hover change, mouse leave and mouse down.
+536. Added ResourceDictionary value storage.
+537. Added recursive StaticResource resolution with bounded depth.
+538. Added keyed String resources.
+539. Added SolidColorBrush resources.
+540. Added LinearGradientBrush resources.
+541. Added implicit Style lookup by TargetType.
+542. Added explicit Style lookup by x:Key.
+543. Added Style Setter support.
+544. Added Style BasedOn inheritance.
+545. Added deterministic replacement of duplicate keyed and implicit styles.
+546. Added lightweight setter-based ControlTemplate resources.
+547. Added deterministic replacement of duplicate ControlTemplate keys.
+548. Added template application before local XAML attributes.
+549. Added the shared PropertyEngine used by resources, binding and animation.
+550. Added ElementName binding parsing.
+551. Added OneWay binding.
+552. Added TwoWay binding.
+553. Added OneTime binding.
+554. Added property-change notifications to key UIElement and control properties.
+555. Added BindingManager registration after visual-tree attachment.
+556. Added binding re-entrancy protection.
+557. Added binding refresh after Window content attachment.
+558. Added DoubleAnimation infrastructure.
+559. Added Linear, EaseIn, EaseOut and EaseInOut easing modes.
+560. Added animation of Width, Height, Opacity, CornerRadius and FontSize.
+561. Added ScrollViewer offset animation support.
+562. Added Window.Animations XAML collection.
+563. Added TargetName/Property/From/To/Duration/Easing DoubleAnimation parsing.
+564. Added AutoReverse animation parsing and execution.
+565. Added a 16 ms Window animation timer while animations are active.
+566. Added WM_GETOBJECT integration for UI Automation.
+567. Added a raw UI Automation provider using UiaReturnRawElementProvider.
+568. Exposed the LumaUI logical visual tree as UI Automation fragments.
+569. Added Name, AutomationId, ClassName and ControlType automation properties.
+570. Added focus, enabled and screen-bounds automation properties.
+571. Added Button Invoke pattern support.
+572. Added CheckBox Toggle pattern support.
+573. Added TextBox Value pattern support.
+574. Added UI Automation fragment navigation and runtime IDs.
+575. Marshalled mutating UI Automation actions through Dispatcher when invoked off the UI thread.
+576. Added UI-thread-safe automation Focus, Invoke, Toggle and SetValue paths.
+577. Updated LumaDemo to validate all v1.1.0 framework additions.
+578. Added ResourceDictionary, explicit/implicit Style and ControlTemplate usage to LumaDemo.
+579. Added OneWay and TwoWay binding acceptance surfaces to LumaDemo.
+580. Added startup DoubleAnimation acceptance surfaces to LumaDemo.
+581. Added a multiline TextBox selection/clipboard/IME acceptance surface to LumaDemo.
+582. Replaced programmatic LumaDemo TreeView population with nested TreeViewItem XAML.
+583. Added a standalone ScrollViewer acceptance surface to LumaDemo.
+584. Updated ComboBox acceptance text to identify its separate popup HWND.
+585. Updated LumaDesigner sample XAML to exercise v1.1.0 resources, binding, animation, multiline TextBox, popup ComboBox and hierarchical TreeView.
+586. Added docs/FRAMEWORK_SERVICES.md.
+587. Added docs/AUTOMATION.md.
+588. Updated docs/XAML.md for the v1.1.0 XAML subset.
+589. Updated root and example READMEs for v1.1.0.
+590. Regenerated LumaUI Visual Studio filters to include every new source/header.
+591. Continued enforcing no std::, STL containers/strings, WTL, ATL or MFC in project-owned C/C++ code.
+592. Kept the UI-thread-affinity + Dispatcher concurrency model for all new framework services.
+593. Syntax-checked the new resource/property/binding/animation/scroll/list/tree/combo/text-box sources with a C++17 MS-extension validation pass and Windows interface stubs where applicable.
+594. Prepared the v1.1.0 package using the established LumaSln_v110_YYYY_MM_DD.zip naming convention.
+
+Defined v1.1.0 scope notes
+595. ControlTemplate is intentionally a lightweight setter-based appearance recipe in v1.1.0; it is not WPF's arbitrary nested visual-tree template language.
+596. Binding is ElementName/property based; data-context reflection and observable collection binding are not part of this lightweight v1.1.0 scope.
+597. UI Automation exposes the real LumaUI element tree and core Invoke/Toggle/Value patterns; richer per-item selection providers can be expanded in later control-specific work.
+598. TextBox supports multiline entry, selection, clipboard and IME composition; advanced code-editor services such as syntax coloring and virtualized document storage remain separate future controls.
+
+LumaSln v1.1.1 - 2026-09-13
+
+Hotfix: Windows SDK 10.0.26100 UI Automation header compatibility
+599. Fixed an MSVC/IntelliSense error in UIAutomationCore.h where the COM `interface` macro was undefined.
+600. Replaced direct inclusion of UIAutomationCore.h in the public Automation header with the Microsoft-recommended UIAutomation.h umbrella header.
+601. Added an explicit objbase.h include before UIAutomation.h so COM base declarations and the `interface` macro are established before UI Automation provider interfaces are parsed.
+602. Removed the redundant direct UIAutomationCore.h include from Automation.cpp.
+603. Kept UI Automation provider behavior, WM_GETOBJECT handling, Invoke/Toggle/Value patterns, and Dispatcher marshalling unchanged.
+604. Bumped LumaUI patch version from 1.1.0 to 1.1.1.
+605. Kept LumaKit at 1.1.0 because this hotfix changes only LumaUI's Windows UI Automation include chain.
+
+LumaSln v1.1.2 - 2026-09-13
+
+Hotfix: duplicate Window constructor link protection and no-template conversion
+606. Investigated the LumaDemo LNK2005 report for LUI::Window::Window().
+607. Removed the out-of-line LUI::Window::Window() definition entirely and defaulted the constructor in Window.h, eliminating a separate strong constructor definition from LumaUI.lib.
+608. Confirmed that LumaDemo compiles only Main.cpp and does not include or compile Window.cpp directly.
+609. Added a unique per-project IntDir for LumaKit, LumaUI, LumaDesigner and LumaDemo.
+610. Added a unique per-project OutDir for LumaKit, LumaUI, LumaDesigner and LumaDemo.
+611. Added an explicit per-project TargetName so stale or cross-project object/library artifacts cannot be reused under an ambiguous target path.
+612. Moved BindingManager/AnimationManager owner initialization into Window::Create() and bumped the native window class name to LumaUI.NativeWindow.v112.
+613. Established a new hard coding rule: project-owned C++ code must not use C++ templates.
+614. Removed the template LKT::Vector<T> implementation.
+615. Removed the template LKT::OwnPtr<T> implementation.
+616. Removed template Utility helpers and replaced Min, Max and Clamp with explicit non-template overloads.
+617. Added non-template LKT::PointerArray for dynamically sized non-owning pointer storage.
+618. Added non-template LKT::FloatArray for dynamically sized float storage.
+619. Reimplemented LKT::StringArray as a dedicated non-template string container.
+620. Reimplemented LKT::ByteBuffer as a dedicated non-template byte container.
+621. Converted Panel child storage from Vector<OwnPtr<UIElement>> to PointerArray with explicit ownership and destruction.
+622. Converted Window root-content ownership to an explicit UIElement pointer ownership contract.
+623. Converted ScrollViewer content ownership to an explicit UIElement pointer ownership contract.
+624. Converted Control and Panel brush ownership to explicit Brush pointer ownership contracts.
+625. Converted ComboBox popup Window ownership to an explicit Window pointer ownership contract.
+626. Converted TreeView node storage to PointerArray with explicit TreeNode lifetime management.
+627. Converted MenuBar item storage to PointerArray with explicit MenuBarItem lifetime management.
+628. Converted ResourceDictionary, Style and ControlTemplate internal storage to non-template PointerArray containers.
+629. Converted BindingManager, AnimationManager and Dispatcher queues to non-template PointerArray containers.
+630. Converted Grid row/column definitions to the dedicated non-template GridLengthArray.
+631. Converted Grid calculated axis sizes to LKT::FloatArray.
+632. Converted XAML attribute and pending-animation storage to dedicated non-template local list classes backed by LKT::PointerArray.
+633. Removed all OwnPtr/Move ownership transfer from the XAML parser and replaced it with explicit pointer transfer and error-path cleanup.
+634. Updated LumaKit and LumaUI public umbrella headers and Visual Studio project files for the new non-template types.
+635. Updated docs/CODING_RULES.md to permanently prohibit project-owned C++ templates in addition to std/STL/WTL/ATL/MFC.
+636. Bumped both LumaKit and LumaUI versions to 1.1.2 because the no-template conversion changes both public foundations.
+
+LumaSln v1.2.0 - 2026-09-20
+
+Common control expansion
+637. Bumped LumaUI from v1.1.2 to v1.2.0.
+638. Kept LumaKit at v1.1.2 because this release does not require a new LumaKit public foundation API.
+639. Added CommonControls.h/CommonControls.cpp as the v1.2 common desktop-control implementation unit.
+640. Added RadioButton with GroupName-based mutual exclusion inside a common parent panel.
+641. Added ToggleSwitch using the existing ToggleButton state/event foundation.
+642. Added Slider with Minimum, Maximum, Value, Step and horizontal/vertical orientation.
+643. Added Slider mouse dragging, focus and keyboard Home/End/arrow interaction.
+644. Added ProgressBar with Minimum, Maximum, Value, ShowValue, foreground and rounded-background styling.
+645. Added TabControl and TabItem for multi-page application surfaces.
+646. Added TabControl header hit testing and SelectedIndex switching.
+647. Made StackPanel inheritable so TabItem can reuse its lightweight vertical/horizontal layout behavior.
+648. Added GroupBox with Header and HeaderFontSize support.
+649. Added Border with Background, BorderColor, BorderThickness, CornerRadius and Padding support.
+650. Added Separator with horizontal/vertical orientation, Color and LineThickness.
+651. Registered all v1.2 controls in the XAML object factory.
+652. Extended PropertyEngine for new control properties and type names.
+653. Added Slider and ProgressBar Value access to PropertyEngine so binding/animation infrastructure can address their values.
+654. Added TabControl SelectedIndex property access through PropertyEngine.
+655. Added TextBox WordWrap property support.
+
+Unified overlay scrolling
+656. Added OverlayScrollBars as a shared non-template scrollbar controller.
+657. Kept ScrollState as the common viewport/extent/offset calculation primitive.
+658. Added shared vertical and horizontal thumb geometry based on viewport/extent ratio.
+659. Added minimum interactive thumb sizing.
+660. Added pointer-within visibility state for overlay scrollbars.
+661. Added direct vertical scrollbar thumb dragging.
+662. Added direct horizontal scrollbar thumb dragging.
+663. Added overlay scrollbar drawing after content so scrollbars remain visually above the control surface.
+664. Added UIElement::OnPointerWithinChanged for ancestor-aware pointer-presence notifications.
+665. Updated Window mouse routing to propagate pointer-within state through the hovered element's ancestor chain.
+666. Updated ScrollViewer to use OverlayScrollBars for both axes.
+667. Updated ScrollViewer hit testing so visible scrollbar thumbs can capture mouse dragging without converting child content into HWND controls.
+668. Updated ListBox to use the shared vertical overlay scrollbar instead of its private scrollbar rendering code.
+669. Updated TreeView to use the shared vertical overlay scrollbar instead of its private scrollbar rendering code.
+670. Updated ComboBox popup scrolling transitively through its ListBox implementation.
+671. Updated TextBox to use shared horizontal and vertical ScrollState instances plus OverlayScrollBars.
+672. Added TextBox content extent measurement through DirectWrite.
+673. Added TextBox horizontal scrolling for non-wrapped content.
+674. Added TextBox vertical scrolling for multiline content.
+675. Added TextBox WordWrap control; WordWrap=False allows horizontal overflow and horizontal scrollbar use.
+676. Updated TextBox hit testing, selection rendering, caret positioning and IME composition rendering to operate in scrolled text coordinates.
+677. Added TextBox mouse-wheel vertical scrolling.
+678. Added caret visibility maintenance after keyboard/text input navigation.
+679. Preserved the existing DIP-only LumaUI geometry rule for all new scrollbar calculations.
+
+LumaDemo and documentation
+680. Rebuilt LumaDemo as a tabbed multi-page control gallery.
+681. Added a dedicated Button page with default, accent, pill and gradient examples.
+682. Added dedicated CheckBox, RadioButton and ToggleSwitch pages.
+683. Added a dedicated TextBox page with single-line, read-only and oversized multiline-editor examples.
+684. Added a deliberate long-line/long-document TextBox acceptance case for simultaneous horizontal and vertical overlay scrolling.
+685. Added dedicated ComboBox, ListBox and TreeView pages.
+686. Added enough ListBox/TreeView data to force vertical scrollbar display and thumb dragging.
+687. Added dedicated Slider and ProgressBar pages with multiple ranges/styles/orientations.
+688. Added a dedicated ScrollViewer page with content larger than both viewport axes.
+689. Added dedicated Border, GroupBox and Separator pages.
+690. Added a dedicated MenuBar page while retaining PopupMenu/TrayIcon integration in LumaDemo code.
+691. Added docs/CONTROLS_V120.md describing the v1.2 control hierarchy and control set.
+692. Added docs/SCROLLING_V120.md documenting overlay scrollbar behavior and coordinate rules.
+693. Updated the root README and LumaDemo README for v1.2.0.
+694. Updated the LumaUI Visual Studio project and filters for the new common-control source/header files.
+695. Bumped the native Win32 host class name to LumaUI.NativeWindow.v120.
+696. Continued enforcing English comments, diagnostics and demo UI strings.
+697. Continued enforcing no project-owned C++ templates, std/STL, WTL, ATL or MFC.
+698. Kept UI-thread affinity and Dispatcher rules unchanged for every new control.
+699. Prepared the release using the established LumaSln_v120_YYYY_MM_DD.zip naming convention.
+
+LumaSln v1.2.1 - 2026-09-20
+
+XAML parser hotfix
+700. Bumped LumaUI from v1.2.0 to v1.2.1; LumaKit remains v1.1.2 because no LumaKit public API changed.
+701. Added an explicit non-template default constructor to the internal XAML AttributeList helper.
+702. Added an explicit non-template default constructor to the internal PendingAnimationList helper.
+703. Fixed MSVC errors reporting no appropriate default constructor for AttributeList at local parser declarations such as `AttributeList attributes;`.
+704. Fixed the matching no-default-constructor error for PendingAnimationList used by animation parsing.
+705. Preserved deleted copy construction/assignment for both helper lists so ownership of heap-allocated parser items cannot be duplicated accidentally.
+706. Preserved the project rule prohibiting project-owned C++ templates, std/STL, WTL, ATL and MFC.
+707. No control behavior, XAML syntax or public LumaUI API semantics were changed by this hotfix.
+708. Prepared the hotfix using the established LumaSln_v121_YYYY_MM_DD.zip naming convention.
+
+LumaSln v1.3.0 - 2026-09-20
+
+Popup menu positioning
+709. Added PopupMenu::Show(HWND owner) as the default cursor-positioned popup entry point.
+710. PopupMenu::Show(HWND owner) now calls GetCursorPos at show time and uses the current mouse screen coordinates as the TrackPopupMenuEx origin.
+711. Preserved PopupMenu::Show(HWND owner, int screenX, int screenY) for explicit application-controlled popup positioning.
+712. Updated the LumaDemo MenuBar popup example to use the cursor-positioned Show(owner) overload.
+713. Updated the LumaDemo TrayIcon right-click menu to use the same cursor-positioned popup behavior.
+
+Virtual DataGrid
+714. Added LUI::DataGrid as the framework table/grid control for tabular desktop data.
+715. Added the non-template IDataGridSource interface so applications can expose very large logical row sets without allocating matching UI objects.
+716. Added DataGridColumn with explicit header text and fixed DIP width.
+717. Added reusable DataGridRow visual containers owned by DataGrid.
+718. Implemented viewport row virtualization: DataGrid creates only ceil(viewportHeight / rowHeight) plus a small overscan number of DataGridRow UI objects.
+719. Implemented row-container recycling by rebinding existing DataGridRow instances to new logical data indices when the vertical offset changes.
+720. Kept DataGrid UI-object count independent from IDataGridSource::RowCount().
+721. Added on-demand IDataGridSource::GetCellText(row, column, text) calls only for realized rows that are rendered.
+722. Added vertical ScrollState support using logical data extent = rowCount * rowHeight.
+723. Added horizontal ScrollState support using the summed DataGridColumn widths.
+724. Reused the common OverlayScrollBars controller for DataGrid horizontal and vertical scrolling.
+725. Added mouse-wheel row scrolling.
+726. Added direct overlay scrollbar thumb dragging on both axes.
+727. Added row selection by mouse.
+728. Added Up/Down/Home/End keyboard row selection and automatic selected-row visibility.
+729. Added alternating-row rendering.
+730. Added optional grid-line rendering.
+731. Added a fixed header row rendered above virtual data rows.
+732. Added selected-row highlighting and keyboard focus indication.
+733. Added RealizedRowCount() and FirstRealizedDataIndex() diagnostics for virtualization acceptance tests.
+734. Added row-height, header-height and font-size configuration.
+735. Added DataGrid XAML element registration.
+736. Added compact XAML column declarations using Columns="Header:Width|Header:Width".
+737. Added XAML RowHeight, HeaderHeight, FontSize, GridLinesVisible and AlternatingRows handling.
+738. Added DataGrid to the LumaUI umbrella header and Visual Studio project files.
+
+LumaDemo and documentation
+739. Added a dedicated DataGrid page to the LumaDemo control gallery.
+740. Added a generated 100,000-row IDataGridSource acceptance data set without storing 100,000 UI rows.
+741. Added live DataGrid diagnostics showing selected logical row, realized row UI count and first realized data index.
+742. Updated LumaDemo branding to v1.3.0.
+743. Added docs/DATAGRID_V130.md describing the virtualization model, API and XAML usage.
+744. Updated the root README with v1.3.0 PopupMenu and DataGrid highlights.
+745. Bumped the native Window class name to LumaUI.NativeWindow.v130.
+746. Bumped LumaUI version macros to 1.3.0.
+747. Continued enforcing no project-owned C++ templates, std/STL, WTL, ATL or MFC.
+748. Continued using LumaKit String/PointerArray and explicit ownership rules for new framework code.
+749. Prepared the release using the established LumaSln_v130_YYYY_MM_DD.zip naming convention.
+
+LumaSln v1.4.0 - 2026-09-21
+
+DataGrid header interaction and row events
+750. Bumped LumaUI from v1.3.0 to v1.4.0; LumaKit remains unchanged because no LumaKit public API changed.
+751. Added framework-level mouse double-click dispatch through CS_DBLCLKS and WM_LBUTTONDBLCLK.
+752. Added UIElement::OnMouseDoubleClick so controls can receive native Windows double-click semantics without polling timestamps.
+753. Added DataGrid ColumnHeaderClickHandler with an independent callback for completed header clicks.
+754. Added DataGrid RowClickHandler with an independent callback for completed single row clicks.
+755. Added DataGrid RowDoubleClickHandler with an independent callback for native row double-clicks.
+756. Preserved SelectionChangedHandler as a separate semantic event instead of conflating selection and clicking.
+757. Added DataGrid ColumnWidthChangedHandler reporting column index, old width and new width after a resize drag completes.
+758. Added SetColumnWidth and ColumnWidth public APIs.
+759. Added ColumnResizable configuration and XAML ColumnResizable parsing.
+760. Added header hover and pressed visual states.
+761. Added approximately 5-DIP header-separator hit zones for direct column resizing.
+762. Added IDC_SIZEWE cursor feedback while the pointer is over a resizable header separator.
+763. Added mouse-capture-compatible separator dragging using the existing Window input routing path.
+764. Column resizing updates horizontal extent and cell geometry without creating new DataGridRow objects.
+765. Preserved viewport row virtualization and IDataGridSource on-demand cell retrieval while resizing columns.
+766. Added active resize-line rendering in the DataGrid header.
+767. Updated the 100,000-row LumaDemo DataGrid page with header-click, row-click, row-double-click and column-width event diagnostics.
+
+Windowless modal dialog
+768. Added LUI::ModalDialog as a full-client windowless modal layer.
+769. ModalDialog does not create a new HWND and renders on the owning Window Direct2D surface.
+770. Added Window::ShowModal(UIElement*, width, height), which takes ownership of the supplied modal content root.
+771. Added Window::CloseModal(), HasModal() and ActiveModal().
+772. Added a full-client semi-transparent black overlay rendered above the normal Window content.
+773. Added a centered dialog surface rendered above the overlay.
+774. Dialog width and height are clamped to the current Window client area minus a configurable outer margin.
+775. ModalDialog automatically re-centers when the main Window is resized or DPI/layout changes.
+776. Added configurable overlay color, dialog background, border color, corner radius and content padding.
+777. Modal hit testing blocks mouse input from reaching controls below the overlay while leaving those controls visible.
+778. Window input routing now uses the active modal layer as the mouse hit-test root while a modal is present.
+779. Window Tab navigation now collects focusable elements only from the active modal layer.
+780. Window::FocusElement rejects programmatic focus moves into underlying content while a modal layer is active.
+781. Escape requests closure of the active modal before normal Window Escape behavior is processed.
+782. CloseModal posts an internal Window message so a modal Button can request closure without deleting its visual ancestry during its own callback.
+783. Added targeted BindingManager::RemoveForTree cleanup before a modal visual tree is destroyed.
+784. Added targeted AnimationManager::RemoveForTree cleanup before a modal visual tree is destroyed.
+785. UI Automation root navigation exposes the active modal tree instead of underlying Window content while the modal is open.
+786. Added a dedicated Modal page to LumaDemo demonstrating the semi-transparent overlay, centered dialog, focus trapping and Escape/Close behavior.
+
+Project, documentation and validation
+787. Added ModalDialog.h and ModalDialog.cpp to the LumaUI Visual Studio project and filters.
+788. Added ModalDialog to the LumaUI umbrella header.
+789. Added docs/DATAGRID_V140.md describing DataGrid event semantics and column resizing.
+790. Added docs/MODAL_V140.md describing the no-new-HWND modal model and ownership rules.
+791. Updated the root README and LumaDemo README for v1.4.0.
+792. Updated LumaDesigner branding to v1.4.0 while keeping preview compatibility with the same XamlReader.
+793. Bumped the native Window class name to LumaUI.NativeWindow.v140.
+794. Continued enforcing no project-owned C++ templates, std/STL, WTL, ATL or MFC.
+795. Continued enforcing UI-thread affinity and Dispatcher rules for new APIs.
+796. Preserved English-only project comments, diagnostics and sample UI text.
+797. Prepared the release using the established LumaSln_v140_YYYY_MM_DD.zip naming convention.
+798. Window::SetContent now closes any active modal first so replacing the normal content cannot leave modal bindings or focus state attached to obsolete visuals.
+799. Added static syntax checks for the new DataGrid/ModalDialog code and the updated non-template Binding/Animation cleanup paths using local compatibility stubs.
+800. Completed XML/project-reference, prohibited-dependency, English-source and package-integrity validation for v1.4.0.
+
+v1.5.0
+
+Windowless popup layer
+801. Added a dedicated Window popup visual layer rendered above normal content and below the modal layer.
+802. Added Window::ShowPopup(), ClosePopup(), HasPopup(), IsPopupOpenFor() and PopupContent().
+803. Popup content shares the owning Window HWND, Direct2D render target, DPI space, focus chain and message loop.
+804. Popup layout is expressed in client DIP coordinates and is clamped/repositioned to remain inside the owning Window.
+805. Clicking outside an active popup closes it without creating or activating another native window.
+806. Escape closes the active popup before normal Window Escape processing.
+807. Popup visual trees receive targeted BindingManager and AnimationManager cleanup before destruction.
+808. Popup focus is constrained to the popup tree plus its logical owner while the popup is open.
+809. Window rendering order is now normal content, popup overlay, custom caption and modal overlay.
+
+ComboBox
+810. Removed the ComboBox owned popup Window implementation.
+811. Removed ComboBox use of WS_POPUP, WS_BORDER and WS_EX_TOOLWINDOW.
+812. ComboBox now creates only a ListBox and places it in the owning Window popup layer.
+813. ComboBox drop-down coordinates are based on the ComboBox arranged bounds in the same DIP coordinate system.
+814. ComboBox selection closes the popup through the Window deferred popup-close message and restores logical owner focus.
+
+Menu
+815. Removed PopupMenu use of CreatePopupMenu, AppendMenuW, DestroyMenu and TrackPopupMenuEx.
+816. Added a windowless LumaUI PopupMenuView rendered by Direct2D in the Window popup layer.
+817. PopupMenu items, disabled state, separators and hover state are now drawn by LumaUI.
+818. Added asynchronous PopupMenu command callbacks suitable for the non-native popup model.
+819. Added PopupMenu::ShowAtCursor(Window&, handler, context) using the current cursor as the requested client popup origin.
+820. Added PopupMenu::Show(Window&, Point, handler, context) for explicit client-DIP positioning.
+821. Updated LumaDemo MenuBar and tray integration to use the windowless PopupMenu API.
+
+Custom caption
+822. Window now uses a LumaUI-drawn client-area caption by default.
+823. Custom-caption Window creation strips WS_CAPTION from the effective native style.
+824. Added WindowOptions::customCaption and WindowOptions::captionHeight.
+825. Added XAML Window attributes CustomCaption and CaptionHeight.
+826. Added Direct2D caption rendering for Window title text.
+827. Added LumaUI-drawn minimize, maximize/restore and close buttons with hover and pressed visuals.
+828. Added client-area caption dragging through native HTCAPTION move initiation.
+829. Added caption double-click maximize/restore behavior.
+830. Added WM_NCHITTEST resize-edge handling so the frameless client chrome remains resizable.
+831. Added WM_GETMINMAXINFO handling so maximized custom-caption windows respect the monitor work area.
+832. Normal Window content is now arranged below the custom caption instead of underneath system non-client chrome.
+833. Modal overlay remains topmost and visually covers the custom caption while active.
+
+Project and validation
+834. Bumped LumaUI to 1.5.0 and native Window class name to LumaUI.NativeWindow.v150.
+835. Updated LumaDemo and LumaDesigner samples for the windowless ComboBox/Menu popup model.
+836. Added docs/POPUP_CAPTION_V150.md.
+837. Continued enforcing no project-owned templates, std/STL, WTL, ATL or MFC.
+838. Continued English-only source comments, diagnostics and sample UI text.
+839. Prepared the release using the established LumaSln_v150_YYYY_MM_DD.zip naming convention.
+840. Verified ComboBox and PopupMenu implementations contain no native popup-window or native popup-menu creation path.
+841. Verified custom-caption layout, popup/modal Z ordering, XML/project references and prohibited dependency rules before packaging.
+
+
+v1.5.1
+
+Compiler hotfix
+842. Added an explicit LUI::RenderContext forward declaration to Window.h before Window::DrawCaption(RenderContext&) is declared.
+843. Fixed the v1.5.0 custom-caption compile cascade where an unknown RenderContext type caused DrawCaption to be parsed incorrectly and produced false non-static-member errors for m_hwnd, m_captionHeight, m_title and caption button state.
+844. Kept Window.cpp including the complete RenderContext definition so the DrawCaption implementation can call drawing APIs normally while Window.h stays lightweight.
+845. Added the missing AttributeList ParseBool(attributes, name, value) overload to XamlReader.cpp, matching the existing ParseInt and ParseFloat attribute helper pattern.
+846. Fixed Window CustomCaption XAML parsing so ParseBool(attributes, L"CustomCaption", boolean) resolves to a valid overload.
+847. Bumped LumaUI patch version to 1.5.1 and native Window class name to LumaUI.NativeWindow.v151.
+848. Updated LumaDemo and LumaDesigner current-version branding to v1.5.1.
+849. Revalidated the no-template, no-std/STL, no-WTL/ATL/MFC project rules after the compiler hotfix.
+
+
+v1.6.0
+
+Accepted implementation requirements
+850. Added docs/IMPLEMENTATION_REQUIREMENTS.md as the maintained record of accepted implementation directives.
+851. The requirements record intentionally excludes compiler errors, debugging transcripts, and rejected/superseded implementation mistakes.
+852. Consolidated the established Visual Studio, Windows 10, LumaKit/LumaUI separation, no-template, no-std/STL, threading, popup, modal, DataGrid, custom-caption, scrolling and tooling requirements into the accepted requirements record.
+
+Multi-row TabControl
+853. Added TabControl HeaderMinWidth with a 110 DIP default to preserve usable tab headers instead of compressing unlimited tabs into one row.
+854. TabControl now calculates the number of header columns from the current arranged width and HeaderMinWidth.
+855. TabControl automatically creates additional header rows when ChildCount exceeds the number of columns that fit in the available width.
+856. HeaderIndexAt now maps pointer coordinates across multiple tab rows.
+857. TabControl content Measure and Arrange now reserve HeaderRowCount times HeaderHeight instead of reserving exactly one header row.
+858. Added XAML HeaderMinWidth property support.
+859. Updated LumaDemo to use enough existing control-gallery tabs to directly exercise multi-row header layout.
+
+Item hover feedback
+860. Added ListBox item hover tracking and a lightweight hover background behind the item under the pointer.
+861. Added TreeView visible-node hover tracking and matching hover background behavior.
+862. Added DataGrid virtual-row hover tracking without creating any additional row UI objects.
+863. Hover visuals are independent from selection visuals so pointer feedback remains visible without replacing selected-state semantics.
+864. Hover state is cleared when the pointer leaves each control.
+
+Animated selection indicator
+865. Replaced instantaneous selected-item background swapping in ListBox with a persistent SelectionIndicatorY visual block.
+866. ListBox selection changes animate the indicator from its current Y position to the newly selected item using AnimationManager EaseOut timing.
+867. Replaced instantaneous selected-node background swapping in TreeView with the same persistent moving selection-indicator model.
+868. TreeView selection animation uses visible-row coordinates so nested tree depth does not affect vertical selection movement.
+869. Replaced instantaneous selected-row background swapping in DataGrid with a persistent moving selection indicator while preserving virtual row recycling.
+870. DataGrid selection animation does not allocate or realize additional DataGridRow objects.
+871. Added internal SelectionIndicatorY SetDouble/GetDouble support to PropertyEngine for ListBox, TreeView and DataGrid.
+872. Selection animation reuses an in-flight indicator position when the user changes selection again before the previous animation completes.
+873. Selection indicator coordinates remain compatible with each control's ScrollState so the background tracks scrolling during and after movement.
+874. Preserved item text and row visuals as stationary content; only the selected background block moves.
+
+Demo, versioning and validation
+875. Updated LumaDemo ListBox, TreeView and DataGrid descriptions to call out hover feedback and animated selection movement.
+876. Updated LumaDemo TabControl with HeaderMinWidth so the gallery demonstrates automatic multi-row headers.
+877. Bumped LumaUI to 1.6.0 and native Window class name to LumaUI.NativeWindow.v160.
+878. Updated LumaDemo and LumaDesigner branding to v1.6.0.
+879. Continued enforcing no project-owned C++ templates, std/STL, WTL, ATL or MFC.
+880. Continued English-only source comments, diagnostics and sample UI text.
+881. Prepared the release using the established LumaSln_v160_YYYY_MM_DD.zip naming convention.
+
+
+v1.6.1
+
+TabControl selection motion
+882. Restarted from the original v1.6.0 source baseline for this patch.
+883. Added one persistent TabControl selected-header indicator instead of an instantaneous selected-header background swap.
+884. Added TabControl header-rectangle calculation for both single-row and multi-row tab layouts.
+885. Animated TabSelectionX, TabSelectionY, TabSelectionWidth and TabSelectionHeight through the existing AnimationManager.
+886. Matched the v1.6.0 ListBox/DataGrid/TreeView selection timing with 180 ms EaseOut motion.
+887. Preserved v1.6.0 TabControl page switching and focus behavior; this patch changes only the selected-header visual motion.
+888. Added PropertyEngine internal double-property support for the four TabControl selection-indicator values.
+889. Added docs/TAB_SELECTION_V161.md and appended the accepted TabControl animation requirement.
+890. Bumped LumaUI to 1.6.1 and the native Window class name to LumaUI.NativeWindow.v161.
+891. Updated sample/version branding to v1.6.1 without adding later-version features.
+892. Prepared the release using the established LumaSln_v161_YYYY_MM_DD.zip naming convention.
+
+LumaUI v1.6.3 - 2026-09-24
+893. Finalized the TabControl selection indicator only once when its transition completes.
+894. Removed the permanent repaint condition caused by treating a zero tab-animation deadline as expired on every paint.
+895. Preserved the original v1.6.0 ListBox, TreeView, and DataGrid selection-indicator animation code and timing.
+896. Kept this branch scoped to the v1.6.0 baseline plus TabControl header selection motion.
+
+
+v1.6.4
+
+Window focus transition
+897. Continued from the stable v1.6.3 baseline with the TabControl repaint-loop fix preserved.
+898. Added one Window-level animated focus indicator modeled after the v1.7.0 visual behavior.
+899. Focus transitions interpolate position, size, and corner radius between the old and new focus visuals over 220 ms.
+900. Added UIElement::GetFocusVisual with a Control default based on arranged bounds and CornerRadius.
+901. Added specialized focus geometry for CheckBox, RadioButton, ToggleSwitch, and Slider.
+902. Replaced per-control static focus-border drawing in Button, TextBox, ComboBox, ListBox, TreeView, DataGrid, CheckBox, RadioButton, ToggleSwitch, and Slider with the Window-level focus visual.
+903. Kept TextBox caret and IME composition rendering unchanged while replacing only its static focus border.
+904. Added a dedicated FocusAnimationTimerId instead of sharing AnimationTimerId with AnimationManager.
+905. Focus animation start and target geometry are frozen snapshots during a transition; normal layout tracking resumes after the transition completes.
+906. Preserved the existing TabControl, ListBox, TreeView, and DataGrid selection-animation code and scheduling without modification.
+907. Added docs/FOCUS_VISUAL_V164.md and appended the accepted focus-animation requirement.
+908. Bumped LumaUI to 1.6.4 and the native Window class name to LumaUI.NativeWindow.v164.
+909. TabControl focus enumeration now includes only the selected page, preventing keyboard focus from entering hidden tab pages.
+910. When a tab switch hides the currently focused page, focus moves to the first focusable control on the new page and uses the isolated Window focus transition.
+
+
+v1.6.5
+
+Application master timer
+911. Continued from the stable v1.6.4 source baseline.
+912. Replaced the Window tooltip, AnimationManager, and focus-animation Win32 timers with one Application-level master timer.
+913. The only LumaUI-owned Win32 timer now runs at a 10 ms interval and is created once by Application.
+914. Added Application window registration so one master clock can drive multiple LumaUI windows without creating one OS timer per Window.
+915. Each master tick captures one GetTickCount64 timestamp and forwards the same time value to all registered windows.
+916. Converted ToolTip delay handling from SetTimer/KillTimer to a logical due-tick deadline evaluated by the master clock.
+917. Converted AnimationManager::Tick to accept the master-clock timestamp and removed timer start/stop calls from Begin, Stop, RemoveForTree, Clear, and Tick.
+918. Converted Window focus transition updates to the master-clock timestamp and removed FocusAnimationTimerId scheduling.
+919. Preserved independent animation state for TabControl, ListBox, TreeView, DataGrid, ordinary property animations, and Window focus; only their scheduling clock is shared.
+920. Added docs/MASTER_TIMER_V165.md and updated accepted implementation requirements to require one 10 ms Application master timer.
+921. Bumped LumaUI to 1.6.5 and native Window class name to LumaUI.NativeWindow.v165.
+922. Preserved the no-template, no std/STL, no WTL/ATL/MFC project rules.
+923. Prepared the release using the established LumaSln_v165_YYYY_MM_DD.zip naming convention.
+
+
+v1.9.0
+
+Editable ComboBox
+924. Jumped the public LumaUI version directly from the v1.6.5 branch to v1.9.0 as requested.
+925. Added ComboBox IsEditable and Text properties without creating an EDIT HWND.
+926. Added ComboBox TextChanged callback support and PropertyEngine Set/Get support for Text and IsEditable.
+927. Editable ComboBox preserves custom text that is not present in Items and uses SelectedIndex = -1 for unmatched values.
+928. Selecting an existing ComboBox item synchronizes editable Text and caret position.
+929. Added Left, Right, Home, End, Backspace, Delete, normal Unicode text input, and committed IME text handling to editable ComboBox.
+930. Added DirectWrite-based mouse caret hit testing for the ComboBox editable text area.
+931. Added horizontal editable-text offset tracking so long values keep the caret visible inside the text viewport.
+932. Centered the editable ComboBox caret vertically from the actual content height and font-derived line height.
+933. Reused the same centered caret rectangle for IME composition/candidate positioning through GetTextInputCaretRect.
+934. Preserved the existing windowless popup-layer ListBox implementation and arrow-area popup behavior.
+935. Updated XAML, PropertyEngine, LumaDemo, LumaDesigner, documentation, version branding, and native Window class name for v1.9.0.
+936. Preserved the Application-level single 10 ms master timer and the no-template, no std/STL, no WTL/ATL/MFC project rules.
+937. Prepared the release using the established LumaSln_v190_YYYY_MM_DD.zip naming convention.
+
+
+
+v1.9.1
+
+AutoComplete, tri-state CheckBox, ColorPicker and DatePicker
+938. Continued from the v1.9.0 editable-ComboBox/master-timer baseline.
+939. Added AutoComplete as a TextBox-derived free-input control with a filtered windowless ListBox suggestion popup.
+940. Added AutoComplete Options, MaxVisibleRows, CaseSensitive, search and selection callbacks.
+941. Preserved unrestricted user input in AutoComplete; suggestions assist input but do not constrain the final text value.
+942. Extended CheckBox with CheckState::Unchecked, Checked, and Indeterminate plus optional three-state click cycling.
+943. Added the indeterminate horizontal-mark visual for partial group selection.
+944. Added ColorPicker as an independent Control with color preview, hexadecimal value display, and a windowless palette popup.
+945. Added ColorPicker Color/Value property integration and color-changed callback support.
+946. Added DatePicker as an independent Control with yyyy-MM-dd value handling and a windowless month-calendar popup.
+947. Added DatePicker month navigation, day hover feedback, selected-day highlight, keyboard popup toggle, Delete-to-clear, and date-changed callback support.
+948. Registered AutoComplete, ColorPicker, and DatePicker in XamlReader, PropertyEngine, LumaUI.h, vcxproj, and filters.
+949. Added LumaDemo acceptance pages for AutoComplete, tri-state CheckBox, ColorPicker, and DatePicker.
+950. Updated LumaDesigner sample content and v1.9.1 documentation.
+951. Preserved one Application-level 10 ms master timer and windowless popup-layer behavior.
+952. Preserved no project-owned templates, no std/STL, and no WTL/ATL/MFC.
+953. Prepared LumaSln_v191_2026_09_26.zip.
+
+
+
+v1.9.2
+
+AutoComplete popup and selection stability
+954. Fixed AutoComplete initial suggestion selection so SetSelectedIndex(0) no longer fires the acceptance path and clears m_popupList immediately after opening.
+955. Moved initial suggestion selection before installing the ListBox SelectionChanged callback.
+956. Published AutoComplete m_popupList only after Window::ShowPopup successfully takes popup ownership.
+957. Added guarded suggestion-index navigation so Up/Down changes the active highlight without accepting the suggestion or closing the popup.
+958. Centralized AutoComplete suggestion acceptance for mouse/Enter behavior while preserving free-text semantics.
+
+Editable ComboBox rendering
+959. Published ComboBox m_popupList only after Window::ShowPopup succeeds.
+960. Repainted the windowless editable-text viewport from the ComboBox background before text/caret rendering.
+961. Added a narrow leading-edge background mask while horizontal text scrolling is active to remove clipped DirectWrite anti-alias fringe.
+
+GroupBox header frame
+962. Changed GroupBox frame rendering so the top border contains a measured gap behind the header text.
+963. Preserved rounded side and bottom frame continuity by rendering the frame through clipped regions instead of painting a line behind the title.
+
+Versioning and architecture
+964. Bumped LumaUI, LumaDemo and LumaDesigner branding to v1.9.2 and native Window class name to LumaUI.NativeWindow.v192.
+965. Added docs/AUTOCOMPLETE_COMBOBOX_GROUPBOX_V192.md and recorded the accepted v1.9.2 stability requirements.
+966. Preserved the one 10 ms Application master timer, same-HWND popup layer, and no-template/no-std-STL/WTL/ATL/MFC rules.
+967. Prepared LumaSln_v192_2026_09_27.zip.
+
+
+
+v1.9.3
+
+AutoComplete focus and item activation
+968. AutoComplete no longer opens its suggestion popup merely because the editor receives mouse/keyboard focus.
+969. Added opt-in Window::ShowPopup preserveOwnerFocus behavior so AutoComplete can refresh a windowless popup without generating a LostFocus/GotFocus cycle on every keystroke.
+970. AutoComplete suggestion ListBox is non-focusable; pointer interaction with suggestions leaves keyboard, caret, and IME focus in the editor.
+971. Added ListBox ItemInvokedHandler to distinguish explicit mouse activation from SelectionChanged.
+972. AutoComplete acceptance now uses item invocation for mouse clicks, so clicking the already-highlighted first item fills the editor correctly.
+973. Preserved Up/Down as highlight-only navigation and Enter as explicit acceptance.
+974. Backspace/Delete now refilter suggestions and closing the query to empty closes the popup.
+975. Bumped LumaUI/LumaDemo/LumaDesigner branding to v1.9.3 and the native Window class name to LumaUI.NativeWindow.v193.
+976. Added docs/AUTOCOMPLETE_INTERACTION_V193.md.
+977. Preserved the one 10 ms Application master timer and no-template/no-std-STL/WTL/ATL/MFC rules.
+978. Prepared LumaSln_v193_2026_09_27.zip.
+
+
+v1.9.4
+
+ColorPicker continuous editor
+979. Replaced the original fixed 24-color ColorPicker popup with a Chrome DevTools-inspired continuous color editor.
+980. Added a two-dimensional saturation/value plane with a draggable selector.
+981. Added a continuous multi-stop hue strip and an alpha strip rendered over a checkerboard transparency background.
+982. Added live current-color and original-color previews; clicking Original restores the color present when the popup opened.
+983. Added directly editable HEX, R, G, B and A-percent fields with live color synchronization.
+984. Added compact preset swatches as a convenience layer without making presets the primary picking mechanism.
+985. Color changes remain live while dragging/editing and do not close the popup.
+986. Updated ColorPicker trigger swatches to display transparency over a checkerboard.
+987. ColorPicker Value now preserves non-opaque alpha using the existing #AARRGGBB parser convention.
+988. Updated LumaDemo/README/docs/version branding and native Window class name to v1.9.4/v194.
+989. Preserved the one 10 ms Application master timer, same-HWND popup architecture, and no-template/no-std-STL/WTL/ATL/MFC rules.
+990. Prepared LumaSln_v194_2026_09_27.zip.
+
+
+v1.9.5
+
+ColorPicker rectangular swatches
+991. Changed the ColorPicker trigger color indicator from rounded geometry to a strict rectangular swatch.
+992. Changed popup Current and Original preview swatches to square-corner rectangles.
+993. Changed popup preset swatches and their hover indication to square-corner rectangles.
+994. Left the saturation/value selector, hue/alpha slider thumbs, popup shell and numeric editor geometry unchanged.
+995. Updated LumaUI/LumaDemo/LumaDesigner branding to v1.9.5 and native Window class name to LumaUI.NativeWindow.v195.
+996. Updated ColorPicker documentation and recorded the square-corner swatch requirement.
+997. Preserved the one 10 ms Application master timer, same-HWND popup architecture, and no-template/no-std-STL/WTL/ATL/MFC rules.
+998. Prepared LumaSln_v195_2026_09_27.zip.
+
+
+v1.9.6
+
+Input / TextBox practical feature expansion
+999. Expanded TextBox with AllowClear, Prefix/Suffix adornments, Small/Middle/Large input sizes, and Outlined/Filled/Borderless/Underlined variants.
+1000. Added integrated SearchButton/SearchButtonText plus SubmitHandler; Enter and pointer activation share the same submit path.
+1001. Added password masking, optional Show/Hide reveal action, and blocked password copy/UI Automation Value disclosure.
+1002. Added MaxLength enforcement for keyboard input, paste, IME commits and SetText, plus ShowCount rendering.
+1003. Added Normal/Warning/Error status rendering, read-only behavior and an input-level IsEnabled disabled state.
+1004. Added multiline AutoSize with configurable minimum/maximum logical rows while retaining selection, clipboard, IME and overlay scrolling.
+1005. Placeholder remains visible when the empty input is focused, matching common desktop/web input behavior.
+1006. Reworked TextBox viewport calculations so prefix/suffix/count/clear/reveal/search adornments never overlap editable text.
+1007. Added a dedicated LumaDemo Input page covering all v1.9.6 features and an interactive search callback example.
+1008. Added docs/INPUT_V196.md and updated README/LumaDemo acceptance documentation.
+1009. Updated LumaUI/LumaDemo/LumaDesigner branding to v1.9.6 and native Window class name to LumaUI.NativeWindow.v196.
+1010. Preserved the one 10 ms Application master timer, windowless rendering model, and no-template/no-std-STL/WTL/ATL/MFC rules.
+1011. Prepared LumaSln_v196_2026_09_27.zip.
+
+v1.9.9
+- Integrated Ant Design-inspired numeric input behavior directly into TextBox via InputMode=Number.
+- Added NumberValue, Minimum/Maximum, Step, Precision, DecimalSeparator, NumberControls, NumberKeyboard, ChangeOnWheel and ClampOnBlur.
+- Added integrated up/down spinner hit targets and rendering, Up/Down keyboard stepping, optional focused mouse-wheel stepping, numeric paste/input validation and normalization on blur/Enter.
+- Added NumberChangedHandler and LumaDemo examples for bounded decimals, no-controls mode, decimal separator, wheel stepping, prefix/suffix, size and status combinations.
+- Preserved the v1.9.8 unified text/caret vertical alignment path for numeric editing.
+- Updated native Window class name to LumaUI.NativeWindow.v199.
+
+v1.9.8
+- TextBox vertical-alignment and caret-metrics fix.
+- Single-line TextBox now uses one vertically centered DirectWrite layout rectangle for text, selection, hit testing, caret and IME composition.
+- Small/Middle/Large input text is vertically centered from the actual DirectWrite line height instead of relying on a full-height paragraph-alignment path.
+- Single-line TextBox no longer creates a vertical scroll extent from the extra text measurement margin.
+- Caret visual height now follows FontSize and is centered inside the DirectWrite hit-test line box, removing the previous oversized/up-shifted caret.
+- Multiline TextBox remains top-aligned and keeps its scrolling behavior.
+- Updated native Window class name to LumaUI.NativeWindow.v198.
+
+v1.9.7
+1012. Fixed the v1.9.6 TextBox build regression: MoveCaret and MoveVertical are now declared in TextBox.h with signatures matching TextBox.cpp.
+1013. This resolves the cascading MSVC errors for m_text, m_selectionAnchor, m_caretIndex, m_composition, m_acceptsReturn, CaretRect and HitTestIndex inside the previously unrecognized member definitions.
+1014. Replaced DatePicker::SetValue swscanf with swscanf_s to satisfy the Visual C++ secure CRT diagnostics.
+1015. The LumaUI.lib link error is consequential: it disappears once the LumaUI project compiles and produces the library.
+1016. Preserved all v1.9.6 Input/TextBox features and Demo examples; no feature was disabled as part of the hotfix.
+1017. Updated version branding and native Window class name to LumaUI.NativeWindow.v197.
+
+
+
+v1.10.0
+1018. Reworked Window focus visuals into a transient transition layer: the Window draws the moving border only while focus changes between controls.
+1019. Focus transitions now interpolate X/Y, width/height, corner radius, stroke thickness, and RGBA color from the source control's focus style to the target control's focus style.
+1020. When focus motion completes, the Window animation layer is hidden; the target control alone renders its steady focus state.
+1021. Added UIElement FocusBorderColor, FocusBorderThickness, and FocusBorderStyle properties and reused the same style data for both animation and steady-state focus.
+1022. Added public StrokeStyle with Solid, Dash, Dot, DashDot, and DashDotDot, backed by native Direct2D stroke styles.
+1023. Extended RenderContext DrawRectangle, DrawRoundedRectangle, and DrawLine with optional StrokeStyle.
+1024. Added BorderStyle to Border and TextBox, including XAML/property parsing and Dash/Dashed plus Dot/Dotted aliases.
+1025. Preserved TextBox variant-specific stable focus rendering while suppressing it during Window focus motion, preventing double focus borders.
+1026. Re-entrant focus changes continue from the current animated focus snapshot rather than jumping back to the previous control.
+1027. Expanded LumaDemo with colored/styled focus-transition examples and Solid/Dash/Dot/DashDot/DashDotDot Border examples.
+1028. Added docs/FOCUS_TRANSITION_V1100.md and updated the accepted focus/border requirements.
+1029. Updated native Window class name to LumaUI.NativeWindow.v1100 and application branding to v1.10.0.
+1030. Preserved the single 10 ms Application master timer and no-template/no-std-STL/WTL/ATL/MFC rules.
+1031. Prepared LumaSln_v1100_2026_09_27.zip.
+
+v1.16.1
+- Fixed Line TabControl overflow so the selected indicator follows header scrolling; added Left/Right and Up/Down header scroll controls.
+- Expanded Breadcrumb with separate segment/chevron hit targets and a child-folder popup ListBox backed by Win32 directory enumeration.
+- Added Splitter and SplitterPanel as the full resizable layout model with multi-pane, min/max, collapse, lazy/live resizing, reset, nesting-ready layout, and resize callbacks.
+- Kept Separator for visual-divider/backward-compatibility use.
+- Expanded ListBox with optional variable row heights, custom row rendering, grouping/sticky headers, ScrollToOffset/Index/Group, drag sorting, and infinite-load callbacks while retaining fixed-height virtualized rendering.
+- Updated LumaDemo acceptance pages and version branding to v1.16.1.
+- Preserved Win32 + Direct2D/DirectWrite, windowless popup layering, one 10 ms master timer, and no templates/std-STL/WTL/ATL/MFC.
+- Prepared LumaSln_v1161_2026_10_01.zip.
+
+v1.16.2
+- Reworked Breadcrumb presentation so each level is one composite `[segment | attached chevron]` item, matching the numeric TextBox spinner model while retaining separate segment/chevron actions.
+- Kept Splitter as one interactive layout control and made SplitterPanel derive from Grid, allowing every split region to own Rows/Columns and arbitrary child layouts. Ordinary Grid remains static.
+- Made Separator visual-only; legacy resizable setters remain no-op source-compatibility shims so resizable layout has one architecture: Splitter.
+- Upgraded grouped/variable-height ListBox viewport lookup to a prefix-offset cache plus binary search, cached group-first indices for ScrollToGroup, and added a 100,000-row grouped/sticky LumaDemo acceptance case.
+- Expanded Slider against Ant Design 6.6.x functional behavior: range/multiple handles, whole/per-handle disabled, marks/dots/null-step/included, reverse/vertical, keyboard, draggable track, editable handles with min/max count, tooltip modes/placement/formatter/overflow adjustment, change lifecycle callbacks and Blur.
+- Enforced Slider editable/draggable-track mutual exclusion and disabled-handle boundaries, including marks-only keyboard stepping; disabled handles also prevent whole-track translation through a fixed boundary.
+- Preserved Win32 + Direct2D/DirectWrite, same-window popup layering, one 10 ms master timer, and the no-template/no-std-STL/WTL/ATL/MFC rules.
+- Prepared LumaSln_v1162_2026_10_01.zip.

@@ -1,0 +1,65 @@
+<Window Title="LumaDesigner v1.20.21 · 浮层依附编辑" Width="1000" Height="700" Theme="Light">
+  <!-- 注释、资源与绑定在可视化编辑和保存中保留。 -->
+  <Window.Resources>
+    <String Key="Heading" Value="可视化布局设计" />
+  </Window.Resources>
+  <Canvas Name="rootCanvas" Back="#FFF4F7FB">
+    <TextBlock Name="heading" Text="{StaticResource Heading}" Canvas.Left="24" Canvas.Top="20" Width="700" FontSize="26" />
+    <TextBlock Name="guide" Text="四条分隔线可拖动；结构树行中部接收子控件，上/下沿调整同级顺序；Ctrl+Shift+F 格式化源码。" Canvas.Left="24" Canvas.Top="60" Width="920" TextWrapping="True" />
+    <Border Name="formCard" Canvas.Left="24" Canvas.Top="112" Width="400" Height="276" Padding="18" Back="#FFFFFFFF" BorderThickness="1" CornerRadius="10">
+      <StackPanel Name="formLayout" Spacing="12">
+        <TextBlock Text="顺序布局容器" FontSize="20" />
+        <TextBox Name="nameInput" Text="设计器中选择，F5 中输入" Height="38" />
+        <TextBlock Name="boundLabel" Text="{Binding ElementName=nameInput, Path=Text}" TextWrapping="True" />
+        <CheckBox Name="remember" Text="保存设置" Height="32" IsChecked="True" />
+        <StackPanel Name="actions" Orientation="Horizontal" Spacing="10" Height="40">
+          <Button Name="saveButton" Text="保存" Icon="Check" Type="Primary" Width="112" Height="38" />
+          <Button Name="cancelButton" Text="取消" Width="100" Height="38" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Grid Name="gridExample" Canvas.Left="448" Canvas.Top="112" Width="516" Height="276" Rows="48,*,*" Columns="*,*" Padding="12" Back="#FFE9F0FF">
+      <TextBlock Name="gridTitle" Text="Grid：拖放自动设置行、列" Grid.ColumnSpan="2" FontSize="20" />
+      <Button Name="gridButton" Text="第一列" Grid.Row="1" Margin="8" />
+      <TextBox Name="gridInput" Placeholder="第二列" Grid.Row="1" Grid.Column="1" Height="38" Margin="8" />
+      <TextBlock Name="gridNote" Text="选中容器，再双击工具箱也可插入。将结构树中的 gridButton 拖到 pageOne 行中部，成为第一个 TabItem 的子控件；拖到行边缘调整同级顺序。" Grid.Row="2" Grid.ColumnSpan="2" TextWrapping="True" Margin="8" />
+    </Grid>
+    <TabControl Name="pages" Canvas.Left="24" Canvas.Top="416" Width="940" Height="240" SelectedIndex="2">
+      <TabItem Name="pageOne" Header="第一个 Item · 可放入控件" Padding="16" Spacing="14">
+        <TextBlock Text="从结构树选择另一个 TabItem，会在设计区显示该页。" />
+        <ComboBox Name="environment" Items="Development|Staging|Production" SelectedIndex="0" Width="280" Height="38" />
+        <ProgressBar Name="progress" Value="65" Width="420" Height="24" />
+      </TabItem>
+      <TabItem Name="pageTwo" Header="可继续拖入控件" Padding="16">
+        <WrapPanel Name="wrap" HorizontalSpacing="10" VerticalSpacing="10">
+          <Button Text="短按钮" />
+          <Button Text="自动计算宽度的按钮" />
+          <ToggleSwitch Width="64" Height="32" />
+        </WrapPanel>
+      </TabItem>
+      <TabItem Name="placementPage" Header="浮层依附 · 属性或树拖放" Padding="12">
+        <Grid Columns="*,16,*" Height="164">
+          <Border Name="editorRegion" Grid.Column="0" Padding="8" BorderThickness="1" Back="#FFFFFFFF">
+            <TextBox Name="floatEditor" AcceptsReturn="True" Padding="10,8,10,60"
+                     Text="固定工具栏依附此输入框；选择 Window.FloatPanels 下的 editorTools，再双击 PlacementTarget 更换范围。" />
+          </Border>
+          <Border Name="dragRegion" Grid.Column="2" Padding="10" BorderThickness="1" Back="#FFE8F5EF">
+            <TextBlock Text="F5 运行：拖动绿色区域内面板的标题栏，只能在本区域内移动。设计状态可拖树节点修改依附，或用属性选择。" TextWrapping="True" />
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Canvas>
+  <Window.FloatPanels>
+    <!-- 依附不是父子嵌套：所有权仍归 Window，活动范围由 PlacementTarget 指定。 -->
+    <FloatPanel Name="editorTools" Mode="Fixed" PlacementTarget="floatEditor" Anchor="BottomRight"
+                EdgeMargin="8" ShowDragHandle="False" Padding="4" Orientation="Horizontal" Spacing="6" Height="42">
+      <Button Text="工具一" Height="32" />
+      <Button Text="工具二" Height="32" />
+    </FloatPanel>
+    <FloatPanel Name="dragTools" Mode="Free" PlacementTarget="dragRegion" Anchor="BottomRight"
+                Title="F5 后拖动此标题" Width="250" Height="82" EdgeMargin="8" Padding="6">
+      <Button Text="自由浮层 · 不超出依附范围" Height="32" />
+    </FloatPanel>
+  </Window.FloatPanels>
+</Window>

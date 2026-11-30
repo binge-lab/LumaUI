@@ -1,0 +1,59 @@
+PASS: 12 project/filter/XAML XML files parse.
+PASS: all project C++/header/RC inclusions exist; no duplicates; configuration groups unchanged from v1.19.1.
+PASS: Cursor.cpp is compiled exactly once and has its source filter.
+PASS: encrypted root ZIP is CRC-readable with the Demo password; disk, package-source and embedded MainWindow.xaml bytes match.
+PASS: Demo names are unique; new Tabs/Cursors acceptance controls are present.
+PASS: changed production C++ adds no std/STL/templates or Win32 timers.
+PASS: Cursor.cpp, Property.cpp, MenuBar.cpp and DatePicker.cpp syntax-check against real class headers and portable SDK declarations.
+PASS: 204 assertions against actual TabItem/TabControl methods (mock Window/base/render environment).
+INFO: 45 new/changed files relative to v1.19.1, including source, layout/resources, docs and test harness.
+
+LIMITATION: no Windows SDK/MSBuild link or Windows GUI execution was performed.
+The portable C++/mock tests do not validate native OS cursor delivery, actual HWND capture, Direct2D pixels, or MSVC ABI.
+
+Changed files:
+Examples/LumaDemo/Main.cpp
+Examples/LumaDemo/MainWindow.xaml
+Examples/LumaDemo/README.md
+Examples/LumaDemo/Resources/MainPackageInput/MainWindow.xaml
+Examples/LumaDemo/Resources/MainWindowPackage.zip
+LumaUI/LumaUI.vcxproj
+LumaUI/LumaUI.vcxproj.filters
+LumaUI/include/LumaUI/UI/AdvancedControls.h
+LumaUI/include/LumaUI/UI/Button.h
+LumaUI/include/LumaUI/UI/ColorPicker.h
+LumaUI/include/LumaUI/UI/ComboBox.h
+LumaUI/include/LumaUI/UI/CommonControls.h
+LumaUI/include/LumaUI/UI/Control.h
+LumaUI/include/LumaUI/UI/DataGrid.h
+LumaUI/include/LumaUI/UI/DatePicker.h
+LumaUI/include/LumaUI/UI/ListBox.h
+LumaUI/include/LumaUI/UI/ListView.h
+LumaUI/include/LumaUI/UI/MenuBar.h
+LumaUI/include/LumaUI/UI/ScrollViewer.h
+LumaUI/include/LumaUI/UI/TextBox.h
+LumaUI/include/LumaUI/UI/TreeView.h
+LumaUI/include/LumaUI/UI/UIElement.h
+LumaUI/include/LumaUI/Version.h
+LumaUI/include/LumaUI/Window/Window.h
+LumaUI/src/ColorPicker.cpp
+LumaUI/src/CommonControls.cpp
+LumaUI/src/Cursor.cpp
+LumaUI/src/DataGrid.cpp
+LumaUI/src/DatePicker.cpp
+LumaUI/src/MenuBar.cpp
+LumaUI/src/Property.cpp
+LumaUI/src/UIElement.cpp
+LumaUI/src/Window.cpp
+README.md
+Tests/TabHeaderRegression/README.md
+Tests/TabHeaderRegression/host_mocks.cpp
+Tests/TabHeaderRegression/run.py
+Tests/TabHeaderRegression/stubs/Windows.h
+Tests/TabHeaderRegression/stubs/d2d1.h
+Tests/TabHeaderRegression/stubs/dwrite.h
+Tests/TabHeaderRegression/tests.cpp
+docs/IMPLEMENTATION_REQUIREMENTS.md
+docs/TAB_HOVER_CURSOR_V1192.md
+docs/VALIDATION_V1192.txt
+releases.txt

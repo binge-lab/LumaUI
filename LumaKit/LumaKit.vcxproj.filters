@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header Files"><UniqueIdentifier>{E2C89F51-A230-4CE0-AE15-BD46B56F2A45}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{741D41F6-CB68-419D-B5A0-BC01510215D0}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\LumaKit\LumaKit.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Version.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Core\Types.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Core\NonCopyable.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Core\Utility.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Collections\FloatArray.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Memory\ByteBuffer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Collections\PointerArray.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Text\String.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Text\StringArray.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\Text\StringUtil.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\IO\File.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\IO\Path.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\System\Time.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\LumaKit\System\Threading.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\StringUtil.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\File.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Path.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\Time.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+</Project>

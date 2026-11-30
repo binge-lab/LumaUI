@@ -1,0 +1,237 @@
+--- a/LumaUI/include/LumaUI/UI/ComboBox.h
++++ b/LumaUI/include/LumaUI/UI/ComboBox.h
+@@ -123,6 +123,7 @@
+ 
+     protected:
+         Size MeasureOverride(const Size& availableSize) override;
++        void ArrangeOverride(const Size& finalSize) override;
+         void OnRender(RenderContext& context) override;
+ 
+     private:
+@@ -134,6 +135,8 @@
+         void ReplaceTextRange(LKT::usize start, LKT::usize length, const LKT::String& replacement);
+         void NotifyTextChanged();
+         Rect EditViewportRect() const noexcept;
++        Rect EditTextLayoutRect() const;
++        void ReconcileEditScrollOffset();
+         bool CalculateCaretRect(LKT::usize index, Rect& rect) const;
+         LKT::usize HitTestCaret(Point point) const;
+         void EnsureCaretVisible();
+--- a/LumaUI/src/ComboBox.cpp
++++ b/LumaUI/src/ComboBox.cpp
+@@ -274,43 +274,57 @@
+         return rect;
+     }
+ 
++    Rect ComboBox::EditTextLayoutRect() const
++    {
++        const Rect viewport = EditViewportRect();
++        if (viewport.width <= 4.0f || viewport.height <= 0.0f)
++            return {viewport.x, viewport.y, 0.0f, 0.0f};
++
++        float lineHeight = m_fontSize * 1.35f;
++        float textWidth = 0.0f;
++        Application* app = Application::Current();
++        if (app && app->DWriteFactory())
++        {
++            RenderContext context(nullptr, app->DWriteFactory());
++            const Size sample = context.MeasureText(LKT::String(L"Mg"), m_fontSize, 1000.0f, 1000.0f, false);
++            const Size measured = context.MeasureText(m_editText, m_fontSize, 100000.0f, 1000.0f, false);
++            lineHeight = LKT::Max(lineHeight, LKT::Max(sample.height, measured.height));
++            textWidth = LKT::Max(0.0f, measured.width);
++        }
++
++        // Use one origin and one finite layout for drawing, caret positioning and
++        // pointer hit testing. The viewport performs the horizontal clipping.
++        return {viewport.x + 2.0f - m_editOffsetX,
++                viewport.y + (viewport.height - lineHeight) * 0.5f,
++                LKT::Max(viewport.width - 4.0f, textWidth + 4.0f),
++                lineHeight};
++    }
++
+     bool ComboBox::CalculateCaretRect(LKT::usize index, Rect& rect) const
+     {
+         const Rect viewport = EditViewportRect();
+-        const float fallbackHeight = m_fontSize * 1.35f;
++        if (viewport.width <= 4.0f || viewport.height <= 0.0f)
++            return false;
++
++        const Rect layout = EditTextLayoutRect();
+         Application* app = Application::Current();
+-        if (!app || !app->DWriteFactory())
+-        {
+-            const float height = LKT::Min(viewport.height, fallbackHeight);
+-            rect = {viewport.x + 2.0f, viewport.y + (viewport.height - height) * 0.5f, 1.2f, height};
+-            return true;
++        if (m_editText.IsEmpty() || !app || !app->DWriteFactory())
++        {
++            const float height = LKT::Min(viewport.height, layout.height);
++            rect = {layout.x, viewport.y + (viewport.height - height) * 0.5f, 1.2f, height};
++            return height > 0.0f;
+         }
+ 
+         RenderContext context(nullptr, app->DWriteFactory());
+-        const Size sample = context.MeasureText(LKT::String(L"Mg"), m_fontSize, 1000.0f, 1000.0f, false);
+-        const float lineHeight =
+-            LKT::Min(viewport.height, LKT::Max(fallbackHeight, sample.height > 0.0f ? sample.height : fallbackHeight));
+-        const float top = viewport.y + (viewport.height - lineHeight) * 0.5f;
+-
+-        if (m_editText.IsEmpty())
+-        {
+-            rect = {viewport.x + 2.0f - m_editOffsetX, top, 1.2f, lineHeight};
+-            return true;
+-        }
+-
+-        const Size measured = context.MeasureText(m_editText, m_fontSize, 100000.0f, lineHeight, false);
+-        const Rect layout{viewport.x + 2.0f - m_editOffsetX,
+-                          top,
+-                          LKT::Max(viewport.width + m_editOffsetX, measured.width + 4.0f),
+-                          lineHeight};
+         Rect nativeCaret{};
+         if (!context.HitTestTextPosition(
+                 m_editText, m_fontSize, layout, LKT::Min(index, m_editText.Length()), false, false, nativeCaret))
+             return false;
+ 
+-        const float height = LKT::Min(viewport.height, LKT::Max(m_fontSize * 1.25f, nativeCaret.height));
+-        rect = {nativeCaret.x, viewport.y + (viewport.height - height) * 0.5f, 1.2f, height};
+-        return true;
++        const float top = LKT::Max(viewport.y, nativeCaret.y);
++        const float bottom = LKT::Min(viewport.y + viewport.height, nativeCaret.y + nativeCaret.height);
++        rect = {nativeCaret.x, top, 1.2f, LKT::Max(0.0f, bottom - top)};
++        return rect.height > 0.0f;
+     }
+ 
+     LKT::usize ComboBox::HitTestCaret(Point point) const
+@@ -321,16 +335,11 @@
+         if (!app || !app->DWriteFactory())
+             return m_editText.Length();
+ 
+-        const Rect viewport = EditViewportRect();
++        const Rect layout = EditTextLayoutRect();
++        if (layout.width <= 0.0f || layout.height <= 0.0f)
++            return m_editText.Length();
++
+         RenderContext context(nullptr, app->DWriteFactory());
+-        const Size sample = context.MeasureText(LKT::String(L"Mg"), m_fontSize, 1000.0f, 1000.0f, false);
+-        const float lineHeight = LKT::Min(
+-            viewport.height, LKT::Max(m_fontSize * 1.35f, sample.height > 0.0f ? sample.height : m_fontSize * 1.35f));
+-        const Size measured = context.MeasureText(m_editText, m_fontSize, 100000.0f, lineHeight, false);
+-        const Rect layout{viewport.x + 2.0f - m_editOffsetX,
+-                          viewport.y + (viewport.height - lineHeight) * 0.5f,
+-                          LKT::Max(viewport.width + m_editOffsetX, measured.width + 4.0f),
+-                          lineHeight};
+         LKT::usize position = 0;
+         bool trailing = false;
+         if (!context.HitTestTextPoint(m_editText, m_fontSize, layout, point, false, position, trailing))
+@@ -338,21 +347,53 @@
+         return LKT::Min(position, m_editText.Length());
+     }
+ 
+-    void ComboBox::EnsureCaretVisible()
+-    {
+-        if (!m_editable)
+-            return;
+-        RestartCaretBlink();
++    void ComboBox::ReconcileEditScrollOffset()
++    {
+         const Rect viewport = EditViewportRect();
++        // XAML assigns Text/SelectedIndex before the first Arrange. A zero-width
++        // viewport is not horizontal overflow. Never calculate scrolling from it.
++        if (!m_editable || m_editText.IsEmpty() ||
++            viewport.width <= 4.0f || viewport.height <= 0.0f)
++        {
++            m_editOffsetX = 0.0f;
++            return;
++        }
++
++        Application* app = Application::Current();
++        if (!app || !app->DWriteFactory())
++        {
++            m_editOffsetX = 0.0f;
++            return;
++        }
++
++        RenderContext context(nullptr, app->DWriteFactory());
++        const Size measured = context.MeasureText(m_editText, m_fontSize, 100000.0f, 1000.0f, false);
++        const float availableWidth = viewport.width - 4.0f;
++        const float maximumOffset = LKT::Max(0.0f, measured.width - availableWidth);
++        m_editOffsetX = LKT::Clamp(m_editOffsetX, 0.0f, maximumOffset);
++        // Unfocused controls retain a valid reading position but must not scroll
++        // themselves to the insertion point merely because layout was requested.
++        if (maximumOffset <= 0.0f || !IsFocused())
++            return;
++
+         Rect caret{};
+         if (!CalculateCaretRect(m_caret, caret))
+             return;
+         const float leftLimit = viewport.x + 2.0f;
+         const float rightLimit = viewport.x + viewport.width - 2.0f;
+         if (caret.x < leftLimit)
+-            m_editOffsetX = LKT::Max(0.0f, m_editOffsetX - (leftLimit - caret.x));
++            m_editOffsetX -= leftLimit - caret.x;
+         else if (caret.x > rightLimit)
+             m_editOffsetX += caret.x - rightLimit;
++        m_editOffsetX = LKT::Clamp(m_editOffsetX, 0.0f, maximumOffset);
++    }
++
++    void ComboBox::EnsureCaretVisible()
++    {
++        if (!m_editable)
++            return;
++        RestartCaretBlink();
++        ReconcileEditScrollOffset();
+     }
+ 
+     bool ComboBox::IsOpen() const noexcept
+@@ -479,6 +520,7 @@
+         list.InvalidateVisual();
+         combo->m_editText.Clear();
+         combo->m_caret = 0;
++        combo->m_editOffsetX = 0.0f;
+         combo->NotifyTextChanged();
+         combo->Focus();
+     }
+@@ -674,6 +716,7 @@
+         if (OwningWindow())
+             OwningWindow()->UnregisterAnimationClient(this);
+         m_caretVisible = false;
++        ReconcileEditScrollOffset();
+         InvalidateVisual();
+     }
+ 
+@@ -694,6 +737,14 @@
+         const float height =
+             LKT::Min(availableSize.height, LKT::Max(38.0f, m_itemHeight + m_padding.top + m_padding.bottom));
+         return {LKT::Min(availableSize.width, 220.0f), height};
++    }
++
++    void ComboBox::ArrangeOverride(const Size& finalSize)
++    {
++        Selector::ArrangeOverride(finalSize);
++        // Layout may change width, font, Padding or the area left after tags.
++        // Reconcile without restarting blink, invalidating layout or dispatching input.
++        ReconcileEditScrollOffset();
+     }
+ 
+     void ComboBox::OnRender(RenderContext& context)
+@@ -711,14 +762,14 @@
+             // it here both compounded alpha and attempted to hide clipped glyphs.
+             if (!display.IsEmpty())
+             {
+-                Rect draw = viewport;
+-                if (m_editable)
++                const Rect draw = m_editable ? EditTextLayoutRect() : viewport;
++                if (draw.width > 0.0f && draw.height > 0.0f)
+                 {
+-                    draw.x += 2.0f - m_editOffsetX;
+-                    draw.width = 100000.0f;
++                    context.DrawText(display, draw, m_fontSize, textColor,
++                                     DWRITE_TEXT_ALIGNMENT_LEADING,
++                                     m_editable ? DWRITE_PARAGRAPH_ALIGNMENT_NEAR
++                                                : DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                 }
+-                context.DrawText(display, draw, m_fontSize, textColor,
+-                                 DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+             }
+             if (m_editable && IsFocused() && m_caretVisible)
+             {

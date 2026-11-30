@@ -1,0 +1,53 @@
+LumaSln v1.19.9 verification (2026-10-13)
+Baseline: LumaSln_v1198_2026_10_13.zip
+
+All checks below were executed in this delivery session.
+Native Windows SDK/MSBuild compilation, linkage and GUI testing: NOT PERFORMED.
+Portable tests compile production implementations against OS/render/layout doubles.
+Counts are assertions/checks, not independent user scenarios.
+
+PASS 3225 mask model assertions + 242 TextBox mask editor/render assertions
+  python Tests/MaskedInputRegression/run.py --sanitize
+PASS 361 validator assertions + 4356 generated oracle cases
+  python Tests/InputFormatRegression/run.py --sanitize
+PASS 70 Demo scenarios + 133 validation-only TextBox editor assertions
+  python Tests/InputFormatRegression/run_editor.py --sanitize
+PASS 260 Tab header assertions
+  python Tests/TabHeaderRegression/run.py
+PASS 378 Splitter/cursor/gallery interaction assertions
+  python Tests/InteractionRegression/run.py
+PASS 2894 ListView assertions
+  python Tests/ListViewRegression/run.py
+PASS 1092 TextBlock assertions
+  python Tests/TextBlockRegression/run.py
+PASS 1116 Popover/layout assertions
+  python Tests/PopoverLayoutRegression/run.py
+TOTAL: 14127 portable assertions/checks
+
+PASS 20 standalone public headers and 24 split implementation syntax checks
+  python Tests/ControlSplitRegression/run.py
+PASS Property.cpp and MaskedInputDemo.cpp syntax checks with portable SDK doubles
+PASS 1466 source/project/XAML/resource consistency checks
+  python Tests/validate_v1199.py
+
+The long combined invocation reached its time limit during the final independent
+syntax stage; that stage was rerun separately and passed. All preceding result
+lines completed. Mask tests and final source/resource checks were rerun after the
+last implementation edit and passed.
+
+Ghost-specific coverage:
+- Faint sample glyphs replace underscores in real DrawText calls.
+- Real input, fixed separator and ghost brushes retain separate alpha values.
+- Literal x positions stay fixed while entered glyphs replace sample glyphs.
+- Empty required fields with complete-looking hints remain empty and invalid.
+- Hint changes do not alter caret, selection, actual value or undo/redo.
+- Example glyphs never enter clipboard snapshots or pasted business values.
+- Short IP groups do not display trailing fake digits; holes remain incomplete.
+- Custom hints can precede or follow InputFormat; invalid hints safely fall back.
+- Password presentation and ordinary/ValidationOnly editors remain compatible.
+
+Resources:
+MainWindowPackage.zip entries are STORE + ZipCrypto, password LumaDemo#2026.
+Encrypted MainWindow.xaml equals both disk and MainPackageInput copies.
+All RCDATA inputs and four project file references exist. No new timers, templates
+or STL dependencies introduced. Release build policy retained.

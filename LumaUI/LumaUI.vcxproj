@@ -1,0 +1,284 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{F1ECF046-A9DE-4253-8E70-49C045B83DF3}</ProjectGuid>
+    <RootNamespace>LumaUI</RootNamespace>
+    <ProjectName>LumaUI</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  <PropertyGroup Label="ProjectPaths">
+    <IntDir>$(ProjectDir).build\$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(ProjectDir).bin\$(Platform)\$(Configuration)\</OutDir>
+    <TargetName>$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;WINVER=0x0A00;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)..\LumaKit\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'" Label="ReleaseSecurityRuntimePolicy">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <SDLCheck>false</SDLCheck>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LumaKit\LumaKit.vcxproj">
+      <Project>{95ABB787-51FC-4753-87E3-7BB1F8318C51}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\LumaUI\LumaUI.h"/>
+    <ClInclude Include="include\LumaUI\Version.h"/>
+    <ClInclude Include="include\LumaUI\Core\Application.h"/>
+    <ClInclude Include="include\LumaUI\Core\Events.h"/>
+    <ClInclude Include="include\LumaUI\Graphics\Geometry.h"/>
+    <ClInclude Include="include\LumaUI\Graphics\Color.h"/>
+    <ClInclude Include="include\LumaUI\Graphics\Brush.h"/>
+    <ClInclude Include="include\LumaUI\Graphics\RenderContext.h"/>
+    <ClInclude Include="include\LumaUI\Graphics\StrokeStyle.h"/>
+    <ClInclude Include="include\LumaUI\UI\UIElement.h"/>
+    <ClInclude Include="include\LumaUI\UI\FrameworkElement.h"/>
+    <ClInclude Include="include\LumaUI\UI\Panel.h"/>
+    <ClInclude Include="include\LumaUI\UI\StackPanel.h"/>
+    <ClInclude Include="include\LumaUI\UI\WrapPanel.h"/>
+    <ClInclude Include="include\LumaUI\UI\Grid.h"/>
+    <ClInclude Include="include\LumaUI\UI\Canvas.h"/>
+    <ClInclude Include="include\LumaUI\UI\ScrollViewer.h"/>
+    <ClInclude Include="include\LumaUI\UI\Control.h"/>
+    <ClInclude Include="include\LumaUI\UI\Border.h"/>
+    <ClInclude Include="include\LumaUI\UI\SplitterPanel.h"/>
+    <ClInclude Include="include\LumaUI\UI\Splitter.h"/>
+    <ClInclude Include="include\LumaUI\UI\Separator.h"/>
+    <ClInclude Include="include\LumaUI\UI\RadioButton.h"/>
+    <ClInclude Include="include\LumaUI\UI\RadioGroup.h"/>
+    <ClInclude Include="include\LumaUI\UI\ToggleSwitch.h"/>
+    <ClInclude Include="include\LumaUI\UI\Slider.h"/>
+    <ClInclude Include="include\LumaUI\UI\ProgressBar.h"/>
+    <ClInclude Include="include\LumaUI\UI\GroupBox.h"/>
+    <ClInclude Include="include\LumaUI\UI\TabItem.h"/>
+    <ClInclude Include="include\LumaUI\UI\TabControl.h"/>
+    <ClInclude Include="include\LumaUI\UI\AnchorItem.h"/>
+    <ClInclude Include="include\LumaUI\UI\Anchor.h"/>
+    <ClInclude Include="include\LumaUI\UI\Breadcrumb.h"/>
+    <ClInclude Include="include\LumaUI\UI\Carousel.h"/>
+    <ClInclude Include="include\LumaUI\UI\Rate.h"/>
+    <ClInclude Include="include\LumaUI\UI\TimelineItem.h"/>
+    <ClInclude Include="include\LumaUI\UI\Timeline.h"/>
+    <ClInclude Include="include\LumaUI\UI\TabTypes.h"/>
+    <ClInclude Include="include\LumaUI\UI\RadioTypes.h"/>
+    <ClInclude Include="src\BreadcrumbEditor.h"/>
+    <ClInclude Include="include\LumaUI\UI\TextBlock.h"/>
+    <ClInclude Include="include\LumaUI\UI\Button.h"/>
+    <ClInclude Include="include\LumaUI\UI\Icon.h"/>
+    <ClInclude Include="src\ControlIconCatalog.h"/>
+    <ClInclude Include="include\LumaUI\UI\ImageControl.h"/>
+    <ClInclude Include="include\LumaUI\UI\FloatPanel.h"/>
+    <ClInclude Include="include\LumaUI\UI\Collapse.h"/>
+    <ClInclude Include="include\LumaUI\UI\CollapseItem.h"/>
+    <ClInclude Include="include\LumaUI\UI\TextBox.h"/>
+    <ClInclude Include="include\LumaUI\UI\Edit.h"/>
+    <ClInclude Include="include\LumaUI\UI\CodeEditor.h"/>
+    <ClInclude Include="include\LumaUI\Core\CodeDocument.h"/>
+    <ClInclude Include="include\LumaUI\Core\InputFormatValidator.h"/>
+    <ClInclude Include="include\LumaUI\Core\MaskedInput.h"/>
+    <ClInclude Include="include\LumaUI\UI\ItemsControl.h"/>
+    <ClInclude Include="include\LumaUI\UI\Selector.h"/>
+    <ClInclude Include="include\LumaUI\UI\ToggleButton.h"/>
+    <ClInclude Include="include\LumaUI\UI\CheckBox.h"/>
+    <ClInclude Include="include\LumaUI\UI\ListView.h"/>
+    <ClInclude Include="include\LumaUI\UI\ComboBox.h"/>
+    <ClInclude Include="include\LumaUI\UI\AutoComplete.h"/>
+    <ClInclude Include="include\LumaUI\UI\ColorPicker.h"/>
+    <ClInclude Include="include\LumaUI\UI\DatePicker.h"/>
+    <ClInclude Include="include\LumaUI\UI\TreeView.h"/>
+    <ClInclude Include="include\LumaUI\UI\MenuBar.h"/>
+    <ClInclude Include="include\LumaUI\UI\Navigation.h"/>
+    <ClInclude Include="include\LumaUI\UI\NavigationItem.h"/>
+    <ClInclude Include="include\LumaUI\UI\PopupMenu.h"/>
+    <ClInclude Include="src\PopupMenuView.h"/>
+    <ClInclude Include="src\MenuText.h"/>
+    <ClInclude Include="include\LumaUI\UI\DataGrid.h"/>
+    <ClInclude Include="include\LumaUI\UI\CommonControls.h"/>
+    <ClInclude Include="include\LumaUI\UI\AdvancedControls.h"/>
+    <ClInclude Include="include\LumaUI\UI\Docking.h"/>
+    <ClInclude Include="include\LumaUI\UI\Watermark.h"/>
+    <ClInclude Include="include\LumaUI\UI\Map.h"/>
+    <ClInclude Include="include\LumaUI\Core\Dispatcher.h"/>
+    <ClInclude Include="include\LumaUI\Core\Animation.h"/>
+    <ClInclude Include="include\LumaUI\Core\Binding.h"/>
+    <ClInclude Include="include\LumaUI\Core\Resources.h"/>
+    <ClInclude Include="include\LumaUI\Core\ResourceArchive.h"/>
+    <ClInclude Include="include\LumaUI\Core\Property.h"/>
+    <ClInclude Include="include\LumaUI\Core\Theme.h"/>
+    <ClInclude Include="include\LumaUI\Platform\ToolTip.h"/>
+    <ClInclude Include="include\LumaUI\Platform\Automation.h"/>
+    <ClInclude Include="include\LumaUI\Platform\TrayIcon.h"/>
+    <ClInclude Include="include\LumaUI\Window\Window.h"/>
+    <ClInclude Include="include\LumaUI\Xaml\XamlReader.h"/>
+    <ClInclude Include="src\FloatPanelContent.h"/>
+    <ClInclude Include="src\FloatPanelPresentationProperties.h"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Application.cpp"/>
+    <ClCompile Include="src\Automation.cpp"/>
+    <ClCompile Include="src\ScrollViewer.cpp"/>
+    <ClCompile Include="src\Animation.cpp"/>
+    <ClCompile Include="src\Binding.cpp"/>
+    <ClCompile Include="src\Resources.cpp"/>
+    <ClCompile Include="src\ResourceArchive.cpp"/>
+    <ClCompile Include="src\Property.cpp"/>
+    <ClCompile Include="src\Theme.cpp"/>
+    <ClCompile Include="src\Color.cpp"/>
+    <ClCompile Include="src\Brush.cpp"/>
+    <ClCompile Include="src\RenderContext.cpp"/>
+    <ClCompile Include="src\UIElement.cpp"/>
+    <ClCompile Include="src\Cursor.cpp"/>
+    <ClCompile Include="src\Panel.cpp"/>
+    <ClCompile Include="src\StackPanel.cpp"/>
+    <ClCompile Include="src\WrapPanel.cpp"/>
+    <ClCompile Include="src\Grid.cpp"/>
+    <ClCompile Include="src\Canvas.cpp"/>
+    <ClCompile Include="src\Control.cpp"/>
+    <ClCompile Include="src\Border.cpp"/>
+    <ClCompile Include="src\SplitterPanel.cpp"/>
+    <ClCompile Include="src\Splitter.cpp"/>
+    <ClCompile Include="src\Separator.cpp"/>
+    <ClCompile Include="src\RadioButton.cpp"/>
+    <ClCompile Include="src\RadioGroup.cpp"/>
+    <ClCompile Include="src\ToggleSwitch.cpp"/>
+    <ClCompile Include="src\Slider.cpp"/>
+    <ClCompile Include="src\ProgressBar.cpp"/>
+    <ClCompile Include="src\GroupBox.cpp"/>
+    <ClCompile Include="src\TabItem.cpp"/>
+    <ClCompile Include="src\TabControl.cpp"/>
+    <ClCompile Include="src\AnchorItem.cpp"/>
+    <ClCompile Include="src\Anchor.cpp"/>
+    <ClCompile Include="src\Breadcrumb.cpp"/>
+    <ClCompile Include="src\Carousel.cpp"/>
+    <ClCompile Include="src\Rate.cpp"/>
+    <ClCompile Include="src\TimelineItem.cpp"/>
+    <ClCompile Include="src\Timeline.cpp"/>
+    <ClCompile Include="src\BreadcrumbEditor.cpp"/>
+    <ClCompile Include="src\TextBlock.cpp"/>
+    <ClCompile Include="src\Button.cpp"/>
+    <ClCompile Include="src\Icon.cpp"/>
+    <ClCompile Include="src\ControlIconCatalog.cpp"/>
+    <ClCompile Include="src\ImageControl.cpp"/>
+    <ClCompile Include="src\FloatPanel.cpp"/>
+    <ClCompile Include="src\FloatPanelDrawer.cpp"/>
+    <ClCompile Include="src\Collapse.cpp"/>
+    <ClCompile Include="src\CollapseItem.cpp"/>
+    <ClCompile Include="src\TextBox.cpp"/>
+    <ClCompile Include="src\CodeEditor.cpp"/>
+    <ClCompile Include="src\CodeDocument.cpp"/>
+    <ClCompile Include="src\InputFormatValidator.cpp"/>
+    <ClCompile Include="src\MaskedInput.cpp"/>
+    <ClCompile Include="src\Dispatcher.cpp"/>
+    <ClCompile Include="src\ItemsControl.cpp"/>
+    <ClCompile Include="src\Selector.cpp"/>
+    <ClCompile Include="src\ToggleButton.cpp"/>
+    <ClCompile Include="src\CheckBox.cpp"/>
+    <ClCompile Include="src\ListView.cpp"/>
+    <ClCompile Include="src\ComboBox.cpp"/>
+    <ClCompile Include="src\AutoComplete.cpp"/>
+    <ClCompile Include="src\ColorPicker.cpp"/>
+    <ClCompile Include="src\DatePicker.cpp"/>
+    <ClCompile Include="src\TreeView.cpp"/>
+    <ClCompile Include="src\MenuBar.cpp"/>
+    <ClCompile Include="src\Navigation.cpp"/>
+    <ClCompile Include="src\NavigationItem.cpp"/>
+    <ClCompile Include="src\PopupMenu.cpp"/>
+    <ClCompile Include="src\PopupMenuView.cpp"/>
+    <ClCompile Include="src\DataGrid.cpp"/>
+    <ClCompile Include="src\Docking.cpp"/>
+    <ClCompile Include="src\Watermark.cpp"/>
+    <ClCompile Include="src\Map.cpp"/>
+    <ClCompile Include="src\ToolTip.cpp"/>
+    <ClCompile Include="src\TrayIcon.cpp"/>
+    <ClCompile Include="src\FrostedGlassBackdrop.cpp"/>
+    <ClCompile Include="src\Window.cpp"/>
+    <ClCompile Include="src\WindowFloatPanels.cpp"/>
+    <ClCompile Include="src\XamlReader.cpp"/>
+    <ClCompile Include="src\FloatPanelContent.cpp"/>
+    <ClCompile Include="src\FloatPanelPresentation.cpp"/>
+    <ClCompile Include="src\FloatPanelPresentationProperties.cpp"/>
+    <ClCompile Include="src\WindowFloatPresentations.cpp"/>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+  <ItemGroup>
+    <ClCompile Include="src\TextBlockParagraph.cpp"/>
+    <ClCompile Include="src\Clipboard.cpp"/>
+    <ClCompile Include="src\Badge.cpp"/>
+    <ClCompile Include="src\WindowBadges.cpp"/>
+    <ClCompile Include="src\ComponentExtensionProperties.cpp"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\LumaUI\UI\Badge.h"/>
+    <ClInclude Include="include\LumaUI\Platform\Clipboard.h"/>
+    <ClInclude Include="src\ComponentExtensionProperties.h"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\WindowAssets.cpp"/>
+    <ClCompile Include="src\XamlValidation.cpp"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\XamlValidation.h"/>
+  </ItemGroup>
+</Project>

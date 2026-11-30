@@ -1,0 +1,24 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#include <winres.h>
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Neutral resources
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+// Asset-only package used when MainWindow.xaml is loaded from disk or raw RCDATA.
+IDR_LUMA_DEMO_RESOURCES       RCDATA "Resources\\DemoResources.zip"
+
+// Root layout as an uncompressed raw XAML RCDATA resource.
+IDC_FILE_MAIN_WINDOW_XAML     RCDATA "MainWindow.xaml"
+
+// Root layout package. Contains MainWindow.xaml plus res:// assets and is
+// protected with the demo ZipCrypto password LumaDemo#2026.
+IDC_MAIN_ZIP                  RCDATA "Resources\\MainWindowPackage.zip"
+
+/////////////////////////////////////////////////////////////////////////////

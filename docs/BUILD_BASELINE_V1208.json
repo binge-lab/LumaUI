@@ -1,0 +1,14 @@
+{
+  "version": "1.20.8",
+  "date": "2026-10-18",
+  "baseline_file": "LumaSln_v1207_2026_10_18(1).zip",
+  "baseline_sha256": "2bc624d6db71b043e29515de738396fbcd0df6949f158f221b1d946beed8134c",
+  "build": "Source only; Windows SDK/MSBuild build not run.",
+  "features": [
+    "TextBlock paragraph/Divider",
+    "Transfer",
+    "Badge target adornments",
+    "FloatPanel placement target",
+    "Button split regions"
+  ]
+}
