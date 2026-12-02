@@ -1484,6 +1484,18 @@ namespace LUI
                     return true;
                 }
             }
+            if (LKT::StringUtil::EqualsIgnoreCase(property, L"HoverColor") ||
+                LKT::StringUtil::EqualsIgnoreCase(property, L"PressedColor"))
+            {
+                Color color{};
+                if (!Color::TryParse(value, color))
+                    return false;
+                if (LKT::StringUtil::EqualsIgnoreCase(property, L"HoverColor"))
+                    icon->SetHoverColor(color);
+                else
+                    icon->SetPressedColor(color);
+                return true;
+            }
             if (LKT::StringUtil::EqualsIgnoreCase(property, L"StrokeWidth") &&
                 LKT::StringUtil::TryParseFloat(value, number))
             {
@@ -2679,6 +2691,19 @@ namespace LUI
 
     bool PropertyEngine::Get(const UIElement& element, const LKT::String& property, LKT::String& value)
     {
+        if (const Icon* icon = dynamic_cast<const Icon*>(&element))
+        {
+            if (LKT::StringUtil::EqualsIgnoreCase(property, L"HoverColor"))
+            {
+                value = ColorString(icon->HoverColor());
+                return true;
+            }
+            if (LKT::StringUtil::EqualsIgnoreCase(property, L"PressedColor"))
+            {
+                value = ColorString(icon->PressedColor());
+                return true;
+            }
+        }
         if (LKT::StringUtil::EqualsIgnoreCase(property, L"CaptionHitTest"))
         {
             switch (element.CaptionHitTestValue())

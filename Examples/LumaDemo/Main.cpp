@@ -32,10 +32,10 @@ namespace
     struct DemoContext
     {
         LUI::Window* window = nullptr;
+        LUI::Icon* captionSystemMenu = nullptr;
+        LUI::Grid* captionLayout = nullptr;
         LUI::TextBlock* captionTitle = nullptr;
-        LUI::Button* captionMinimize = nullptr;
-        LUI::Button* captionRestore = nullptr;
-        LUI::Button* captionMaximize = nullptr;
+        LUI::Button* captionAbout = nullptr;
         LUI::FloatPanel* captionAboutDialog = nullptr;
         LUI::TextBox* nameBox = nullptr;
         LUI::TextBox* projectBox = nullptr;
@@ -273,6 +273,12 @@ namespace
             demo->statusText->SetText(text);
     }
 
+    void ShowAbout(DemoContext* demo)
+    {
+        if (demo && demo->captionAboutDialog)
+            demo->captionAboutDialog->Open();
+    }
+
     void OnCaptionChanged(LUI::Window& window, void* context)
     {
         DemoContext* demo = static_cast<DemoContext*>(context);
@@ -280,47 +286,35 @@ namespace
             return;
         if (demo->captionTitle && demo->captionTitle->Text() != window.Title())
             demo->captionTitle->SetText(window.Title());
-        const bool minimized = window.IsWindowMinimized();
-        const bool maximized = window.IsWindowMaximized();
-        if (demo->captionMinimize && demo->captionMinimize->IsEnabled() != !minimized)
-            demo->captionMinimize->SetEnabled(!minimized);
-        if (demo->captionRestore && demo->captionRestore->IsEnabled() != (minimized || maximized))
-            demo->captionRestore->SetEnabled(minimized || maximized);
-        if (demo->captionMaximize && demo->captionMaximize->IsEnabled() != !maximized)
-            demo->captionMaximize->SetEnabled(!maximized);
-    }
-
-    void OnCaptionSystemMenu(LUI::Button& sender, LUI::RoutedEventArgs&, void*)
-    {
-        if (LUI::Window* window = sender.OwningWindow())
+        if (demo->captionLayout)
         {
-            const LUI::Rect bounds = sender.Bounds();
-            window->ShowSystemMenu({bounds.x, bounds.y + bounds.height});
+            // The Window reserves its system button strip outside this Grid.
+            // Compensate on the left so the title remains centered in the whole Window.
+            const float leftWidth = 46.0f + window.SystemCaptionButtonsWidth();
+            const LUI::GridLengthArray& current = demo->captionLayout->Columns();
+            if (current.Count() != 3 || demo->captionLayout->ColumnLength(0).value != leftWidth)
+            {
+                LUI::GridLengthArray columns;
+                if (columns.Add({leftWidth, LUI::GridUnitType::Pixel}) &&
+                    columns.Add({1.0f, LUI::GridUnitType::Star}) &&
+                    columns.Add({46.0f, LUI::GridUnitType::Pixel}))
+                {
+                    demo->captionLayout->SetColumns(columns);
+                    window.RequestLayout();
+                }
+            }
         }
     }
 
-    void OnCaptionMinimize(LUI::Button& sender, LUI::RoutedEventArgs&, void*)
+    void OnCaptionMenu(LUI::Icon& sender, LUI::RoutedEventArgs&, void* context)
     {
-        if (LUI::Window* window = sender.OwningWindow())
-            window->Minimize();
-    }
-
-    void OnCaptionRestore(LUI::Button& sender, LUI::RoutedEventArgs&, void*)
-    {
-        if (LUI::Window* window = sender.OwningWindow())
-            window->Restore();
-    }
-
-    void OnCaptionMaximize(LUI::Button& sender, LUI::RoutedEventArgs&, void*)
-    {
-        if (LUI::Window* window = sender.OwningWindow())
-            window->Maximize();
-    }
-
-    void ShowAbout(DemoContext* demo)
-    {
-        if (demo && demo->captionAboutDialog)
-            demo->captionAboutDialog->Open();
+        DemoContext* demo = static_cast<DemoContext*>(context);
+        LUI::Window* window = sender.OwningWindow();
+        if (!demo || !window || demo->window != window)
+            return;
+        const LUI::Rect bounds = sender.Bounds();
+        // All Window-menu entry points use the same LumaUI PopupMenu presenter.
+        window->ShowSystemMenu({bounds.x, bounds.y + bounds.height + 1.0f}, &sender);
     }
 
     void OnCaptionAbout(LUI::Button&, LUI::RoutedEventArgs&, void* context)
@@ -340,25 +334,46 @@ namespace
         if (!demo.window)
             return;
         LUI::Window& window = *demo.window;
+        demo.captionSystemMenu = dynamic_cast<LUI::Icon*>(window.FindName(L"captionSystemMenu"));
+        demo.captionLayout = dynamic_cast<LUI::Grid*>(window.FindName(L"captionLayout"));
         demo.captionTitle = dynamic_cast<LUI::TextBlock*>(window.FindName(L"captionTitle"));
-        demo.captionMinimize = dynamic_cast<LUI::Button*>(window.FindName(L"captionMinimize"));
-        demo.captionRestore = dynamic_cast<LUI::Button*>(window.FindName(L"captionRestore"));
-        demo.captionMaximize = dynamic_cast<LUI::Button*>(window.FindName(L"captionMaximize"));
+        demo.captionAbout = dynamic_cast<LUI::Button*>(window.FindName(L"captionAbout"));
         demo.captionAboutDialog = dynamic_cast<LUI::FloatPanel*>(window.FindName(L"captionAboutDialog"));
-        if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionSystemMenu")))
-            button->SetClickHandler(&OnCaptionSystemMenu);
-        if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionAbout")))
-            button->SetClickHandler(&OnCaptionAbout, &demo);
-        if (demo.captionMinimize)
-            demo.captionMinimize->SetClickHandler(&OnCaptionMinimize);
-        if (demo.captionRestore)
-            demo.captionRestore->SetClickHandler(&OnCaptionRestore);
-        if (demo.captionMaximize)
-            demo.captionMaximize->SetClickHandler(&OnCaptionMaximize);
+        if (demo.captionSystemMenu)
+        {
+            demo.captionSystemMenu->SetClickHandler(&OnCaptionMenu, &demo);
+            demo.captionSystemMenu->SetFocusable(false);
+            demo.captionSystemMenu->SetIsTabStop(false);
+        }
+        if (demo.captionAbout)
+        {
+            demo.captionAbout->SetClickHandler(&OnCaptionAbout, &demo);
+            demo.captionAbout->SetFocusable(false);
+            demo.captionAbout->SetIsTabStop(false);
+        }
         if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionAboutClose")))
             button->SetClickHandler(&OnCaptionAboutClose, &demo);
         window.SetCaptionChangedHandler(&OnCaptionChanged, &demo);
         OnCaptionChanged(window, &demo);
+    }
+
+    void UninitializeCaption(DemoContext& demo)
+    {
+        if (!demo.window)
+            return;
+        LUI::Window& window = *demo.window;
+        window.SetCaptionChangedHandler(nullptr);
+        if (demo.captionSystemMenu)
+        {
+            // A pending popup close may outlive the loop. Detaching its owner also
+            // prevents the copied menu from calling back into the departing context.
+            window.DetachPopupOwner(demo.captionSystemMenu);
+            demo.captionSystemMenu->SetClickHandler(nullptr);
+        }
+        if (demo.captionAbout)
+            demo.captionAbout->SetClickHandler(nullptr);
+        if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionAboutClose")))
+            button->SetClickHandler(nullptr);
     }
 
     void UpdateListViewStatus(DemoContext* demo, const wchar_t* prefix)
@@ -1024,7 +1039,7 @@ namespace
                     demo->trayStatus->SetText(L"Tray flashing: off");
                 break;
             case 4:
-                tray.ShowBalloon(L"LumaUI v1.20.25", L"TrayIcon notification + context menu + flashing are active.");
+                tray.ShowBalloon(L"LumaUI v1.20.28", L"TrayIcon notification + context menu + flashing are active.");
                 if (demo->trayStatus)
                     demo->trayStatus->SetText(L"Tray notification requested");
                 break;
@@ -1088,7 +1103,7 @@ namespace
         DemoContext* demo = static_cast<DemoContext*>(context);
         if (demo && demo->tray)
         {
-            demo->tray->ShowBalloon(L"LumaUI v1.20.25", L"Notification-area support is active.");
+            demo->tray->ShowBalloon(L"LumaUI v1.20.28", L"Notification-area support is active.");
             if (demo->trayStatus)
                 demo->trayStatus->SetText(L"Tray notification requested");
         }
@@ -1622,7 +1637,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
     tray.AddMenuItem(4, L"Show notification");
     tray.AddMenuSeparator();
     tray.AddMenuItem(9, L"Exit");
-    tray.Create(::LoadIconW(nullptr, IDI_APPLICATION), L"LumaUI v1.20.25");
+    tray.Create(::LoadIconW(nullptr, IDI_APPLICATION), L"LumaUI v1.20.28");
 
     window.AddAccelerator(MenuNewDemo, 'N', true, false, false, &OnWindowAccelerator, &context);
     window.AddAccelerator(MenuRefresh, 'R', true, false, false, &OnWindowAccelerator, &context);
@@ -1661,7 +1676,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
         context.nameBox->Focus();
 
     const int exitCode = app.Run();
-    window.SetCaptionChangedHandler(nullptr);
+    UninitializeCaption(context);
     if (context.workerThread)
     {
         ::WaitForSingleObject(context.workerThread, 2000);

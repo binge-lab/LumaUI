@@ -65,6 +65,11 @@ namespace LUI
         void ResolveAppearanceState(ControlAppearanceState& state) const noexcept override;
         void OnClick() override;
 
+        bool UsesFocusBorder() const noexcept override
+        {
+            return m_variant == RadioVariant::Radio;
+        }
+
     private:
         LKT::String m_groupName;
         RadioVariant m_variant = RadioVariant::Radio;

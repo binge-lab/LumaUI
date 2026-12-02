@@ -9,6 +9,44 @@
 
 namespace LUI
 {
+    namespace
+    {
+        Color CompositeButtonColor(const Color& color, const Color& background) noexcept
+        {
+            const float alpha = LKT::Clamp(color.a, 0.0f, 1.0f);
+            return {color.r * alpha + background.r * (1.0f - alpha),
+                    color.g * alpha + background.g * (1.0f - alpha),
+                    color.b * alpha + background.b * (1.0f - alpha), 1.0f};
+        }
+
+        Color MixButtonColor(const Color& a, const Color& b, float amount) noexcept
+        {
+            return {a.r + (b.r - a.r) * amount, a.g + (b.g - a.g) * amount,
+                    a.b + (b.b - a.b) * amount, 1.0f};
+        }
+
+        float LinearButtonChannel(float value) noexcept
+        {
+            value = LKT::Clamp(value, 0.0f, 1.0f);
+            return value <= 0.04045f ? value / 12.92f : powf((value + 0.055f) / 1.055f, 2.4f);
+        }
+
+        float ButtonLuminance(const Color& color) noexcept
+        {
+            return 0.2126f * LinearButtonChannel(color.r) + 0.7152f * LinearButtonChannel(color.g) +
+                   0.0722f * LinearButtonChannel(color.b);
+        }
+
+        float MinimumButtonContrast(const Color& color, float low, float high) noexcept
+        {
+            const float luminance = ButtonLuminance(color);
+            if (luminance >= low && luminance <= high)
+                return 1.0f;
+            return luminance < low ? (low + 0.05f) / (luminance + 0.05f)
+                                   : (luminance + 0.05f) / (high + 0.05f);
+        }
+    }
+
     Button::Button()
     {
         SetFocusable(true);
@@ -247,11 +285,9 @@ namespace LUI
 
     bool Button::GetFocusVisual(Rect& rect, float& cornerRadius) const noexcept
     {
-        if (!Focusable() || !m_enabled || Bounds().width <= 0.0f || Bounds().height <= 0.0f)
-            return false;
-        rect = Bounds();
-        cornerRadius = EffectiveCornerRadius();
-        return true;
+        (void)rect;
+        (void)cornerRadius;
+        return false;
     }
 
     float Button::EffectiveHeight() const noexcept
@@ -318,19 +354,116 @@ namespace LUI
         return ResolveThemeColor(ThemeColorRole::Text, Color::FromRgb(226, 232, 240));
     }
 
-    Color Button::EffectiveTextColor(ButtonVariant variant, ButtonColor colorMode) const noexcept
+    Color Button::ReadableForeground(const Color& preferred, const Color& first, const Color& last) const noexcept
     {
         if (m_foregroundExplicit)
             return m_foreground;
-        if (!m_enabled)
-            return ResolveThemeColor(ThemeColorRole::MutedText, Color::FromRgb(100, 116, 139));
-        if (m_ghost)
-            return SemanticColor(colorMode);
-        if (variant == ButtonVariant::Solid)
-            return Color::White();
-        if (variant == ButtonVariant::Link || colorMode != ButtonColor::Default)
-            return SemanticColor(colorMode);
-        return ResolveThemeColor(ThemeColorRole::Text, Color::FromRgb(226, 232, 240));
+
+        const float firstLuminance = ButtonLuminance(first);
+        const float lastLuminance = ButtonLuminance(last);
+        float low = LKT::Min(firstLuminance, lastLuminance);
+        const float high = LKT::Max(firstLuminance, lastLuminance);
+        if (fabsf(first.r - last.r) + fabsf(first.g - last.g) + fabsf(first.b - last.b) > 0.001f)
+        {
+            // Linear-gradient luminance is convex; include its darkest interior
+            // point as well as its endpoints when choosing one label color.
+            float left = 0.0f;
+            float right = 1.0f;
+            for (int i = 0; i < 16; ++i)
+            {
+                const float a = left + (right - left) / 3.0f;
+                const float b = right - (right - left) / 3.0f;
+                if (ButtonLuminance(MixButtonColor(first, last, a)) <
+                    ButtonLuminance(MixButtonColor(first, last, b)))
+                    right = b;
+                else
+                    left = a;
+            }
+            low = LKT::Min(low, ButtonLuminance(MixButtonColor(first, last, (left + right) * 0.5f)));
+        }
+
+        Color text = preferred;
+        text.a = 1.0f;
+        const float required = 4.5f;
+        if (MinimumButtonContrast(text, low, high) >= required)
+            return text;
+        const Color black = Color::Black();
+        const Color white = Color::White();
+        const Color target = MinimumButtonContrast(black, low, high) >= MinimumButtonContrast(white, low, high)
+                                 ? black : white;
+        // A gradient spanning both black and white cannot support one fully
+        // contrasting label. Keep its explicit brush and choose the better end.
+        if (MinimumButtonContrast(target, low, high) < required)
+            return target;
+        float left = 0.0f;
+        float right = 1.0f;
+        for (int i = 0; i < 16; ++i)
+        {
+            const float middle = (left + right) * 0.5f;
+            if (MinimumButtonContrast(MixButtonColor(text, target, middle), low, high) >= required)
+                right = middle;
+            else
+                left = middle;
+        }
+        return MixButtonColor(text, target, right);
+    }
+
+    Color Button::EffectiveTextColor(ButtonVariant variant, ButtonColor colorMode,
+                                    const Color& first, const Color& last, bool disabled) const noexcept
+    {
+        Color preferred = ResolveThemeColor(ThemeColorRole::Text, Color::FromRgb(226, 232, 240));
+        if (!m_enabled || disabled)
+            preferred = ResolveThemeColor(ThemeColorRole::MutedText, Color::FromRgb(100, 116, 139));
+        else if (variant == ButtonVariant::Solid && !m_ghost)
+            preferred = Color::White();
+        else if (m_ghost || variant == ButtonVariant::Link || colorMode != ButtonColor::Default)
+            preferred = SemanticColor(colorMode);
+        return ReadableForeground(preferred, first, last);
+    }
+
+    void Button::ResolveButtonBackState(ControlAppearanceState& state) const noexcept
+    {
+        Control::ResolveAppearanceState(state);
+        if (!m_split)
+            return;
+        // Split hover/pressed Back is confined to the hit part. Focus/disabled
+        // Back remains a full-button base, including when no normal Back exists.
+        state.visualState = IsControlDisabled() ? ControlVisualState::Disabled
+                                               : (IsFocused() ? ControlVisualState::Focused : ControlVisualState::Normal);
+        state.backVisible = m_backBrush || m_backColorExplicit || m_borderEnabled;
+        state.useBackBrush = m_backBrush != nullptr;
+        state.backBrush = m_backBrush;
+        state.backColor = m_backColorExplicit ? m_backColor
+            : ResolveThemeColor(ThemeColorRole::Surface, Color::FromRgb(15, 23, 42));
+        if ((IsControlDisabled() && m_disabledBackExplicit) ||
+            (!IsControlDisabled() && IsFocused() && m_focusBackExplicit))
+        {
+            state.backVisible = true;
+            state.useBackBrush = false;
+            state.backBrush = nullptr;
+            state.backColor = IsControlDisabled() ? m_disabledBackColor : m_focusBackColor;
+        }
+    }
+
+    Color Button::StateBackOverlay(int part, bool& visible) const noexcept
+    {
+        visible = false;
+        if (IsControlDisabled() || (part == 2 && !m_splitEnabled))
+            return Color::Transparent();
+        const bool pressed = m_pressed && (!m_split || m_pressedPart == part);
+        const bool hovered = m_hovered && (!m_split || m_hoverPart == part);
+        if (!pressed && !hovered)
+            return Color::Transparent();
+        if ((pressed && m_pressedBackExplicit) || (!pressed && m_hoverBackExplicit))
+        {
+            // Control already paints a non-split explicit state Back exactly.
+            visible = m_split;
+            return pressed ? m_pressedBackColor : m_hoverBackColor;
+        }
+        Color overlay = ResolveThemeColor(ThemeColorRole::Text, Color::FromRgb(226, 232, 240));
+        overlay.a = pressed ? 0.16f : 0.075f;
+        visible = true;
+        return overlay;
     }
 
     Size Button::MeasureLabel() const
@@ -454,58 +587,76 @@ namespace LUI
         const ButtonVariant variant = EffectiveVariant();
         const ButtonColor colorMode = EffectiveButtonColor();
         const Color semantic = SemanticColor(colorMode);
-        const Color foreground = EffectiveTextColor(variant, colorMode);
         const Color borderDefault = ResolveThemeColor(ThemeColorRole::Border, Color::FromRgb(71, 85, 105));
         const Color surface = ResolveThemeColor(ThemeColorRole::Surface, Color::FromRgb(15, 23, 42));
+        ControlAppearanceState backState{};
+        ResolveButtonBackState(backState);
+        Color first{};
+        Color last{};
+        ResolveBackdropColors(first, last);
+        CompositeBackColors(backState, first, last);
 
         bool drawBorder = false;
         StrokeStyle borderStyle = StrokeStyle::Solid;
         Color border = colorMode == ButtonColor::Default ? borderDefault : semantic;
 
-        const bool customBack = m_backBrush || m_backColorExplicit || (IsPressed() && m_pressedBackExplicit) ||
-                                (IsFocused() && m_focusBackExplicit) || (IsPointerWithin() && m_hoverBackExplicit) ||
-                                (!m_enabled && m_disabledBackExplicit);
-        if (!customBack && !m_ghost)
+        if (!HasExplicitResolvedBack(backState) && !m_ghost)
         {
+            Color fill = Color::Transparent();
             if (variant == ButtonVariant::Solid)
-                context.FillRoundedRectangle(bounds, radius, semantic);
+                fill = semantic;
             else if (variant == ButtonVariant::Filled)
             {
-                Color fill = semantic;
+                fill = semantic;
                 fill.a = 0.18f;
-                context.FillRoundedRectangle(bounds, radius, fill);
             }
             else if (variant == ButtonVariant::Outlined || variant == ButtonVariant::Dashed)
-                context.FillRoundedRectangle(bounds, radius, surface);
+                fill = surface;
+            if (!m_enabled && fill.a > 0.0f)
+                fill = ResolveThemeColor(ThemeColorRole::SurfaceHover, surface);
+            if (fill.a > 0.0f)
+            {
+                context.FillRoundedRectangle(bounds, radius, fill);
+                first = CompositeButtonColor(fill, first);
+                last = CompositeButtonColor(fill, last);
+            }
         }
 
-        if (variant == ButtonVariant::Outlined || variant == ButtonVariant::Dashed || m_ghost)
+        if (!m_borderEnabled && (variant == ButtonVariant::Outlined || variant == ButtonVariant::Dashed || m_ghost))
         {
             drawBorder = true;
-            if (variant == ButtonVariant::Dashed)
-                borderStyle = StrokeStyle::Dash;
+            borderStyle = variant == ButtonVariant::Dashed ? StrokeStyle::Dash : m_borderStyle;
+            if (m_borderColorExplicit || (IsControlDisabled() && m_disabledBorderExplicit) ||
+                (!IsControlDisabled() && IsPressed() && m_pressedBorderExplicit) ||
+                (!IsControlDisabled() && !IsPressed() && IsPointerWithin() && m_hoverBorderExplicit))
+                border = backState.borderColor;
+            else if (IsControlDisabled())
+            {
+                border = borderDefault;
+                border.a *= 0.72f;
+            }
         }
         if (drawBorder)
-            context.DrawRoundedRectangle(bounds, radius, border, 1.0f, borderStyle);
+            context.DrawRoundedRectangle(bounds, radius, border, m_borderThickness, borderStyle);
 
-        if (!m_enabled)
+        if (!m_split)
         {
-            context.FillRoundedRectangle(bounds, radius, Color{0.15f, 0.18f, 0.23f, 0.58f});
-        }
-        else
-        {
-            if (!m_split && m_hovered)
-                context.FillRoundedRectangle(bounds, radius, Color{1.0f, 1.0f, 1.0f, 0.075f});
-            if (!m_split && m_pressed)
-                context.FillRoundedRectangle(bounds, radius, Color{0.0f, 0.0f, 0.0f, 0.18f});
+            bool visible = false;
+            const Color overlay = StateBackOverlay(1, visible);
+            if (visible)
+            {
+                context.FillRoundedRectangle(bounds, radius, overlay);
+                first = CompositeButtonColor(overlay, first);
+                last = CompositeButtonColor(overlay, last);
+            }
         }
 
         if (m_split)
-            DrawSplitContent(context, bounds, foreground);
+            DrawSplitContent(context, bounds, first, last);
         else
         {
             context.PushRoundedClip(bounds, radius);
-            DrawContent(context, bounds, foreground);
+            DrawContent(context, bounds, EffectiveTextColor(variant, colorMode, first, last));
             context.PopRoundedClip();
         }
     }
@@ -517,77 +668,51 @@ namespace LUI
             Control::OnRenderBack(context);
             return;
         }
-        // A split button has one base Back; state fills below affect only the hit part.
-        if (m_backBrush)
-            context.FillRoundedRectangle(Bounds(), EffectiveCornerRadius(), *m_backBrush);
-        else if (m_backColorExplicit)
-            context.FillRoundedRectangle(Bounds(), EffectiveCornerRadius(), m_backColor);
+        ControlAppearanceState state{};
+        ResolveButtonBackState(state);
+        state.cornerRadius = EffectiveCornerRadius();
+        RenderBack(context, state);
     }
 
     void Button::OnRenderBorder(RenderContext& context)
     {
         Control::OnRenderBorder(context);
-        if (m_borderEnabled || !IsFocused() || !m_enabled || m_loading)
-            return;
-        Color color{};
-        float thickness = 0.0f;
-        StrokeStyle style = StrokeStyle::Solid;
-        GetFocusVisualStyle(color, thickness, style);
-        thickness = LKT::Min(thickness, LKT::Min(Bounds().width, Bounds().height));
-        if (thickness <= 0.0f)
-            return;
-        Rect focus = Bounds();
-        const float inset = thickness * 0.5f;
-        focus.x += inset;
-        focus.y += inset;
-        focus.width = LKT::Max(0.0f, focus.width - thickness);
-        focus.height = LKT::Max(0.0f, focus.height - thickness);
-        context.DrawRoundedRectangle(focus, LKT::Max(0.0f, EffectiveCornerRadius() - inset),
-                                     color, thickness, style);
     }
 
-    void Button::DrawSplitContent(RenderContext& context, const Rect& bounds, const Color& foreground)
+    void Button::DrawSplitContent(RenderContext& context, const Rect& bounds, const Color& first, const Color& last)
     {
         const Rect secondary = SplitBounds();
         Rect primary = bounds;
         primary.width -= secondary.width;
+        Color foregrounds[2]{};
         context.PushRoundedClip(bounds, EffectiveCornerRadius());
         for (int part = 1; part <= 2; ++part)
         {
             const Rect rect = part == 1 ? primary : secondary;
-            if (m_enabled && !m_loading && (part == 1 || m_splitEnabled))
+            Color start = first;
+            Color end = last;
+            bool visible = false;
+            const Color overlay = StateBackOverlay(part, visible);
+            if (visible)
             {
-                if (m_hovered && m_hoverPart == part)
-                    context.FillRectangle(rect, m_hoverBackExplicit ? m_hoverBackColor :
-                                           Color{1.0f, 1.0f, 1.0f, 0.075f});
-                if (m_pressed && m_pressedPart == part)
-                    context.FillRectangle(rect, m_pressedBackExplicit ? m_pressedBackColor :
-                                           Color{0.0f, 0.0f, 0.0f, 0.18f});
+                context.FillRectangle(rect, overlay);
+                start = CompositeButtonColor(overlay, start);
+                end = CompositeButtonColor(overlay, end);
             }
+            foregrounds[part - 1] = EffectiveTextColor(EffectiveVariant(), EffectiveButtonColor(), start, end,
+                                                      part == 2 && !m_splitEnabled);
         }
-        Color separator = foreground;
+        Color separator = foregrounds[0];
         separator.a *= 0.35f;
         context.DrawLine({secondary.x, bounds.y + 6.0f},
                          {secondary.x, bounds.y + bounds.height - 6.0f}, separator, 1.0f);
         context.PushClip(primary);
-        DrawContent(context, primary, foreground);
+        DrawContent(context, primary, foregrounds[0]);
         context.PopClip();
-        Color iconColor = foreground;
-        if (!m_splitEnabled || !m_enabled || m_loading)
-            iconColor.a *= 0.40f;
         const float size = LKT::Min(16.0f, secondary.width);
         Icon::DrawNamed(context, m_splitIcon,
                         {secondary.x + (secondary.width - size) * 0.5f,
-                         secondary.y + (secondary.height - size) * 0.5f, size, size}, iconColor);
-        if (IsFocused() && m_splitEnabled && m_keyboardPart == 2)
-        {
-            Rect focus = secondary;
-            focus.x += 3.0f;
-            focus.y += 3.0f;
-            focus.width = LKT::Max(0.0f, focus.width - 6.0f);
-            focus.height = LKT::Max(0.0f, focus.height - 6.0f);
-            context.DrawRoundedRectangle(focus, 3.0f, foreground, 1.0f, StrokeStyle::Dot);
-        }
+                         secondary.y + (secondary.height - size) * 0.5f, size, size}, foregrounds[1]);
         context.PopRoundedClip();
     }
 

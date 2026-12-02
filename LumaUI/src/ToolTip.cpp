@@ -40,17 +40,24 @@ namespace LUI
 
     void ToolTip::Show(const LKT::String& text, int screenX, int screenY)
     {
-        if (!m_tooltip || !m_owner || text.IsEmpty())
+        if (!m_tooltip || !m_owner)
             return;
-        m_text = text;
+        Hide();
+        if (text.IsEmpty())
+            return;
         TOOLINFOW tool{};
-        tool.cbSize = sizeof(tool);
+        // A host without a Common-Controls v6 manifest uses the legacy control.
+        // All fields needed by tracking tips fit the v2 structure; using the
+        // newest SDK sizeof(TOOLINFOW) can make legacy TTM_ADDTOOLW fail.
+        tool.cbSize = TTTOOLINFOW_V2_SIZE;
         tool.uFlags = TTF_TRACK | TTF_ABSOLUTE;
         tool.hwnd = m_owner;
         tool.uId = 1;
-        tool.lpszText = const_cast<wchar_t*>(m_text.CStr());
         ::SendMessageW(m_tooltip, TTM_DELTOOLW, 0, reinterpret_cast<LPARAM>(&tool));
-        ::SendMessageW(m_tooltip, TTM_ADDTOOLW, 0, reinterpret_cast<LPARAM>(&tool));
+        m_text = text;
+        tool.lpszText = const_cast<wchar_t*>(m_text.CStr());
+        if (!::SendMessageW(m_tooltip, TTM_ADDTOOLW, 0, reinterpret_cast<LPARAM>(&tool)))
+            return;
         ::SendMessageW(m_tooltip, TTM_TRACKPOSITION, 0, MAKELPARAM(screenX + 14, screenY + 20));
         ::SendMessageW(m_tooltip, TTM_TRACKACTIVATE, TRUE, reinterpret_cast<LPARAM>(&tool));
     }
@@ -60,7 +67,7 @@ namespace LUI
         if (!m_tooltip || !m_owner)
             return;
         TOOLINFOW tool{};
-        tool.cbSize = sizeof(tool);
+        tool.cbSize = TTTOOLINFOW_V2_SIZE;
         tool.uFlags = TTF_TRACK | TTF_ABSOLUTE;
         tool.hwnd = m_owner;
         tool.uId = 1;

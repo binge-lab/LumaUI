@@ -84,6 +84,11 @@ namespace LUI
         void ResolveAppearanceState(ControlAppearanceState& state) const noexcept override;
         void OnClick() override;
 
+        bool UsesFocusBorder() const noexcept override
+        {
+            return true;
+        }
+
     private:
         void StartToggleAnimation();
         LKT::String m_checkedText;

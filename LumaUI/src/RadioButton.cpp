@@ -54,7 +54,8 @@ namespace LUI
     RadioButton::RadioButton()
     {
         SetText(L"RadioButton");
-        SetBackColor(Color::Transparent());
+        // The transparent default is not an explicit application Back override.
+        m_backColor = Color::Transparent();
         SetPadding(Thickness(0.0f));
         SetButtonSize(ButtonSize::Middle);
     }
@@ -63,14 +64,7 @@ namespace LUI
     {
         const Rect b = Bounds();
         if (m_variant == RadioVariant::Button)
-        {
-            rect = b;
-            if (const RadioGroup* group = dynamic_cast<const RadioGroup*>(Parent()))
-                cornerRadius = group->IsFirstRadio(this) && group->IsLastRadio(this) ? group->CornerRadius() : 0.0f;
-            else
-                cornerRadius = 7.0f;
-            return Focusable() && !IsControlDisabled() && b.width > 0.0f && b.height > 0.0f;
-        }
+            return Button::GetFocusVisual(rect, cornerRadius);
         const float d = SizeMode() == ButtonSize::Small ? 16.0f : (SizeMode() == ButtonSize::Large ? 20.0f : 18.0f);
         rect = {b.x + 1.0f, b.y + (b.height - d) * 0.5f, d, d};
         cornerRadius = d * 0.5f;
@@ -141,23 +135,39 @@ namespace LUI
         Color border = ResolveThemeColor(ThemeColorRole::Border, Color::FromRgb(100, 116, 139));
         Color surface = ResolveThemeColor(ThemeColorRole::Surface, Color::FromRgb(30, 41, 59));
         Color text = EffectiveForeground();
-        if (!IsEnabled())
-        {
-            accent.a *= 0.45f;
-            border.a *= 0.45f;
-            surface.a *= 0.55f;
-            text.a *= 0.45f;
-        }
-
         if (m_variant == RadioVariant::Button)
         {
             const bool checked = IsChecked();
             const bool solid = m_buttonStyle == RadioButtonStyle::Solid;
-            const Color fill =
+            Color fill =
                 checked && solid ? accent : (checked ? ResolveThemeColor(ThemeColorRole::Selection, surface) : surface);
-            if (const RadioGroup* group = dynamic_cast<const RadioGroup*>(Parent()))
+            const RadioGroup* group = dynamic_cast<const RadioGroup*>(Parent());
+            ControlAppearanceState state{};
+            Control::ResolveAppearanceState(state);
+            const bool customBack = HasExplicitResolvedBack(state);
+            Color first{};
+            Color last{};
+            ResolveBackdropColors(first, last);
+            // RadioGroup paints one surface behind all of its button segments.
+            if (group)
+                first = last = surface;
+            CompositeBackColors(state, first, last);
+            if (!customBack)
             {
-                if (checked)
+                if (!IsEnabled())
+                    fill = ResolveThemeColor(ThemeColorRole::SurfaceHover, surface);
+                ControlAppearanceState automatic{};
+                automatic.backVisible = !group || checked;
+                automatic.backColor = fill;
+                CompositeBackColors(automatic, first, last);
+            }
+            const Color preferred = !IsEnabled()
+                ? ResolveThemeColor(ThemeColorRole::MutedText, text)
+                : (checked ? (solid ? Color::White() : accent) : text);
+            text = ReadableForeground(preferred, first, last);
+            if (group)
+            {
+                if (checked && !customBack)
                     FillRadioGroupSegment(context,
                                           b,
                                           group->CornerRadius(),
@@ -168,22 +178,40 @@ namespace LUI
                 context.DrawText(Text(),
                                  b,
                                  FontSize(),
-                                 checked && solid ? ResolveThemeColor(ThemeColorRole::WindowBack, Color::White())
-                                                  : (checked ? accent : text),
+                                 text,
                                  DWRITE_TEXT_ALIGNMENT_CENTER,
                                  DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
                 return;
             }
-            context.FillRoundedRectangle(b, 7.0f, fill);
-            context.DrawRoundedRectangle(b, 7.0f, checked ? accent : border, checked ? 1.5f : 1.0f);
+            if (!customBack)
+                context.FillRoundedRectangle(b, 7.0f, fill);
+            if (!m_borderEnabled)
+            {
+                const bool explicitBorder = m_borderColorExplicit ||
+                    (IsControlDisabled() && m_disabledBorderExplicit) ||
+                    (!IsControlDisabled() && IsPressed() && m_pressedBorderExplicit) ||
+                    (!IsControlDisabled() && !IsPressed() && IsPointerWithin() && m_hoverBorderExplicit);
+                Color stroke = explicitBorder ? state.borderColor : (checked ? accent : border);
+                if (!IsEnabled() && !explicitBorder)
+                    stroke.a *= 0.72f;
+                context.DrawRoundedRectangle(b, 7.0f, stroke,
+                                             m_borderThickness * (checked ? 1.5f : 1.0f), m_borderStyle);
+            }
             context.DrawText(Text(),
                              b,
                              FontSize(),
-                             checked && solid ? ResolveThemeColor(ThemeColorRole::WindowBack, Color::White())
-                                              : (checked ? accent : text),
+                             text,
                              DWRITE_TEXT_ALIGNMENT_CENTER,
                              DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
             return;
+        }
+
+        if (!IsEnabled())
+        {
+            accent.a *= 0.45f;
+            border.a *= 0.45f;
+            surface.a *= 0.55f;
+            text.a *= 0.45f;
         }
 
         const float d = SizeMode() == ButtonSize::Small ? 16.0f : (SizeMode() == ButtonSize::Large ? 20.0f : 18.0f);

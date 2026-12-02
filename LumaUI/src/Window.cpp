@@ -11,6 +11,7 @@
 #include <LumaKit/Collections/PointerArray.h>
 #include <LumaKit/Core/Utility.h>
 #include <d2d1helper.h>
+#include <dwmapi.h>
 #include <windowsx.h>
 #include <imm.h>
 #include <Psapi.h>
@@ -22,6 +23,7 @@
 
 #pragma comment(lib, "d2d1.lib")
 #pragma comment(lib, "dwrite.lib")
+#pragma comment(lib, "dwmapi.lib")
 #pragma comment(lib, "imm32.lib")
 #pragma comment(lib, "gdi32.lib")
 #pragma comment(lib, "Psapi.lib")
@@ -79,6 +81,21 @@ namespace
         }
         ::AdjustWindowRectEx(rect, style, FALSE, exStyle);
     }
+
+    int QuerySystemMetricForDpiCompat(int index, unsigned int dpi) noexcept
+    {
+        HMODULE user32 = ::GetModuleHandleW(L"user32.dll");
+        if (user32)
+        {
+            typedef int(WINAPI * GetSystemMetricsForDpiFn)(int, UINT);
+            GetSystemMetricsForDpiFn query =
+                reinterpret_cast<GetSystemMetricsForDpiFn>(::GetProcAddress(user32, "GetSystemMetricsForDpi"));
+            if (query)
+                return query(index, dpi);
+        }
+        const unsigned int systemDpi = QueryDpiFromWindow(nullptr);
+        return ::MulDiv(::GetSystemMetrics(index), static_cast<int>(dpi), static_cast<int>(systemDpi));
+    }
 }
 
 namespace LUI
@@ -129,6 +146,16 @@ namespace LUI
         m_title = options.title;
         m_customCaption = options.customCaption;
         m_captionHeight = options.captionHeight < 28.0f ? 28.0f : options.captionHeight;
+        m_systemCaptionButtons = m_customCaption && options.systemCaptionButtons &&
+                                 (options.style & WS_CAPTION) == WS_CAPTION &&
+                                 (options.style & WS_SYSMENU) != 0 && (options.style & WS_CHILD) == 0;
+        m_systemCaptionButtonsMeasured = false;
+        m_systemCaptionButtonsBounds = {};
+        m_systemCaptionButtonsReservedWidth = 0.0f;
+        m_systemCaptionButtonsLastMeasuredBounds = {};
+        m_systemCaptionButtonsLastMeasuredReservedWidth = 0.0f;
+        m_compositedCaptionHover = 0;
+        m_compositedCaptionPressed = 0;
         m_frostedGlassEnabled = options.frostedGlass;
         m_frostedGlassBlurRadius = options.frostedGlassBlurRadius < 0.0f ? 0.0f : options.frostedGlassBlurRadius;
         m_frostedGlassTint = options.frostedGlassTint;
@@ -151,7 +178,7 @@ namespace LUI
         m_dpi = QueryDpiFromWindow(options.owner);
 
         DWORD style = options.style;
-        if (m_customCaption)
+        if (m_customCaption && !m_systemCaptionButtons)
             style &= ~static_cast<DWORD>(WS_CAPTION);
         RECT rect{
             0, 0, DipToPixels(static_cast<float>(options.width)), DipToPixels(static_cast<float>(options.height))};
@@ -172,6 +199,21 @@ namespace LUI
         if (!m_hwnd)
             return false;
         UpdateDpi();
+        if (m_systemCaptionButtons)
+        {
+            if (!UpdateSystemCaptionFrame())
+            {
+                // Do not publish a window that requested native buttons but has
+                // no native frame. A failed Create must not terminate the app loop.
+                const bool quitOnClose = m_quitOnClose;
+                m_quitOnClose = false;
+                ::DestroyWindow(m_hwnd);
+                m_quitOnClose = quitOnClose;
+                return false;
+            }
+            ::SetWindowPos(m_hwnd, nullptr, 0, 0, 0, 0,
+                           SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+        }
         Application::Current()->RegisterWindow(this);
         if (m_frostedGlassEnabled)
         {
@@ -196,6 +238,8 @@ namespace LUI
         if (!CheckAccess() || !m_hwnd)
             return;
         ::ShowWindow(m_hwnd, command);
+        if (m_systemCaptionButtons && !IsWindowMinimized())
+            LayoutContent();
         ::UpdateWindow(m_hwnd);
         // Initial enable, actual geometry changes and WM_ACTIVATE own refreshes.
         // Repeated Show or SW_SHOWNOACTIVATE must not recapture the desktop.
@@ -235,49 +279,6 @@ namespace LUI
     bool Window::IsWindowMaximized() const noexcept
     {
         return m_hwnd && ::IsZoomed(m_hwnd) != FALSE;
-    }
-
-    void Window::ShowSystemMenu()
-    {
-        ShowSystemMenu({0.0f, CaptionHeight()});
-    }
-
-    void Window::ShowSystemMenu(Point clientPosition)
-    {
-        if (!CheckAccess() || !m_hwnd || TopModalPanel() ||
-            (::GetWindowLongPtrW(m_hwnd, GWL_STYLE) & WS_SYSMENU) == 0)
-            return;
-        if (m_popup)
-            ClosePopupNow(true);
-        CancelToolTip();
-        CancelPointerCapture();
-        if (::GetCapture() == m_hwnd)
-            ::ReleaseCapture();
-        HMENU menu = ::GetSystemMenu(m_hwnd, FALSE);
-        if (!menu)
-            return;
-        const LONG_PTR style = ::GetWindowLongPtrW(m_hwnd, GWL_STYLE);
-        const bool minimized = IsWindowMinimized();
-        const bool maximized = IsWindowMaximized();
-        ::EnableMenuItem(menu, SC_RESTORE, MF_BYCOMMAND | ((minimized || maximized) ? MF_ENABLED : MF_GRAYED));
-        ::EnableMenuItem(menu, SC_MOVE, MF_BYCOMMAND | ((!minimized && !maximized) ? MF_ENABLED : MF_GRAYED));
-        ::EnableMenuItem(menu, SC_SIZE,
-                         MF_BYCOMMAND | ((!minimized && !maximized && (style & WS_THICKFRAME) != 0)
-                                             ? MF_ENABLED : MF_GRAYED));
-        ::EnableMenuItem(menu, SC_MINIMIZE,
-                         MF_BYCOMMAND | ((!minimized && (style & WS_MINIMIZEBOX) != 0) ? MF_ENABLED : MF_GRAYED));
-        ::EnableMenuItem(menu, SC_MAXIMIZE,
-                         MF_BYCOMMAND | ((!maximized && (style & WS_MAXIMIZEBOX) != 0) ? MF_ENABLED : MF_GRAYED));
-        // SC_CLOSE and application-added menu entries retain the caller's policy.
-        POINT screen{DipToPixels(clientPosition.x), DipToPixels(clientPosition.y)};
-        ::ClientToScreen(m_hwnd, &screen);
-        ::SetForegroundWindow(m_hwnd);
-        const UINT command = static_cast<UINT>(::TrackPopupMenuEx(
-            menu, TPM_LEFTALIGN | TPM_TOPALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD | TPM_NONOTIFY,
-            screen.x, screen.y, m_hwnd, nullptr));
-        if (command != 0 && m_hwnd && ::IsWindow(m_hwnd))
-            ::PostMessageW(m_hwnd, WM_SYSCOMMAND, command, MAKELPARAM(screen.x, screen.y));
-        RequestPointerRefresh();
     }
 
     void Window::Close()
@@ -570,6 +571,7 @@ namespace LUI
     {
         if (!CheckAccess() || m_frostedGlassEnabled == value)
             return;
+        CancelCompositedCaptionTracking();
         m_frostedGlassEnabled = value;
         if (value)
         {
@@ -602,6 +604,18 @@ namespace LUI
             if (m_frostedGlass)
                 m_frostedGlass->Clear();
             Invalidate();
+        }
+        if (m_systemCaptionButtons && m_hwnd)
+        {
+            // Reconfigure only caption composition. The existing Glass capture
+            // scheduling above is unchanged, and the premultiplied HWND target
+            // is retained so switching back can expose the native frame again.
+            UpdateSystemCaptionFrame();
+            ::SetWindowPos(m_hwnd, nullptr, 0, 0, 0, 0,
+                           SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+            LayoutContent();
+            Invalidate();
+            NotifyCaptionChanged();
         }
     }
 
@@ -762,6 +776,11 @@ namespace LUI
         m_theme = CreateThemePalette(kind, m_themeAccentExplicit ? &m_themeAccentOverride : nullptr);
         if (!m_backColorExplicit)
             m_backColor = m_theme.windowBack;
+        if (m_systemCaptionButtons)
+        {
+            UpdateSystemCaptionFrame();
+            LayoutContent();
+        }
         Invalidate();
     }
 
@@ -774,6 +793,11 @@ namespace LUI
         m_theme = CreateThemePalette(m_theme.kind, &m_themeAccentOverride);
         if (!m_backColorExplicit)
             m_backColor = m_theme.windowBack;
+        if (m_systemCaptionButtons)
+        {
+            UpdateSystemCaptionFrame();
+            LayoutContent();
+        }
         Invalidate();
     }
 
@@ -1003,6 +1027,8 @@ namespace LUI
 
     LRESULT Window::WndProc(UINT message, WPARAM wParam, LPARAM lParam)
     {
+        if (SystemCaptionButtonsComposited() && HandleCompositedCaptionMouse(message, wParam, lParam))
+            return 0;
         switch (message)
         {
             case WM_NCCALCSIZE:
@@ -1011,15 +1037,111 @@ namespace LUI
                 break;
             case WM_NCHITTEST:
                 if (m_customCaption)
+                {
+                    if (m_systemCaptionButtons)
+                    {
+                        if (m_captured || m_captionPressedButton != 0)
+                            return HTCLIENT;
+                        const Point point = ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)});
+                        if (SystemCaptionButtonsComposited())
+                        {
+                            if (m_compositedCaptionPressed != 0)
+                                return HTCLIENT; // Captured messages belong to the NC tracker.
+                            const int hit = CompositedCaptionButtonAt(point);
+                            if (hit != 0)
+                                return SystemCaptionButtonEnabled(hit) ? hit : HTCLIENT;
+                            return HitTestResizeBorder(lParam);
+                        }
+                        LRESULT native = HTNOWHERE;
+                        const bool handled = ::DwmDefWindowProc(m_hwnd, message, wParam, lParam, &native) != FALSE;
+                        if (m_systemCaptionButtonsBounds.Contains(point))
+                        {
+                            if (TopModalPanel())
+                                return HTCLIENT;
+                            if (!handled)
+                                native = ::DefWindowProcW(m_hwnd, message, wParam, lParam);
+                            if (native == HTMINBUTTON || native == HTMAXBUTTON || native == HTCLOSE)
+                                return native;
+                        }
+                        // DWM's legacy HTSYSMENU/title hit regions must not take
+                        // input away from the LumaUI Icon, help Button or controls.
+                    }
                     return HitTestResizeBorder(lParam);
+                }
+                break;
+            case WM_NCLBUTTONDOWN:
+            case WM_NCLBUTTONDBLCLK:
+                if (m_customCaption && wParam == HTSYSMENU)
+                {
+                    ShowSystemMenu();
+                    return 0;
+                }
+                // The real caption buttons retain native capture and tracking.
+                // No LumaUI Button or duplicate client mouse route participates.
+                if (m_systemCaptionButtons)
+                {
+                    if (wParam == HTMINBUTTON || wParam == HTMAXBUTTON || wParam == HTCLOSE)
+                    {
+                        if (m_popup)
+                            ClosePopupNow(true);
+                        CancelToolTip();
+                        ClearPointerHoverState();
+                    }
+                    LRESULT native = 0;
+                    if (::DwmDefWindowProc(m_hwnd, message, wParam, lParam, &native))
+                        return native;
+                }
+                break;
+            case WM_NCMOUSEMOVE:
+            case WM_NCMOUSELEAVE:
+            case WM_NCLBUTTONUP:
+            case WM_NCPAINT:
+                if (message == WM_NCPAINT && SystemCaptionButtonsComposited())
+                    return 0; // No classic/DWM caption may paint over the Glass surface.
+                if (m_systemCaptionButtons)
+                {
+                    LRESULT native = 0;
+                    if (::DwmDefWindowProc(m_hwnd, message, wParam, lParam, &native))
+                        return native;
+                }
+                break;
+            case WM_NCACTIVATE:
+                if (m_systemCaptionButtons)
+                {
+                    Invalidate();
+                    if (SystemCaptionButtonsComposited())
+                        return TRUE;
+                    LRESULT native = 0;
+                    if (::DwmDefWindowProc(m_hwnd, message, wParam, lParam, &native))
+                        return native;
+                }
+                break;
+            case WM_NCRBUTTONUP:
+                if (m_customCaption && (wParam == HTCAPTION || wParam == HTSYSMENU))
+                {
+                    ShowSystemMenu(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)}));
+                    return 0;
+                }
                 break;
             case WM_SYSCOMMAND:
-                // Alt+Space keeps the real Window menu even without a system-
-                // drawn caption. Other system commands retain DefWindowProc.
+                // Every custom-caption Window menu entry uses LumaUI's Menu.
+                // Standard window actions still retain DefWindowProc semantics.
                 if (m_customCaption && (wParam & 0xFFF0u) == SC_KEYMENU && lParam == L' ')
                 {
                     ShowSystemMenu();
                     return 0;
+                }
+                if (m_customCaption && (wParam & 0xFFF0u) == SC_MOUSEMENU)
+                {
+                    ShowSystemMenu(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)}));
+                    return 0;
+                }
+                if (m_systemCaptionButtons && TopModalPanel())
+                {
+                    const WPARAM command = wParam & 0xFFF0u;
+                    if (command == SC_MINIMIZE || command == SC_MAXIMIZE || command == SC_RESTORE ||
+                        command == SC_MOVE || command == SC_SIZE || command == SC_CLOSE)
+                        return 0;
                 }
                 break;
             case WM_GETMINMAXINFO:
@@ -1072,6 +1194,17 @@ namespace LUI
                     Invalidate();
                 }
                 return 0;
+            case WM_WINDOWPOSCHANGED:
+                if (m_systemCaptionButtons)
+                {
+                    // Default processing dispatches WM_SIZE/WM_MOVE. A show may
+                    // still require its first visible DWM measurement afterwards.
+                    const LRESULT result = ::DefWindowProcW(m_hwnd, message, wParam, lParam);
+                    if (!IsWindowMinimized())
+                        LayoutContent();
+                    return result;
+                }
+                break;
             case WM_MOVE:
                 if (m_frostedGlassEnabled)
                 {
@@ -1080,6 +1213,13 @@ namespace LUI
                 }
                 return 0;
             case WM_SIZE:
+                if (m_systemCaptionButtons && wParam == SIZE_MINIMIZED)
+                {
+                    // Keep the render target and last measured native reservation
+                    // intact until a restored HWND supplies meaningful geometry.
+                    NotifyCaptionChanged();
+                    return 0;
+                }
                 if (m_renderTarget)
                     m_renderTarget->Resize(D2D1::SizeU(LOWORD(lParam), HIWORD(lParam)));
                 if (m_frostedOutlineRegionApplied)
@@ -1098,6 +1238,8 @@ namespace LUI
                 return 0;
             case WM_DPICHANGED:
                 UpdateDpi(LOWORD(wParam));
+                if (m_systemCaptionButtons)
+                    UpdateSystemCaptionFrame();
                 if (const RECT* suggested = reinterpret_cast<const RECT*>(lParam))
                     ::SetWindowPos(m_hwnd,
                                    nullptr,
@@ -1111,6 +1253,19 @@ namespace LUI
                     QueueFrostedGeometryRefresh();
                 Invalidate();
                 return 0;
+            case WM_THEMECHANGED:
+            case WM_SETTINGCHANGE:
+            case WM_DWMCOMPOSITIONCHANGED:
+            case WM_STYLECHANGED:
+                if (m_systemCaptionButtons)
+                {
+                    const LRESULT result = ::DefWindowProcW(m_hwnd, message, wParam, lParam);
+                    UpdateSystemCaptionFrame();
+                    LayoutContent();
+                    Invalidate();
+                    return result;
+                }
+                break;
             case FrostRefreshMessage:
             {
                 // A disable/re-enable or explicit refresh can leave an old posted
@@ -1177,7 +1332,12 @@ namespace LUI
                     keyboard ? Point{} : ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)});
                 if (ProcessContextMenu(point, keyboard))
                     return 0;
-                break; // Preserve the native caption/system-menu fallback.
+                if (m_customCaption && !keyboard && IsCaptionPoint(point))
+                {
+                    ShowSystemMenu(point);
+                    return 0;
+                }
+                break;
             }
             case WM_MOUSEMOVE:
                 ProcessMouseMove(ClientPointFromLParam(lParam), (wParam & MK_LBUTTON) != 0);
@@ -1223,7 +1383,7 @@ namespace LUI
                 (void)ProcessKeyDown(wParam, lParam);
                 return 0;
             case WM_SYSKEYDOWN:
-                // Alt+Space belongs to the native Window menu, not to the
+                // Alt+Space belongs to the LumaUI Window menu, not to the
                 // focused Button's ordinary Space activation contract.
                 if (m_customCaption && wParam == VK_SPACE)
                     break;
@@ -1307,7 +1467,18 @@ namespace LUI
                     if (m_owner)
                         ::InvalidateRect(m_owner, nullptr, FALSE);
                 }
+                if (m_systemCaptionButtons)
+                {
+                    UpdateSystemCaptionFrame();
+                    LayoutContent();
+                    Invalidate();
+                    return ::DefWindowProcW(m_hwnd, message, wParam, lParam);
+                }
                 return 0;
+            case WM_CLOSE:
+                if (m_systemCaptionButtons && TopModalPanel())
+                    return 0;
+                break;
             case PopupCloseMessage:
                 // A close requested for popup A must never close a later popup B.
                 if (static_cast<unsigned int>(wParam) == m_popupGeneration)
@@ -1371,10 +1542,20 @@ namespace LUI
         const D2D1_SIZE_U size =
             D2D1::SizeU(static_cast<UINT32>(LKT::Max(static_cast<long>(0), static_cast<long>(rect.right - rect.left))),
                         static_cast<UINT32>(LKT::Max(static_cast<long>(0), static_cast<long>(rect.bottom - rect.top))));
+        D2D1_RENDER_TARGET_PROPERTIES properties = D2D1::RenderTargetProperties();
+        if (m_systemCaptionButtons)
+            properties.pixelFormat = D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED);
         if (FAILED(Application::Current()->D2DFactory()->CreateHwndRenderTarget(
-                D2D1::RenderTargetProperties(), D2D1::HwndRenderTargetProperties(m_hwnd, size), &m_renderTarget)))
+                properties, D2D1::HwndRenderTargetProperties(m_hwnd, size), &m_renderTarget)))
             return false;
         m_renderTarget->SetDpi(static_cast<float>(m_dpi), static_cast<float>(m_dpi));
+        if (m_systemCaptionButtons)
+        {
+            // Paint first clears every application pixel to an opaque background.
+            // Only the reserved native strip is cleared to transparent after all
+            // text is drawn, so normal LumaUI text keeps its ClearType contract.
+            m_renderTarget->SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_CLEARTYPE);
+        }
         return true;
     }
 
@@ -1389,10 +1570,456 @@ namespace LUI
         }
     }
 
+    bool Window::RefreshSystemCaptionButtonsBounds() noexcept
+    {
+        if (!m_systemCaptionButtons || !m_hwnd || IsWindowMinimized())
+            return false;
+        RECT client{};
+        if (!::GetClientRect(m_hwnd, &client) || client.right <= client.left || client.bottom <= client.top)
+            return false;
+        const float clientWidth = PixelsToDip(static_cast<float>(client.right - client.left));
+        const float clientHeight = PixelsToDip(static_cast<float>(client.bottom - client.top));
+        const float oldReservedWidth = m_systemCaptionButtonsReservedWidth;
+        const float oldCaptionHeight = CaptionHeight();
+        if (SystemCaptionButtonsComposited())
+        {
+            // DWM caption bounds have no rendering contract while NC rendering
+            // is disabled. Own these rectangles, in the same DIPs as the Glass
+            // bitmap, and keep the last native measurement for a later switch.
+            const LONG_PTR style = ::GetWindowLongPtrW(m_hwnd, GWL_STYLE);
+            const int count = (style & WS_SYSMENU) == 0 ? 0 :
+                              ((style & (WS_MINIMIZEBOX | WS_MAXIMIZEBOX)) != 0 ? 3 : 1);
+            const float buttonWidth = PixelsToDip(static_cast<float>(DipToPixels(46.0f)));
+            m_systemCaptionButtonsReservedWidth = LKT::Min(clientWidth, buttonWidth * static_cast<float>(count));
+            m_systemCaptionButtonsBounds = {clientWidth - m_systemCaptionButtonsReservedWidth, 0.0f,
+                                             m_systemCaptionButtonsReservedWidth,
+                                             LKT::Min(clientHeight, m_captionHeight)};
+            return oldReservedWidth != m_systemCaptionButtonsReservedWidth || oldCaptionHeight != CaptionHeight();
+        }
+        Rect bounds = m_systemCaptionButtonsMeasured ? m_systemCaptionButtonsLastMeasuredBounds
+                                                     : m_systemCaptionButtonsBounds;
+        float reservedWidth = m_systemCaptionButtonsMeasured ? m_systemCaptionButtonsLastMeasuredReservedWidth
+                                                             : oldReservedWidth;
+        bool measured = false;
+
+        // DWMWA_CAPTION_BUTTON_BOUNDS is undefined for hidden/minimized HWNDs.
+        // A temporary hollow outline also has no useful caption representation.
+        if (::IsWindowVisible(m_hwnd) && !m_frostedOutlineRegionApplied)
+        {
+            RECT native{};
+            RECT window{};
+            POINT clientOrigin{};
+            if (SUCCEEDED(::DwmGetWindowAttribute(m_hwnd, DWMWA_CAPTION_BUTTON_BOUNDS, &native, sizeof(native))) &&
+                native.right > native.left && native.bottom > native.top &&
+                ::GetWindowRect(m_hwnd, &window) && ::ClientToScreen(m_hwnd, &clientOrigin))
+            {
+                // DWM uses window-relative physical pixels; the UI tree uses
+                // client-relative DIPs. Do not assume the two origins coincide.
+                const long left = LKT::Max(0L, native.left + window.left - clientOrigin.x);
+                const long top = LKT::Max(0L, native.top + window.top - clientOrigin.y);
+                const long right = LKT::Min(client.right - client.left,
+                                            native.right + window.left - clientOrigin.x);
+                const long bottom = LKT::Min(client.bottom - client.top,
+                                             native.bottom + window.top - clientOrigin.y);
+                if (right > left && bottom > top)
+                {
+                    bounds = {PixelsToDip(static_cast<float>(left)), PixelsToDip(static_cast<float>(top)),
+                              PixelsToDip(static_cast<float>(right - left)),
+                              PixelsToDip(static_cast<float>(bottom - top))};
+                    reservedWidth = clientWidth - bounds.x;
+                    measured = true;
+                    m_systemCaptionButtonsMeasured = true;
+                    m_systemCaptionButtonsLastMeasuredBounds = bounds;
+                    m_systemCaptionButtonsLastMeasuredReservedWidth = reservedWidth;
+                }
+            }
+        }
+
+        if (!measured)
+        {
+            if (!m_systemCaptionButtonsMeasured)
+            {
+                // The first hidden layout has no native bounds yet. Reserve a
+                // system-metric estimate; the first visible measurement replaces
+                // it before caption painting. Never synthesize button glyphs.
+                const LONG_PTR style = ::GetWindowLongPtrW(m_hwnd, GWL_STYLE);
+                const int count = (style & (WS_MINIMIZEBOX | WS_MAXIMIZEBOX)) != 0 ? 3 : 1;
+                // SM_CXSIZE can still describe the smaller classic-theme button
+                // on a DWM desktop. Keep a safe 46-DIP minimum until measured.
+                const int buttonWidth =
+                    LKT::Max(DipToPixels(46.0f), QuerySystemMetricForDpiCompat(SM_CXSIZE, m_dpi));
+                reservedWidth = PixelsToDip(static_cast<float>(buttonWidth * count));
+                bounds = {0.0f, 0.0f, reservedWidth, m_captionHeight};
+            }
+            // Keep the last measured DIP size when hidden, when DWM is between
+            // frames, and while DPI/geometry notifications are still settling.
+            const float rightInset = LKT::Max(0.0f, reservedWidth - bounds.width);
+            reservedWidth = LKT::Clamp(reservedWidth, 0.0f, clientWidth);
+            bounds.x = clientWidth - reservedWidth;
+            bounds.width = LKT::Max(0.0f, reservedWidth - rightInset);
+            bounds.y = LKT::Clamp(bounds.y, 0.0f, clientHeight);
+            bounds.height = LKT::Clamp(bounds.height, 0.0f, clientHeight - bounds.y);
+        }
+        m_systemCaptionButtonsBounds = bounds;
+        m_systemCaptionButtonsReservedWidth = reservedWidth;
+        // Position-only changes are already handled by the surrounding layout.
+        // Notify applications only when their reserved space actually changes.
+        return oldReservedWidth != reservedWidth || oldCaptionHeight != CaptionHeight();
+    }
+
+    bool Window::UpdateSystemCaptionFrame() noexcept
+    {
+        if (!m_systemCaptionButtons || !m_hwnd)
+            return true;
+        const DWMNCRENDERINGPOLICY policy =
+            (SystemCaptionButtonsComposited() || m_frostedOutlineRegionApplied)
+                ? DWMNCRP_DISABLED : DWMNCRP_USEWINDOWSTYLE;
+        const HRESULT policyResult =
+            ::DwmSetWindowAttribute(m_hwnd, DWMWA_NCRENDERING_POLICY, &policy, sizeof(policy));
+        if (SystemCaptionButtonsComposited())
+        {
+            // A native caption is a separate compositor surface. Remove its
+            // extension instead of clearing a hole in LumaUI's own Glass pixels.
+            // This also relinquishes DWM's NC frame decoration in this mode.
+            const MARGINS margins{};
+            return SUCCEEDED(::DwmExtendFrameIntoClientArea(m_hwnd, &margins)) && SUCCEEDED(policyResult);
+        }
+        if (m_frostedOutlineRegionApplied)
+            return SUCCEEDED(policyResult);
+
+        // A positive top margin enables only the normal native frame. No DWM
+        // blur, negative "sheet of glass" margin, Acrylic or backdrop is used.
+        const MARGINS margins{0, 0, LKT::Max(1, DipToPixels(CaptionHeight())), 0};
+        if (FAILED(::DwmExtendFrameIntoClientArea(m_hwnd, &margins)))
+            return false;
+
+        // These documented frame color attributes are optional on Windows 11.
+        // Earlier Windows versions retain their system colors on E_INVALIDARG.
+        // Numeric attribute IDs also allow builds with a Windows 10 SDK.
+        const Color surface = ThemeColorValue(ThemeColorRole::Surface);
+        const Color text = ThemeColorValue(ThemeColorRole::Text);
+        const COLORREF captionColor = RGB(static_cast<BYTE>(LKT::Clamp(surface.r, 0.0f, 1.0f) * 255.0f + 0.5f),
+                                         static_cast<BYTE>(LKT::Clamp(surface.g, 0.0f, 1.0f) * 255.0f + 0.5f),
+                                         static_cast<BYTE>(LKT::Clamp(surface.b, 0.0f, 1.0f) * 255.0f + 0.5f));
+        const COLORREF textColor = RGB(static_cast<BYTE>(LKT::Clamp(text.r, 0.0f, 1.0f) * 255.0f + 0.5f),
+                                      static_cast<BYTE>(LKT::Clamp(text.g, 0.0f, 1.0f) * 255.0f + 0.5f),
+                                      static_cast<BYTE>(LKT::Clamp(text.b, 0.0f, 1.0f) * 255.0f + 0.5f));
+        const BOOL dark = surface.r * 0.2126f + surface.g * 0.7152f + surface.b * 0.0722f < 0.5f;
+        ::DwmSetWindowAttribute(m_hwnd, 20, &dark, sizeof(dark));
+        ::DwmSetWindowAttribute(m_hwnd, 35, &captionColor, sizeof(captionColor));
+        ::DwmSetWindowAttribute(m_hwnd, 36, &textColor, sizeof(textColor));
+        return SUCCEEDED(policyResult);
+    }
+
+    void Window::ClearSystemCaptionButtonSurface() noexcept
+    {
+        if (!m_systemCaptionButtons || SystemCaptionButtonsComposited() || !m_renderTarget || m_frostedOutlineRegionApplied ||
+            m_systemCaptionButtonsReservedWidth <= 0.0f)
+            return;
+        RECT client{};
+        if (!::GetClientRect(m_hwnd, &client))
+            return;
+        const float right = PixelsToDip(static_cast<float>(client.right - client.left));
+        const float bottom = LKT::Min(CaptionHeight(), PixelsToDip(static_cast<float>(client.bottom - client.top)));
+        const float left = LKT::Max(0.0f, right - m_systemCaptionButtonsReservedWidth);
+        if (right <= left || bottom <= 0.0f)
+            return;
+        m_renderTarget->SetTransform(D2D1::Matrix3x2F::Identity());
+        m_renderTarget->PushAxisAlignedClip(D2D1::RectF(left, 0.0f, right, bottom), D2D1_ANTIALIAS_MODE_ALIASED);
+        m_renderTarget->Clear(D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.0f));
+        m_renderTarget->PopAxisAlignedClip();
+    }
+
+    Rect Window::CompositedCaptionButtonRect(int hit) const noexcept
+    {
+        if (!SystemCaptionButtonsComposited() || !m_hwnd || m_systemCaptionButtonsBounds.width <= 0.0f)
+            return {};
+        const LONG_PTR style = ::GetWindowLongPtrW(m_hwnd, GWL_STYLE);
+        if ((style & WS_SYSMENU) == 0 || (hit != HTCLOSE && hit != HTMAXBUTTON && hit != HTMINBUTTON))
+            return {};
+        if (hit != HTCLOSE && (style & (WS_MINIMIZEBOX | WS_MAXIMIZEBOX)) == 0)
+            return {};
+        const int index = hit == HTCLOSE ? 0 : (hit == HTMAXBUTTON ? 1 : 2);
+        const float buttonWidth = PixelsToDip(static_cast<float>(DipToPixels(46.0f)));
+        const float right = m_systemCaptionButtonsBounds.x + m_systemCaptionButtonsBounds.width -
+                            static_cast<float>(index) * buttonWidth;
+        const float left = LKT::Max(m_systemCaptionButtonsBounds.x, right - buttonWidth);
+        if (right <= left)
+            return {};
+        return {left, m_systemCaptionButtonsBounds.y, right - left, m_systemCaptionButtonsBounds.height};
+    }
+
+    int Window::CompositedCaptionButtonAt(Point point) const noexcept
+    {
+        if (!SystemCaptionButtonsComposited() || m_frostedOutlineRegionApplied)
+            return 0;
+        const int hits[] = {HTMINBUTTON, HTMAXBUTTON, HTCLOSE};
+        for (int hit : hits)
+            if (CompositedCaptionButtonRect(hit).Contains(point))
+                return hit;
+        return 0;
+    }
+
+    bool Window::SystemCaptionButtonEnabled(int hit) const noexcept
+    {
+        if (!m_hwnd || !::IsWindow(m_hwnd) || !::IsWindowEnabled(m_hwnd) || TopModalPanel())
+            return false;
+        const LONG_PTR style = ::GetWindowLongPtrW(m_hwnd, GWL_STYLE);
+        if ((style & WS_SYSMENU) == 0 ||
+            (hit == HTMINBUTTON && (style & WS_MINIMIZEBOX) == 0) ||
+            (hit == HTMAXBUTTON && (style & WS_MAXIMIZEBOX) == 0) ||
+            (hit != HTMINBUTTON && hit != HTMAXBUTTON && hit != HTCLOSE))
+            return false;
+        // Minimize/Maximize caption availability is governed by window styles.
+        // The themed window menu stores a snapshot of SC_MAXIMIZE/SC_RESTORE
+        // enablement; consulting that stale snapshot after a state transition
+        // would disable the opposite caption action until the menu opened again.
+        if (hit != HTCLOSE)
+            return true;
+        const HMENU menu = ::GetSystemMenu(m_hwnd, FALSE);
+        if (!menu)
+            return false;
+        const UINT state = ::GetMenuState(menu, SC_CLOSE, MF_BYCOMMAND);
+        return state != static_cast<UINT>(-1) && (state & (MF_DISABLED | MF_GRAYED)) == 0;
+    }
+
+    void Window::CancelCompositedCaptionTracking() noexcept
+    {
+        const bool pressed = m_compositedCaptionPressed != 0;
+        const bool changed = pressed || m_compositedCaptionHover != 0;
+        // Detach first: ReleaseCapture synchronously sends WM_CAPTURECHANGED.
+        m_compositedCaptionPressed = 0;
+        m_compositedCaptionHover = 0;
+        if (pressed && !m_captured && m_hwnd && ::GetCapture() == m_hwnd)
+            ::ReleaseCapture();
+        if (changed)
+            Invalidate();
+    }
+
+    bool Window::HandleCompositedCaptionMouse(UINT message, WPARAM wParam, LPARAM lParam) noexcept
+    {
+        if (!SystemCaptionButtonsComposited())
+            return false;
+        if (m_compositedCaptionPressed != 0 &&
+            (m_captured || !SystemCaptionButtonEnabled(m_compositedCaptionPressed) || m_frostedOutlineRegionApplied ||
+             ::GetCapture() != m_hwnd))
+            CancelCompositedCaptionTracking();
+
+        const auto updateHover = [this](Point point)
+        {
+            int hit = CompositedCaptionButtonAt(point);
+            if (!SystemCaptionButtonEnabled(hit))
+                hit = 0;
+            if (m_compositedCaptionHover != hit)
+            {
+                m_compositedCaptionHover = hit;
+                Invalidate();
+            }
+        };
+        switch (message)
+        {
+            case WM_NCMOUSEMOVE:
+            {
+                updateHover(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)}));
+                TRACKMOUSEEVENT tracking{sizeof(TRACKMOUSEEVENT), TME_LEAVE | TME_NONCLIENT, m_hwnd, 0};
+                ::TrackMouseEvent(&tracking);
+                CancelToolTip();
+                ClearPointerHoverState();
+                // Keep the ordinary nonclient hover route available to Windows,
+                // including the HTMAXBUTTON signal used by Windows 11 Snap.
+                return false;
+            }
+            case WM_NCMOUSELEAVE:
+            case WM_MOUSELEAVE:
+                if (m_compositedCaptionHover != 0)
+                {
+                    m_compositedCaptionHover = 0;
+                    Invalidate();
+                }
+                return false;
+            case WM_NCLBUTTONDOWN:
+            case WM_NCLBUTTONDBLCLK:
+            {
+                const int hit = static_cast<int>(wParam);
+                if (hit != HTMINBUTTON && hit != HTMAXBUTTON && hit != HTCLOSE)
+                    return false;
+                if (m_captured || !SystemCaptionButtonEnabled(hit) ||
+                    CompositedCaptionButtonAt(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)})) != hit)
+                    return true;
+                const HWND hwnd = m_hwnd;
+                if (m_popup)
+                    ClosePopupNow(true);
+                CancelToolTip();
+                ClearPointerHoverState();
+                // Popup/hover callbacks may destroy the HWND, switch Glass,
+                // open a modal, or disable a command. Never capture stale state.
+                if (m_hwnd != hwnd || !::IsWindow(hwnd) || !SystemCaptionButtonsComposited() ||
+                    m_captured || !SystemCaptionButtonEnabled(hit) ||
+                    CompositedCaptionButtonAt(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)})) != hit)
+                    return true;
+                m_compositedCaptionPressed = hit;
+                m_compositedCaptionHover = hit;
+                ::SetCapture(hwnd);
+                if (m_hwnd != hwnd || !::IsWindow(hwnd) || !SystemCaptionButtonsComposited() ||
+                    !SystemCaptionButtonEnabled(hit) || ::GetCapture() != hwnd)
+                    CancelCompositedCaptionTracking();
+                Invalidate();
+                return true;
+            }
+            case WM_MOUSEMOVE:
+                if (m_compositedCaptionPressed != 0)
+                {
+                    if ((wParam & MK_LBUTTON) == 0)
+                        CancelCompositedCaptionTracking();
+                    else
+                        updateHover(ClientPointFromLParam(lParam));
+                    return true; // Never route this capture into UIElement input.
+                }
+                if (m_compositedCaptionHover != 0)
+                {
+                    m_compositedCaptionHover = 0;
+                    Invalidate();
+                }
+                return false;
+            case WM_LBUTTONUP:
+            case WM_NCLBUTTONUP:
+                if (m_compositedCaptionPressed != 0)
+                {
+                    const HWND hwnd = m_hwnd;
+                    const int pressed = m_compositedCaptionPressed;
+                    POINT screen{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+                    if (message == WM_LBUTTONUP)
+                        ::ClientToScreen(hwnd, &screen);
+                    const bool invoke = CompositedCaptionButtonAt(ScreenPixelToClientDip(screen)) == pressed &&
+                                        SystemCaptionButtonEnabled(pressed);
+                    CancelCompositedCaptionTracking();
+                    if (invoke && m_hwnd == hwnd && ::IsWindow(hwnd) && !m_captured && SystemCaptionButtonsComposited() &&
+                        SystemCaptionButtonEnabled(pressed))
+                    {
+                        const WPARAM command = pressed == HTMINBUTTON ? SC_MINIMIZE :
+                                               (pressed == HTCLOSE ? SC_CLOSE :
+                                                (IsWindowMaximized() ? SC_RESTORE : SC_MAXIMIZE));
+                        ::PostMessageW(hwnd, WM_SYSCOMMAND, command, MAKELPARAM(screen.x, screen.y));
+                    }
+                    return true;
+                }
+                return false;
+            case WM_KEYDOWN:
+            case WM_SYSKEYDOWN:
+                if (wParam == VK_ESCAPE && m_compositedCaptionPressed != 0)
+                {
+                    CancelCompositedCaptionTracking();
+                    return true;
+                }
+                return false;
+            case WM_CAPTURECHANGED:
+                if (reinterpret_cast<HWND>(lParam) != m_hwnd)
+                    CancelCompositedCaptionTracking();
+                return false;
+            case WM_ENABLE:
+                if (!wParam)
+                    CancelCompositedCaptionTracking();
+                return false;
+            case WM_ACTIVATE:
+                if (LOWORD(wParam) == WA_INACTIVE)
+                    CancelCompositedCaptionTracking();
+                return false;
+            case WM_NCACTIVATE:
+                if (!wParam)
+                    CancelCompositedCaptionTracking();
+                return false;
+            case WM_CANCELMODE:
+            case WM_STYLECHANGED:
+            case WM_DPICHANGED:
+            case WM_SIZE:
+            case WM_MOVE:
+            case WM_DESTROY:
+            case WM_NCDESTROY:
+                CancelCompositedCaptionTracking();
+                return false;
+        }
+        return false;
+    }
+
+    void Window::DrawCompositedCaptionButtons(RenderContext& context)
+    {
+        if (!SystemCaptionButtonsComposited() || m_frostedOutlineRegionApplied ||
+            m_systemCaptionButtonsBounds.width <= 0.0f)
+            return;
+        const bool active = ::GetActiveWindow() == m_hwnd;
+        const int strokePixels = LKT::Max(1, DipToPixels(1.0f));
+        const float stroke = PixelsToDip(static_cast<float>(strokePixels));
+        const float size = PixelsToDip(static_cast<float>(LKT::Max(8, DipToPixels(10.0f)) - strokePixels));
+        const int hits[] = {HTMINBUTTON, HTMAXBUTTON, HTCLOSE};
+        context.PushClip(m_systemCaptionButtonsBounds);
+        for (int hit : hits)
+        {
+            const Rect button = CompositedCaptionButtonRect(hit);
+            if (button.width <= 0.0f || button.height <= 0.0f)
+                continue;
+            const bool enabled = SystemCaptionButtonEnabled(hit);
+            const bool hovered = enabled && m_compositedCaptionHover == hit &&
+                                 (m_compositedCaptionPressed == 0 || m_compositedCaptionPressed == hit);
+            const bool pressed = hovered && m_compositedCaptionPressed == hit;
+            Color icon = ThemeColorValue(ThemeColorRole::Text);
+            if (hovered)
+            {
+                Color fill = icon;
+                fill.a = pressed ? 0.16f : 0.10f;
+                if (hit == HTCLOSE)
+                {
+                    fill = {0.91f, 0.07f, 0.14f, pressed ? 0.74f : 0.94f};
+                    icon = Color::White();
+                }
+                context.FillRectangle(button, fill);
+            }
+            if (!enabled)
+                icon.a *= 0.32f;
+            else if (!active && !hovered)
+                icon.a *= 0.58f;
+            else if (pressed)
+                icon.a *= 0.82f;
+            // Pixel-aligned Win32-style glyph geometry. These pixels belong to
+            // Window, not to DWM or a font; no focus rectangle is ever drawn.
+            const float left = PixelsToDip(static_cast<float>(DipToPixels(button.x + (button.width - size - stroke) * 0.5f))) +
+                               stroke * 0.5f;
+            const float top = PixelsToDip(static_cast<float>(DipToPixels(button.y + (button.height - size - stroke) * 0.5f))) +
+                              stroke * 0.5f;
+            if (hit == HTMINBUTTON)
+            {
+                const float center = PixelsToDip(static_cast<float>(DipToPixels(button.y + button.height * 0.5f))) +
+                                     stroke * 0.5f;
+                context.DrawLine({left, center}, {left + size, center}, icon, stroke);
+            }
+            else if (hit == HTCLOSE)
+            {
+                context.DrawLine({left, top}, {left + size, top + size}, icon, stroke);
+                context.DrawLine({left + size, top}, {left, top + size}, icon, stroke);
+            }
+            else if (IsWindowMaximized())
+            {
+                const float offset = PixelsToDip(static_cast<float>(LKT::Max(1, DipToPixels(2.0f))));
+                context.DrawLine({left + offset, top}, {left + size, top}, icon, stroke);
+                context.DrawLine({left + size, top}, {left + size, top + size - offset}, icon, stroke);
+                context.DrawLine({left + size - offset, top + size - offset},
+                                 {left + size, top + size - offset}, icon, stroke);
+                context.DrawRectangle({left, top + offset, size - offset, size - offset}, icon, stroke);
+            }
+            else
+            {
+                context.DrawRectangle({left, top, size, size}, icon, stroke);
+            }
+        }
+        context.PopClip();
+    }
+
     void Window::LayoutContent()
     {
         if (!m_hwnd)
             return;
+        if (m_systemCaptionButtons && IsWindowMinimized())
+            return; // DWM bounds and minimized client geometry are not usable.
+        const bool captionReservationChanged = RefreshSystemCaptionButtonsBounds();
         RECT rect{};
         ::GetClientRect(m_hwnd, &rect);
         const Size available{
@@ -1400,13 +2027,15 @@ namespace LUI
             PixelsToDip(static_cast<float>(LKT::Max(static_cast<long>(0), static_cast<long>(rect.bottom - rect.top))))};
         if (m_customCaption && m_captionContent)
         {
-            const Size captionAvailable{available.width, LKT::Min(available.height, m_captionHeight)};
+            const Size captionAvailable{
+                LKT::Max(0.0f, available.width - SystemCaptionButtonsWidth()),
+                LKT::Min(available.height, CaptionHeight())};
             m_captionContent->Measure(captionAvailable);
             m_captionContent->Arrange({0.0f, 0.0f, captionAvailable.width, captionAvailable.height});
         }
         if (m_content)
         {
-            const float top = m_customCaption ? m_captionHeight : 0.0f;
+            const float top = CaptionHeight();
             const Size contentAvailable{available.width, LKT::Max(0.0f, available.height - top)};
             m_content->Measure(contentAvailable);
             m_content->Arrange({0.0f, top, contentAvailable.width, contentAvailable.height});
@@ -1415,7 +2044,7 @@ namespace LUI
         ArrangeBadges();
         if (m_popup)
         {
-            const float topLimit = LKT::Min(available.height, m_customCaption ? m_captionHeight : 0.0f);
+            const float topLimit = LKT::Min(available.height, CaptionHeight());
             const Rect viewport{0.0f, topLimit, available.width, LKT::Max(0.0f, available.height - topLimit)};
             Rect preferred = m_popupBounds;
             if (m_popup->ResolvePopupBounds(viewport, preferred))
@@ -1444,10 +2073,23 @@ namespace LUI
         }
 
         RequestPointerRefresh();
+        if (captionReservationChanged)
+        {
+            UpdateSystemCaptionFrame();
+            NotifyCaptionChanged();
+        }
     }
 
     void Window::Paint()
     {
+        // First visible painting can precede the first useful DWM bounds query.
+        // Refresh from an actual visible HWND, without polling or posting a timer.
+        if (m_systemCaptionButtons && RefreshSystemCaptionButtonsBounds())
+        {
+            UpdateSystemCaptionFrame();
+            LayoutContent();
+            NotifyCaptionChanged();
+        }
         PAINTSTRUCT paint{};
         ::BeginPaint(m_hwnd, &paint);
         if (CreateDeviceResources())
@@ -1459,9 +2101,11 @@ namespace LUI
                 ++m_renderPassId;
             m_renderTarget->BeginDraw();
             m_renderTarget->SetTransform(D2D1::Matrix3x2F::Identity());
-            // HWND render targets are opaque composition surfaces. In OutlineFrame mode
-            // the HWND itself has a hollow region, so clearing with the theme Focus color
-            // paints only the retained frame strips and normal visual-tree rendering is skipped.
+            // Application pixels are opaque, including the LumaUI frosted backdrop.
+            // Glass-off native-caption mode clears its reserved strip to alpha 0.
+            // Glass-on caption slots remain on the same opaque backdrop pixels.
+            // OutlineFrame instead clips the HWND to a hollow
+            // region and paints only the retained strips with the theme Focus color.
             const bool outlineOnly = m_frostedOutlineRegionApplied;
             const Color clearColor = outlineOnly ? ThemeColorValue(ThemeColorRole::Focus) : m_backColor;
             m_renderTarget->Clear(D2D1::ColorF(clearColor.r, clearColor.g, clearColor.b, 1.0f));
@@ -1478,6 +2122,7 @@ namespace LUI
                     m_popup->Render(context);
                 if (m_showFpsOverlay)
                     DrawFpsOverlay(context);
+                ClearSystemCaptionButtonSurface();
             }
             const HRESULT result = m_renderTarget->EndDraw();
             if (result == D2DERR_RECREATE_TARGET)
@@ -1742,7 +2387,11 @@ namespace LUI
         // On success ownership of outer transfers to the system. Replacing an existing
         // frame region is safe and is required as WM_SIZE changes the tracker dimensions.
         if (::SetWindowRgn(m_hwnd, outer, TRUE) != 0)
+        {
             m_frostedOutlineRegionApplied = true;
+            if (m_systemCaptionButtons)
+                UpdateSystemCaptionFrame();
+        }
         else
             ::DeleteObject(outer);
     }
@@ -1759,7 +2408,17 @@ namespace LUI
         // Keep the state true if the system rejects the restore so normal content
         // is never rendered into an accidentally still-hollow HWND.
         if (::SetWindowRgn(m_hwnd, nullptr, TRUE) != 0)
+        {
             m_frostedOutlineRegionApplied = false;
+            if (m_systemCaptionButtons)
+            {
+                UpdateSystemCaptionFrame();
+                ::SetWindowPos(m_hwnd, nullptr, 0, 0, 0, 0,
+                               SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+                LayoutContent();
+                Invalidate();
+            }
+        }
     }
 
     float Window::ResolveFrostedGlassScale(bool interactive) const noexcept
@@ -2658,6 +3317,8 @@ namespace LUI
 
     Rect Window::CaptionButtonRect(int button) const noexcept
     {
+        if (m_systemCaptionButtons)
+            return {}; // Windows owns these rectangles and renders these buttons.
         RECT rc{};
         if (m_hwnd)
             ::GetClientRect(m_hwnd, &rc);
@@ -2669,7 +3330,7 @@ namespace LUI
 
     int Window::CaptionButtonAt(Point point) const noexcept
     {
-        if (!m_customCaption || m_captionContent || point.y < 0.0f || point.y >= m_captionHeight)
+        if (!m_customCaption || m_captionContent || m_systemCaptionButtons || point.y < 0.0f || point.y >= m_captionHeight)
             return 0;
         for (int i = 1; i <= 3; ++i)
             if (CaptionButtonRect(i).Contains(point))
@@ -2679,7 +3340,7 @@ namespace LUI
 
     bool Window::IsCaptionPoint(Point point) const noexcept
     {
-        if (!m_customCaption || !m_hwnd || point.x < 0.0f || point.y < 0.0f || point.y >= m_captionHeight)
+        if (!m_customCaption || !m_hwnd || point.x < 0.0f || point.y < 0.0f || point.y >= CaptionHeight())
             return false;
         RECT client{};
         ::GetClientRect(m_hwnd, &client);
@@ -2691,6 +3352,8 @@ namespace LUI
     {
         if (!IsCaptionPoint(point) || m_captured || m_captionPressedButton != 0 || m_popup ||
             TopModalPanel() || TopInteractivePopover())
+            return false;
+        if (m_systemCaptionButtons && point.x >= m_systemCaptionButtonsBounds.x)
             return false;
         if (!m_captionContent)
             return CaptionButtonAt(point) == 0;
@@ -2717,7 +3380,7 @@ namespace LUI
 
     bool Window::HandleCaptionMouseMove(Point point)
     {
-        if (m_captionContent)
+        if (m_captionContent || m_systemCaptionButtons)
             return false; // Ordinary controls own hover/capture in a user caption.
         if (!IsCaptionPoint(point) && m_captionPressedButton == 0)
         {
@@ -2741,7 +3404,7 @@ namespace LUI
     {
         if (!IsCaptionPoint(point))
             return false;
-        if (m_captionContent && !IsCaptionDragPoint(point))
+        if ((m_captionContent || m_systemCaptionButtons) && !IsCaptionDragPoint(point))
             return false;
         const int button = CaptionButtonAt(point);
         if (button != 0)
@@ -2804,13 +3467,19 @@ namespace LUI
     {
         RECT rc{};
         ::GetClientRect(m_hwnd, &rc);
-        const float width = PixelsToDip(static_cast<float>(rc.right - rc.left));
-        Rect caption{0.0f, 0.0f, width, m_captionHeight};
+        const float fullWidth = PixelsToDip(static_cast<float>(rc.right - rc.left));
+        const float width = LKT::Max(0.0f, fullWidth - SystemCaptionButtonsWidth());
+        const float height = CaptionHeight();
+        Rect caption{0.0f, 0.0f, width, height};
         if (m_captionContent)
         {
             context.PushClip(caption);
             m_captionContent->Render(context);
             context.PopClip();
+            // Custom caption content remains responsible for its own backdrop.
+            // The system slots add no normal fill, so a transparent caption and
+            // all three buttons expose the same DrawWindowBack Glass pixels.
+            DrawCompositedCaptionButtons(context);
             return;
         }
         Color captionBack = ThemeColorValue(ThemeColorRole::Surface);
@@ -2821,12 +3490,16 @@ namespace LUI
         const Color captionPressed = ThemeColorValue(ThemeColorRole::Selection);
         const Color captionBorder = ThemeColorValue(ThemeColorRole::Border);
         const Color danger = ThemeColorValue(ThemeColorRole::Danger);
-        context.FillRectangle(caption, captionBack);
-        Rect titleRect{14.0f, 0.0f, LKT::Max(0.0f, width - 14.0f - 46.0f * 3.0f), m_captionHeight};
+        Rect captionBackBounds = caption;
+        if (SystemCaptionButtonsComposited())
+            captionBackBounds.width = fullWidth;
+        context.FillRectangle(captionBackBounds, captionBack);
+        Rect titleRect{14.0f, 0.0f,
+                       LKT::Max(0.0f, width - 14.0f - (m_systemCaptionButtons ? 0.0f : 46.0f * 3.0f)), height};
         context.DrawText(
             m_title, titleRect, 14.0f, captionText, DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
 
-        for (int button = 1; button <= 3; ++button)
+        for (int button = 1; !m_systemCaptionButtons && button <= 3; ++button)
         {
             Rect r = CaptionButtonRect(button);
             if (m_captionHoverButton == button)
@@ -2853,7 +3526,8 @@ namespace LUI
             else
                 Icon::DrawNamed(context, L"Close", iconRect, icon);
         }
-        context.DrawLine({0.0f, m_captionHeight - 0.5f}, {width, m_captionHeight - 0.5f}, captionBorder, 1.0f);
+        context.DrawLine({0.0f, height - 0.5f}, {captionBackBounds.width, height - 0.5f}, captionBorder, 1.0f);
+        DrawCompositedCaptionButtons(context);
     }
 
     LRESULT Window::HitTestResizeBorder(LPARAM lParam) const noexcept
@@ -2913,6 +3587,7 @@ namespace LUI
 
     void Window::ClearInteractionState()
     {
+        CancelCompositedCaptionTracking();
         CancelPointerCapture();
         if (::GetCapture() == m_hwnd)
             ::ReleaseCapture();

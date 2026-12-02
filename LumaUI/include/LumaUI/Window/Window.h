@@ -66,6 +66,12 @@ namespace LUI
         bool closeOnEscape = false;
         bool customCaption = true;
         float captionHeight = 40.0f;
+        // Opt in to standard window caption actions beside LumaUI caption content.
+        // Requires customCaption and a top-level WS_CAPTION | WS_SYSMENU window.
+        // Glass off: Windows paints and tracks the native buttons. Glass on:
+        // Window paints/tracks the three caption slots on its own backdrop and
+        // dispatches Win32 system commands; no ordinary Button controls are used.
+        bool systemCaptionButtons = false;
         // LumaUI-owned frosted-glass pipeline. DXGI captures the desktop, LumaUI
         // crops/downsamples and performs a GPU Direct2D Gaussian effect when available,
         // with a downsampled CPU box-blur fallback. No DWM/Acrylic blur effect is used.
@@ -97,9 +103,10 @@ namespace LUI
         // Avoid the IsMinimized/IsMaximized macros from <windowsx.h>.
         bool IsWindowMinimized() const noexcept;
         bool IsWindowMaximized() const noexcept;
-        // Native Window menu, anchored in client DIPs (normally below an icon).
+        // LumaUI-rendered Window menu, anchored in client DIPs (normally below an icon).
         void ShowSystemMenu();
         void ShowSystemMenu(Point clientPosition);
+        void ShowSystemMenu(Point clientPosition, UIElement* owner);
         void Close();
         void Destroy();
         void Invalidate();
@@ -224,7 +231,39 @@ namespace LUI
 
         float CaptionHeight() const noexcept
         {
-            return m_customCaption ? m_captionHeight : 0.0f;
+            if (!m_customCaption)
+                return 0.0f;
+            const float nativeBottom = m_systemCaptionButtons
+                                           ? m_systemCaptionButtonsBounds.y + m_systemCaptionButtonsBounds.height
+                                           : 0.0f;
+            return nativeBottom > m_captionHeight ? nativeBottom : m_captionHeight;
+        }
+
+        bool SystemCaptionButtons() const noexcept
+        {
+            return m_systemCaptionButtons;
+        }
+
+        // True when the Glass surface owns caption pixels and mouse tracking.
+        // The HTMINBUTTON/HTMAXBUTTON/HTCLOSE and WM_SYSCOMMAND contracts remain
+        // native, but these are not DWM-rendered button pixels in this mode.
+        bool SystemCaptionButtonsComposited() const noexcept
+        {
+            return m_systemCaptionButtons && m_frostedGlassEnabled;
+        }
+
+        // Client DIP bounds. Native mode measures DWM and retains the last useful
+        // measurement while hidden/minimized; Glass mode owns 46-DIP caption slots.
+        Rect SystemCaptionButtonsBounds() const noexcept
+        {
+            return m_systemCaptionButtonsBounds;
+        }
+
+        // Reserved width includes the frame inset to the right of the buttons.
+        // CaptionContent is arranged in the remaining left-hand client area.
+        float SystemCaptionButtonsWidth() const noexcept
+        {
+            return m_systemCaptionButtons ? m_systemCaptionButtonsReservedWidth : 0.0f;
         }
 
         void SetTitle(const wchar_t* title)
@@ -566,6 +605,15 @@ namespace LUI
         void ClosePopupNow(bool restoreOwnerFocus = true);
         UIElement* HitTestInput(Point point) const noexcept;
         void DrawCaption(RenderContext& context);
+        bool RefreshSystemCaptionButtonsBounds() noexcept;
+        bool UpdateSystemCaptionFrame() noexcept;
+        void ClearSystemCaptionButtonSurface() noexcept;
+        Rect CompositedCaptionButtonRect(int hit) const noexcept;
+        int CompositedCaptionButtonAt(Point point) const noexcept;
+        bool SystemCaptionButtonEnabled(int hit) const noexcept;
+        void CancelCompositedCaptionTracking() noexcept;
+        bool HandleCompositedCaptionMouse(UINT message, WPARAM wParam, LPARAM lParam) noexcept;
+        void DrawCompositedCaptionButtons(RenderContext& context);
         void DrawWindowBack(RenderContext& context);
         void DrawFpsOverlay(RenderContext& context);
         void UpdateFpsStatistics(ULONGLONG now) noexcept;
@@ -632,6 +680,17 @@ namespace LUI
         LKT::String m_title = L"LumaUI";
         bool m_customCaption = true;
         float m_captionHeight = 40.0f;
+        bool m_systemCaptionButtons = false;
+        bool m_systemCaptionButtonsMeasured = false;
+        Rect m_systemCaptionButtonsBounds{};
+        float m_systemCaptionButtonsReservedWidth = 0.0f;
+        // Preserve unclipped measured size across small hidden preview layouts.
+        Rect m_systemCaptionButtonsLastMeasuredBounds{};
+        float m_systemCaptionButtonsLastMeasuredReservedWidth = 0.0f;
+        // Native hit codes, independent of UIElement focus/capture and of the
+        // legacy built-in caption's client-button state below.
+        int m_compositedCaptionHover = 0;
+        int m_compositedCaptionPressed = 0;
         int m_captionHoverButton = 0;
         int m_captionPressedButton = 0;
         CaptionChangedHandler m_captionChanged = nullptr;

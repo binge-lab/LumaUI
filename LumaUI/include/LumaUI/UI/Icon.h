@@ -21,8 +21,22 @@ namespace LUI
     class Icon final : public FrameworkElement
     {
     public:
+        typedef void (*ClickHandler)(Icon& icon, RoutedEventArgs& args, void* context);
+
         Icon();
         ~Icon() override;
+
+        // Binding a semantic action enables pointer feedback; decorative icons
+        // retain their existing appearance and never take capture for a click.
+        void SetClickHandler(ClickHandler handler, void* context = nullptr) noexcept;
+        bool AcceptsPointerAction(Point point) const noexcept override;
+        CursorKind QueryCursor(Point point) const noexcept override;
+        void OnMouseEnter(MouseEventArgs& args) override;
+        void OnMouseMove(MouseEventArgs& args) override;
+        void OnMouseLeave(MouseEventArgs& args) override;
+        void OnMouseDown(MouseEventArgs& args) override;
+        void OnMouseUp(MouseEventArgs& args) override;
+        void OnMouseCaptureLost() override;
 
         void SetIcon(const LKT::String& value)
         {
@@ -71,6 +85,11 @@ namespace LUI
                 InvalidateVisual();
             }
         }
+
+        void SetHoverColor(const Color& value) noexcept;
+        void SetPressedColor(const Color& value) noexcept;
+        Color HoverColor() const noexcept;
+        Color PressedColor() const noexcept;
 
         void SetStrokeWidth(float value) noexcept
         {
@@ -192,6 +211,15 @@ namespace LUI
         LKT::String m_data;
         Color m_color = Color::FromRgb(226, 232, 240);
         bool m_colorExplicit = false;
+        Color m_hoverColor = Color::FromRgb(139, 92, 246);
+        Color m_pressedColor = Color::FromRgb(124, 58, 237);
+        bool m_hoverColorExplicit = false;
+        bool m_pressedColorExplicit = false;
+        ClickHandler m_click = nullptr;
+        void* m_clickContext = nullptr;
+        bool m_hovered = false;
+        bool m_pressed = false;
+        bool m_pointerArmed = false;
         float m_iconSize = 20.0f;
         float m_strokeWidth = 1.8f;
         bool m_strokeWidthExplicit = false;

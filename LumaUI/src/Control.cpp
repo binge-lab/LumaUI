@@ -1,9 +1,21 @@
 #include <LumaUI/UI/Control.h>
 #include <LumaUI/Graphics/RenderContext.h>
+#include <LumaUI/Window/Window.h>
 #include <LumaKit/Core/Utility.h>
 
 namespace LUI
 {
+    namespace
+    {
+        Color CompositeBackSample(const Color& color, const Color& background) noexcept
+        {
+            const float alpha = LKT::Clamp(color.a, 0.0f, 1.0f);
+            return {color.r * alpha + background.r * (1.0f - alpha),
+                    color.g * alpha + background.g * (1.0f - alpha),
+                    color.b * alpha + background.b * (1.0f - alpha), 1.0f};
+        }
+    }
+
     Control::~Control()
     {
         delete m_backBrush;
@@ -142,8 +154,13 @@ namespace LUI
                 state.backBrush = nullptr;
                 state.backColor = m_focusBackColor;
             }
-            GetFocusVisualStyle(state.borderColor, state.borderThickness, state.borderStyle);
-            return;
+            if (UsesFocusBorder())
+            {
+                GetFocusVisualStyle(state.borderColor, state.borderThickness, state.borderStyle);
+                return;
+            }
+            // Borderless focus must not prevent the hover border or explicit hover
+            // background from taking effect. FocusBack remains the focused base fill.
         }
 
         if (IsPointerWithin())
@@ -159,6 +176,73 @@ namespace LUI
             state.borderColor = m_hoverBorderExplicit ? m_hoverBorderColor
                                                       : ResolveThemeColor(ThemeColorRole::Focus, m_hoverBorderColor);
         }
+    }
+
+    bool Control::HasExplicitResolvedBack(const ControlAppearanceState& state) const noexcept
+    {
+        if (m_backBrush || m_backColorExplicit)
+            return true;
+        switch (state.visualState)
+        {
+            case ControlVisualState::Disabled:
+                return m_disabledBackExplicit;
+            case ControlVisualState::Pressed:
+                return m_pressedBackExplicit;
+            case ControlVisualState::Focused:
+                return m_focusBackExplicit;
+            case ControlVisualState::Hover:
+                return m_hoverBackExplicit || (IsFocused() && m_focusBackExplicit);
+            default:
+                return false;
+        }
+    }
+
+    void Control::CompositeBackColors(const ControlAppearanceState& state, Color& first, Color& last) noexcept
+    {
+        if (!state.backVisible)
+            return;
+        Color start = state.backColor;
+        Color end = state.backColor;
+        if (state.useBackBrush && state.backBrush)
+        {
+            if (const SolidColorBrush* solid = dynamic_cast<const SolidColorBrush*>(state.backBrush))
+                start = end = solid->GetColor();
+            else if (const LinearGradientBrush* gradient = dynamic_cast<const LinearGradientBrush*>(state.backBrush))
+            {
+                start = gradient->StartColor();
+                end = gradient->EndColor();
+            }
+        }
+        first = CompositeBackSample(start, first);
+        last = CompositeBackSample(end, last);
+    }
+
+    void Control::CompositeElementBackColors(const UIElement* element, Color& first, Color& last) noexcept
+    {
+        if (!element)
+            return;
+        CompositeElementBackColors(element->Parent(), first, last);
+        ControlAppearanceState state{};
+        if (const Control* control = dynamic_cast<const Control*>(element))
+            control->ResolveAppearanceState(state);
+        else
+        {
+            state.backVisible = true;
+            state.backColor = element->BackColor();
+            state.backBrush = element->BackBrush();
+            state.useBackBrush = state.backBrush != nullptr;
+        }
+        CompositeBackColors(state, first, last);
+    }
+
+    void Control::ResolveBackdropColors(Color& first, Color& last) const noexcept
+    {
+        first = OwningWindow() ? OwningWindow()->BackColor()
+                              : ResolveThemeColor(ThemeColorRole::WindowBack, Color::FromRgb(8, 13, 25));
+        // Window clears its client target with opaque Back RGB before painting.
+        first.a = 1.0f;
+        last = first;
+        CompositeElementBackColors(Parent(), first, last);
     }
 
     bool Control::ProvidesOpaqueCoverage(Rect& coverage) const noexcept

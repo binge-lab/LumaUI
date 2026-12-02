@@ -1,4 +1,4 @@
-<Window Title="LumaUI Control Gallery - v1.20.25" CustomCaption="True" CaptionHeight="44" Width="1500" Height="900" Theme="Dark" ShowFpsOverlay="True" FrostedGlassQuality="Auto" FrostedGlassCacheMargin="192" FrostedGlassInteractiveFps="30" FrostedGlassPreferGpu="True" FrostedGlassMoveResizeMode="SolidColor" FrostedGlassOutlineThickness="4" ResourceZipId="201" ResourceZipPassword="LumaDemo#2026">
+<Window Title="LumaUI Control Gallery - v1.20.28" CustomCaption="True" SystemCaptionButtons="True" CaptionHeight="44" Width="1500" Height="900" Theme="Dark" ShowFpsOverlay="True" FrostedGlassQuality="Auto" FrostedGlassCacheMargin="192" FrostedGlassInteractiveFps="30" FrostedGlassPreferGpu="True" FrostedGlassMoveResizeMode="SolidColor" FrostedGlassOutlineThickness="4" ResourceZipId="201" ResourceZipPassword="LumaDemo#2026">
   <Window.Resources>
     <ResourceDictionary>
       <String Key="AlertDemoDescription" Value="Review the update before installing."/>
@@ -9,15 +9,10 @@
   <Window.Caption>
     <Border Name="demoCaption" Padding="0" BorderThickness="0" CornerRadius="0" CaptionHitTest="Drag">
       <Grid Rows="*,1">
-        <Grid Columns="184,*,184">
-          <Button Name="captionSystemMenu" Icon="ControlWindow" Type="Text" Width="46" Height="43" HorizontalAlignment="Left" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" ToolTip="System menu (Alt+Space)"/>
-          <TextBlock Name="captionTitle" Grid.Column="1" Text="LumaUI Control Gallery - v1.20.25" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="False" CaptionHitTest="Drag"/>
-          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="0" HorizontalAlignment="Right">
-            <Button Name="captionAbout" Text="?" Type="Text" FontSize="18" Width="46" Height="43" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" ToolTip="About LumaUI"/>
-            <Button Name="captionMinimize" Icon="WindowMinimize" Type="Text" Width="46" Height="43" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" ToolTip="Minimize"/>
-            <Button Name="captionRestore" Icon="WindowRestore" Type="Text" Width="46" Height="43" CornerRadius="0" BorderThickness="0" Disabled="True" CaptionHitTest="Client" ToolTip="Restore"/>
-            <Button Name="captionMaximize" Icon="WindowMaximize" Type="Text" Width="46" Height="43" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" ToolTip="Maximize"/>
-          </StackPanel>
+        <Grid Name="captionLayout" Columns="184,*,46">
+          <Icon Name="captionSystemMenu" Icon="ControlWindow" IconSize="20" Width="46" Height="43" HorizontalAlignment="Left" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="Window menu"/>
+          <TextBlock Name="captionTitle" Grid.Column="1" Text="LumaUI Control Gallery - v1.20.28" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="False" CaptionHitTest="Drag"/>
+          <Button Name="captionAbout" Grid.Column="2" Text="?" Type="Text" FontSize="18" Width="46" Height="43" HorizontalAlignment="Right" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="About LumaUI"/>
         </Grid>
         <Separator Grid.Row="1" Orientation="Horizontal" LineThickness="1"/>
       </Grid>
@@ -181,7 +176,7 @@
               </StackPanel>
               <TextBlock Name="splitDemoStatus" Text="Click Save or the right arrow separately. Keyboard: Left/Right changes the part; Alt+Down invokes the secondary action." TextWrapping="True" FontSize="13"/>
               <TextBlock Mode="Divider"/>
-              <TextBlock Text="Auto width - no Width on these buttons; focus is inset" FontSize="16" Height="26"/>
+              <TextBlock Text="Auto width - labels and icons determine the button width" FontSize="16" Height="26"/>
               <StackPanel Orientation="Horizontal" Spacing="10" Height="42" Padding="2">
                 <Button Text="全选" Icon="Check"/>
                 <Button Text="复制全部内容" Icon="Copy"/>
@@ -203,6 +198,13 @@
                 <Button Text="Dashed" Type="Primary" Variant="Dashed" Width="132"/>
                 <Button Text="Filled" Type="Primary" Variant="Filled" Width="132"/>
                 <Button Text="Danger" Danger="True" Variant="Solid" Width="132"/>
+              </StackPanel>
+              <TextBlock Text="Theme contrast and explicit backgrounds" FontSize="16" Height="26"/>
+              <StackPanel Orientation="Horizontal" Spacing="12" Height="48">
+                <Button Text="Default solid" Type="Default" Variant="Solid" Width="172"/>
+                <Button Text="White background" Back="#FFFFFFFF" Width="180"/>
+                <Button Text="Dark background" Back="#FF111827" Width="180"/>
+                <Button Text="Split state colors" Split="True" Back="#FF111827" HoverBackColor="#FFFFFFFF" PressedBackColor="#FFFFE89E" FocusBackColor="#FFE5E7EB" Width="210"/>
               </StackPanel>
               <TextBlock Text="Icons use the shared SVG Icon collection" FontSize="16" Height="26"/>
               <StackPanel Orientation="Horizontal" Spacing="12" Height="52">
@@ -228,11 +230,11 @@
               </StackPanel>
               <TextBlock Text="Block button" FontSize="16" Height="26"/>
               <Button Text="Block action" Icon="Check" Type="Primary" Block="True" Width="920" Height="42"/>
-              <TextBlock Text="Focus visuals are now entirely control-owned: there is no Window-level sliding focus animation." FontSize="14" Height="36"/>
+              <TextBlock Text="Buttons keep normal, hover and pressed feedback without a focus border. Tab, Enter and Space remain available." FontSize="14" Height="36"/>
               <StackPanel Orientation="Horizontal" Spacing="14" Height="58">
-                <Button Text="Theme / Solid" Width="190" Height="44" FocusBorderThickness="2" FocusBorderStyle="Solid"/>
-                <Button Text="Theme / Dashed" Width="190" Height="44" FocusBorderThickness="2.5" FocusBorderStyle="Dash"/>
-                <Button Text="Theme / Dotted" Width="190" Height="44" FocusBorderThickness="2" FocusBorderStyle="Dot"/>
+                <Button Text="Tab to focus" Width="190" Height="44"/>
+                <Button Text="Enter / Space" Type="Primary" Width="190" Height="44"/>
+                <Button Text="Hover / press" Type="Text" Width="190" Height="44"/>
               </StackPanel>
             </StackPanel>
           </ScrollViewer>
@@ -2523,9 +2525,9 @@
         <ScrollViewer HorizontalScrollEnabled="False">
           <StackPanel Spacing="12">
             <TextBlock Text="LumaUI Control Gallery" FontSize="23"/>
-            <TextBlock Text="Version 1.20.25" FontSize="14"/>
+            <TextBlock Text="Version 1.20.28" FontSize="14"/>
             <TextBlock Text="A native Windows gallery of themed controls, layouts, code editing and floating panels." TextWrapping="True"/>
-            <TextBlock Text="Drag the title or caption background to move the window. The app icon opens the system menu." TextWrapping="True"/>
+            <TextBlock Text="Drag the title or caption background to move the window. The app icon opens the themed window menu." TextWrapping="True"/>
           </StackPanel>
         </ScrollViewer>
         <Button Name="captionAboutClose" Grid.Row="1" Text="Close" Type="Primary" Width="112" Height="36" HorizontalAlignment="Right" Margin="0,16,0,0"/>

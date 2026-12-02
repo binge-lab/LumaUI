@@ -280,6 +280,18 @@ namespace LUI
         virtual void RenderBack(RenderContext& context, const ControlAppearanceState& state);
         virtual void RenderBorder(RenderContext& context, const ControlAppearanceState& state);
 
+        // Sample the same resolved Back that RenderBack paints. Transparent
+        // colors are composited over the ancestor backgrounds, not over black.
+        void ResolveBackdropColors(Color& first, Color& last) const noexcept;
+        static void CompositeBackColors(const ControlAppearanceState& state, Color& first, Color& last) noexcept;
+        bool HasExplicitResolvedBack(const ControlAppearanceState& state) const noexcept;
+
+        // Controls may retain keyboard focus without replacing their normal border.
+        virtual bool UsesFocusBorder() const noexcept
+        {
+            return true;
+        }
+
         virtual bool IsControlDisabled() const noexcept
         {
             return false;
@@ -345,5 +357,8 @@ namespace LUI
         bool m_disabledBorderExplicit = false;
         float m_borderThickness = 1.0f;
         StrokeStyle m_borderStyle = StrokeStyle::Solid;
+
+    private:
+        static void CompositeElementBackColors(const UIElement* element, Color& first, Color& last) noexcept;
     };
 }

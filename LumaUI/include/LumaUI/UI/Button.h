@@ -54,8 +54,8 @@ namespace LUI
         CursorKind QueryCursor(Point point) const noexcept override;
         typedef void (*ClickHandler)(Button& button, RoutedEventArgs& args, void* context);
 
-        // Focus chrome stays inside the button; container Padding is not needed
-        // to preserve an outside focus ring.
+        // Buttons keep keyboard focus without an independent focus frame.
+        // Indicator controls derived from Button render their own focus geometry.
         bool UsesCustomFocusVisual() const noexcept override
         {
             return true;
@@ -328,6 +328,11 @@ namespace LUI
         void OnRenderBack(RenderContext& context) override;
         void OnRenderBorder(RenderContext& context) override;
 
+        bool UsesFocusBorder() const noexcept override
+        {
+            return false;
+        }
+
         virtual void OnClick()
         {
         }
@@ -341,6 +346,10 @@ namespace LUI
         float EffectiveHeight() const noexcept;
         float EffectiveIconSize() const noexcept;
 
+        // Explicit Foreground always wins. Automatic colors retain their theme
+        // hue where possible and are made readable on the resolved Back.
+        Color ReadableForeground(const Color& preferred, const Color& first, const Color& last) const noexcept;
+
         bool IsControlDisabled() const noexcept override
         {
             return !m_enabled || m_loading;
@@ -349,11 +358,14 @@ namespace LUI
         ButtonVariant EffectiveVariant() const noexcept;
         ButtonColor EffectiveButtonColor() const noexcept;
         Color SemanticColor(ButtonColor value) const noexcept;
-        Color EffectiveTextColor(ButtonVariant variant, ButtonColor colorMode) const noexcept;
+        Color EffectiveTextColor(ButtonVariant variant, ButtonColor colorMode,
+                                 const Color& first, const Color& last, bool disabled = false) const noexcept;
+        void ResolveButtonBackState(ControlAppearanceState& state) const noexcept;
+        Color StateBackOverlay(int part, bool& visible) const noexcept;
         void DrawContent(RenderContext& context, const Rect& bounds, const Color& foreground);
 
         int PartAt(Point point) const noexcept;
-        void DrawSplitContent(RenderContext& context, const Rect& bounds, const Color& foreground);
+        void DrawSplitContent(RenderContext& context, const Rect& bounds, const Color& first, const Color& last);
         bool m_split = false;
         bool m_splitEnabled = true;
         int m_hoverPart = 0;

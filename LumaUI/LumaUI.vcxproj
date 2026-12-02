@@ -254,6 +254,7 @@
     <ClCompile Include="src\TrayIcon.cpp"/>
     <ClCompile Include="src\FrostedGlassBackdrop.cpp"/>
     <ClCompile Include="src\Window.cpp"/>
+    <ClCompile Include="src\WindowSystemMenu.cpp"/>
     <ClCompile Include="src\WindowFloatPanels.cpp"/>
     <ClCompile Include="src\XamlReader.cpp"/>
     <ClCompile Include="src\FloatPanelContent.cpp"/>

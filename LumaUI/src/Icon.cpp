@@ -203,6 +203,123 @@ namespace LUI
             OwningWindow()->UnregisterAnimationClient(this);
     }
 
+    void Icon::SetClickHandler(ClickHandler handler, void* context) noexcept
+    {
+        if (!CheckAccess())
+            return;
+        m_click = handler;
+        m_clickContext = context;
+        m_pointerArmed = false;
+        m_pressed = false;
+        m_hovered = handler && IsPointerWithin();
+        InvalidateCursor();
+        InvalidateVisual();
+    }
+
+    bool Icon::AcceptsPointerAction(Point point) const noexcept
+    {
+        return m_click && Bounds().Contains(point) && IsPointInsideVisualClip(point);
+    }
+
+    CursorKind Icon::QueryCursor(Point point) const noexcept
+    {
+        return AcceptsPointerAction(point) ? CursorKind::Hand : CursorKind::Auto;
+    }
+
+    void Icon::OnMouseEnter(MouseEventArgs& args)
+    {
+        OnMouseMove(args);
+    }
+
+    void Icon::OnMouseMove(MouseEventArgs& args)
+    {
+        const bool hovered = AcceptsPointerAction(args.position);
+        const bool pressed = hovered && m_pointerArmed && args.leftButtonDown;
+        if (m_hovered != hovered || m_pressed != pressed)
+        {
+            m_hovered = hovered;
+            m_pressed = pressed;
+            InvalidateVisual();
+        }
+    }
+
+    void Icon::OnMouseLeave(MouseEventArgs&)
+    {
+        if (m_hovered || m_pressed)
+        {
+            m_hovered = false;
+            m_pressed = false;
+            InvalidateVisual();
+        }
+    }
+
+    void Icon::OnMouseDown(MouseEventArgs& args)
+    {
+        if (!args.leftButtonDown || !AcceptsPointerAction(args.position))
+            return;
+        m_pointerArmed = true;
+        m_hovered = true;
+        m_pressed = true;
+        args.handled = true;
+        InvalidateVisual();
+    }
+
+    void Icon::OnMouseUp(MouseEventArgs& args)
+    {
+        const bool clicked = m_pointerArmed && AcceptsPointerAction(args.position);
+        m_pointerArmed = false;
+        m_pressed = false;
+        m_hovered = AcceptsPointerAction(args.position);
+        InvalidateVisual();
+        if (!clicked)
+            return;
+        args.handled = true;
+        RoutedEventArgs clickArgs{};
+        clickArgs.source = this;
+        // A semantic callback may open a popup and clear Window input state.
+        // It may also detach this tree, so do not access members afterward.
+        const ClickHandler handler = m_click;
+        void* context = m_clickContext;
+        handler(*this, clickArgs, context);
+    }
+
+    void Icon::OnMouseCaptureLost()
+    {
+        m_pointerArmed = false;
+        m_pressed = false;
+        InvalidateVisual();
+    }
+
+    void Icon::SetHoverColor(const Color& value) noexcept
+    {
+        if (!CheckAccess())
+            return;
+        m_hoverColor = value;
+        m_hoverColorExplicit = true;
+        InvalidateVisual();
+        NotifyPropertyChanged(L"HoverColor");
+    }
+
+    void Icon::SetPressedColor(const Color& value) noexcept
+    {
+        if (!CheckAccess())
+            return;
+        m_pressedColor = value;
+        m_pressedColorExplicit = true;
+        InvalidateVisual();
+        NotifyPropertyChanged(L"PressedColor");
+    }
+
+    Color Icon::HoverColor() const noexcept
+    {
+        return m_hoverColorExplicit ? m_hoverColor : ResolveThemeColor(ThemeColorRole::AccentHover, m_hoverColor);
+    }
+
+    Color Icon::PressedColor() const noexcept
+    {
+        return m_pressedColorExplicit ? m_pressedColor : ResolveThemeColor(ThemeColorRole::Accent, m_pressedColor);
+    }
+
     void Icon::SetViewBox(float width, float height) noexcept
     {
         if (!CheckAccess())
@@ -231,6 +348,12 @@ namespace LUI
     void Icon::AttachToWindow(Window* window)
     {
         Window* previous = OwningWindow();
+        if (previous != window)
+        {
+            m_pointerArmed = false;
+            m_pressed = false;
+            m_hovered = false;
+        }
         if (previous && previous != window)
             previous->UnregisterAnimationClient(this);
         FrameworkElement::AttachToWindow(window);
@@ -314,7 +437,11 @@ namespace LUI
 
     void Icon::OnRender(RenderContext& context)
     {
-        const Color color = m_colorExplicit ? m_color : ResolveThemeColor(ThemeColorRole::Text, m_color);
+        Color color = m_colorExplicit ? m_color : ResolveThemeColor(ThemeColorRole::Text, m_color);
+        if (m_click && m_pressed)
+            color = PressedColor();
+        else if (m_click && m_hovered)
+            color = HoverColor();
         float rotation = m_rotation;
         if (m_spin)
         {

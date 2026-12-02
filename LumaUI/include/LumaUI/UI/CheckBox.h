@@ -63,6 +63,11 @@ namespace LUI
         void OnRenderBorder(RenderContext& context) override;
         void ResolveAppearanceState(ControlAppearanceState& state) const noexcept override;
 
+        bool UsesFocusBorder() const noexcept override
+        {
+            return true;
+        }
+
     private:
         void RaiseStateChanged();
         bool m_indeterminate = false;

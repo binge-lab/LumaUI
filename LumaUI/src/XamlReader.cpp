@@ -2227,6 +2227,13 @@ namespace
             bool boolean = false;
             if (ParseBool(attributes, L"CustomCaption", boolean))
                 options.customCaption = boolean;
+            if (ParseBool(attributes, L"SystemCaptionButtons", boolean))
+                options.systemCaptionButtons = boolean;
+            if (options.systemCaptionButtons && !options.customCaption)
+            {
+                SetError(error, L"SystemCaptionButtons requires CustomCaption=True.");
+                break;
+            }
             float realValue = 0.0f;
             if (ParseFloat(attributes, L"CaptionHeight", realValue) && realValue >= 28.0f)
                 options.captionHeight = realValue;
