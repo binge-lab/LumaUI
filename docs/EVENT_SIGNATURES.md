@@ -134,6 +134,14 @@ typedef void (*ActionHandler)(FloatPanel&, void* context);
 typedef void (*AfterOpenChangedHandler)(FloatPanel&, bool open, void* context);
 ```
 
+## Icon
+
+[声明头文件](../LumaUI/include/LumaUI/UI/Icon.h)
+
+```cpp
+typedef void (*ClickHandler)(Icon& icon, RoutedEventArgs& args, void* context);
+```
+
 ## ListView
 
 [声明头文件](../LumaUI/include/LumaUI/UI/ListView.h)

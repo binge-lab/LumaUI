@@ -782,6 +782,7 @@ namespace LUI
             LayoutContent();
         }
         Invalidate();
+        NotifyCaptionChanged();
     }
 
     void Window::SetThemeAccent(const Color& color) noexcept
@@ -799,6 +800,7 @@ namespace LUI
             LayoutContent();
         }
         Invalidate();
+        NotifyCaptionChanged();
     }
 
     void Window::SetFpsOverlayEnabled(bool value) noexcept
@@ -828,7 +830,13 @@ namespace LUI
         m_theme = CreateThemePalette(m_theme.kind, nullptr);
         if (!m_backColorExplicit)
             m_backColor = m_theme.windowBack;
+        if (m_systemCaptionButtons)
+        {
+            UpdateSystemCaptionFrame();
+            LayoutContent();
+        }
         Invalidate();
+        NotifyCaptionChanged();
     }
 
     void Window::RegisterAnimationClient(UIElement* element)
@@ -1136,7 +1144,7 @@ namespace LUI
                     ShowSystemMenu(ScreenPixelToClientDip({GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)}));
                     return 0;
                 }
-                if (m_systemCaptionButtons && TopModalPanel())
+                if (m_customCaption && TopModalPanel())
                 {
                     const WPARAM command = wParam & 0xFFF0u;
                     if (command == SC_MINIMIZE || command == SC_MAXIMIZE || command == SC_RESTORE ||
@@ -1476,7 +1484,7 @@ namespace LUI
                 }
                 return 0;
             case WM_CLOSE:
-                if (m_systemCaptionButtons && TopModalPanel())
+                if (m_customCaption && TopModalPanel())
                     return 0;
                 break;
             case PopupCloseMessage:
@@ -2841,13 +2849,17 @@ namespace LUI
         UIElement* target = HitTestInput(point);
         if (!target || !target->AcceptsPointerAction(point))
             return;
-        ReleaseFloatPanelFocusOnPointerDown(target);
+        // Nonfocusable caption actions behave like window commands. They must
+        // not end editing, including inside an auto-hide FloatPanel. Check the
+        // actual visual ancestry so an overlapping popup remains ordinary input.
+        if (FindFocusableAncestor(target) || !IsCaptionContentElement(target))
+            ReleaseFloatPanelFocusOnPointerDown(target);
         target = HitTestInput(point);
         if (!target || !target->AcceptsPointerAction(point))
             return;
         if (UIElement* focusable = FindFocusableAncestor(target))
             FocusElement(focusable);
-        else
+        else if (!IsCaptionContentElement(target))
             FocusElement(nullptr);
         // Focus callbacks can replace the input tree.
         target = HitTestInput(point);
@@ -3583,6 +3595,16 @@ namespace LUI
             element = element->Parent();
         }
         return nullptr;
+    }
+
+    bool Window::IsCaptionContentElement(const UIElement* element) const noexcept
+    {
+        if (!m_customCaption || !m_captionContent)
+            return false;
+        for (const UIElement* node = element; node; node = node->Parent())
+            if (node == m_captionContent)
+                return true;
+        return false;
     }
 
     void Window::ClearInteractionState()

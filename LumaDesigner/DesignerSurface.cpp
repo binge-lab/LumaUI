@@ -78,13 +78,16 @@ bool DesignerSurface::Load(const DesignerMarkup& sourceModel,
         if (sourceModel.Node(i)->parent == 0 &&
             LKT::StringUtil::EqualsIgnoreCase(sourceModel.Node(i)->tag, L"Window.Caption"))
             hasCaptionContent = true;
-    if (hasCaptionContent)
+    const LKT::String systemButtons = sourceModel.Node(0)->Value(L"SystemCaptionButtons");
+    const bool hasSystemCaptionButtons = LKT::StringUtil::EqualsIgnoreCase(systemButtons, L"True") ||
+        systemButtons == L"1" || LKT::StringUtil::EqualsIgnoreCase(systemButtons, L"Yes");
+    if (hasCaptionContent || hasSystemCaptionButtons)
     {
         const LKT::String custom = sourceModel.Node(0)->Value(L"CustomCaption");
         if (!custom.IsEmpty() && !LKT::StringUtil::EqualsIgnoreCase(custom, L"True") &&
             custom != L"1" && !LKT::StringUtil::EqualsIgnoreCase(custom, L"Yes"))
         {
-            error = L"Window.Caption requires CustomCaption=True.";
+            error = L"Window.Caption and SystemCaptionButtons require CustomCaption=True.";
             return false;
         }
     }
@@ -112,7 +115,8 @@ bool DesignerSurface::Load(const DesignerMarkup& sourceModel,
         for (LKT::usize j = 0; j < node->attributes.Count(); ++j)
         {
             const DesignerAttribute* attr = static_cast<DesignerAttribute*>(node->attributes.At(j));
-            if ((i == 0 && (attr->name == L"CustomCaption" || attr->name == L"ShowFpsOverlay" || attr->name == L"FrostedGlass")) ||
+            if ((i == 0 && (attr->name == L"CustomCaption" || attr->name == L"SystemCaptionButtons" ||
+                           attr->name == L"ShowFpsOverlay" || attr->name == L"FrostedGlass")) ||
                 (hidePopup && attr->name == L"IsOpen"))
                 continue;
             previewSource.Append(L" ");
@@ -121,9 +125,14 @@ bool DesignerSurface::Load(const DesignerMarkup& sourceModel,
         if (addName)
             previewSource.Append(LKT::String(L" Name=\"") + PreviewName(sourceModel, i) + L"\"");
         if (i == 0)
+        {
             previewSource.Append(hasCaptionContent
                 ? L" CustomCaption=\"True\" ShowFpsOverlay=\"False\" FrostedGlass=\"False\""
                 : L" CustomCaption=\"False\" ShowFpsOverlay=\"False\" FrostedGlass=\"False\"");
+            // Native buttons are outside the D2D tree; the preview retains their reserved strip.
+            previewSource.Append(hasCaptionContent && hasSystemCaptionButtons
+                ? L" SystemCaptionButtons=\"True\"" : L" SystemCaptionButtons=\"False\"");
+        }
         if (hidePopup)
             previewSource.Append(L" IsOpen=\"False\"");
         previewSource.Append(node->selfClosing ? L" />" : L">");
@@ -138,9 +147,14 @@ bool DesignerSurface::Load(const DesignerMarkup& sourceModel,
     }
     HWND child = candidate->Handle();
     // This Window is an isolated document owner, never an interactive child.
-    // Remove the native frame so client extent is exactly the authoring page.
-    ::SetWindowLongPtrW(child, GWL_STYLE, WS_POPUP);
-    ::SetWindowLongPtrW(child, GWL_EXSTYLE, WS_EX_TOOLWINDOW);
+    // The custom native-caption path already has a full-client NCCALCSIZE and
+    // must retain its style to reserve all three system buttons in the preview.
+    // Other previews remove the native frame to match the authoring page extent.
+    if (!candidate->SystemCaptionButtons())
+    {
+        ::SetWindowLongPtrW(child, GWL_STYLE, WS_POPUP);
+        ::SetWindowLongPtrW(child, GWL_EXSTYLE, WS_EX_TOOLWINDOW);
+    }
     CancelGesture();
     delete m_window;
     m_window = candidate;

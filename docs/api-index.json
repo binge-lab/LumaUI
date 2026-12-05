@@ -4700,6 +4700,42 @@
         "signature": "~Icon() override"
       },
       {
+        "name": "SetClickHandler",
+        "signature": "void SetClickHandler(ClickHandler handler, void* context = nullptr) noexcept"
+      },
+      {
+        "name": "AcceptsPointerAction",
+        "signature": "bool AcceptsPointerAction(Point point) const noexcept override"
+      },
+      {
+        "name": "QueryCursor",
+        "signature": "CursorKind QueryCursor(Point point) const noexcept override"
+      },
+      {
+        "name": "OnMouseEnter",
+        "signature": "void OnMouseEnter(MouseEventArgs& args) override"
+      },
+      {
+        "name": "OnMouseMove",
+        "signature": "void OnMouseMove(MouseEventArgs& args) override"
+      },
+      {
+        "name": "OnMouseLeave",
+        "signature": "void OnMouseLeave(MouseEventArgs& args) override"
+      },
+      {
+        "name": "OnMouseDown",
+        "signature": "void OnMouseDown(MouseEventArgs& args) override"
+      },
+      {
+        "name": "OnMouseUp",
+        "signature": "void OnMouseUp(MouseEventArgs& args) override"
+      },
+      {
+        "name": "OnMouseCaptureLost",
+        "signature": "void OnMouseCaptureLost() override"
+      },
+      {
         "name": "SetIcon",
         "signature": "void SetIcon(const LKT::String& value)"
       },
@@ -4722,6 +4758,22 @@
       {
         "name": "SetColor",
         "signature": "void SetColor(const Color& value) noexcept"
+      },
+      {
+        "name": "SetHoverColor",
+        "signature": "void SetHoverColor(const Color& value) noexcept"
+      },
+      {
+        "name": "SetPressedColor",
+        "signature": "void SetPressedColor(const Color& value) noexcept"
+      },
+      {
+        "name": "HoverColor",
+        "signature": "Color HoverColor() const noexcept"
+      },
+      {
+        "name": "PressedColor",
+        "signature": "Color PressedColor() const noexcept"
       },
       {
         "name": "SetStrokeWidth",
@@ -4808,7 +4860,12 @@
         "signature": "static bool DrawNamedFillAndStroke(RenderContext& context, const wchar_t* name, const Rect& rect, const Color& fillColor, const Color& strokeColor, float strokeWidth = 1.0f, float rotationDegrees = 0.0f)"
       }
     ],
-    "callback_types": [],
+    "callback_types": [
+      {
+        "name": "ClickHandler",
+        "signature": "typedef void (*ClickHandler)(Icon& icon, RoutedEventArgs& args, void* context)"
+      }
+    ],
     "header": "LumaUI/include/LumaUI/UI/Icon.h"
   },
   {
@@ -11039,6 +11096,10 @@
         "signature": "void ShowSystemMenu(Point clientPosition)"
       },
       {
+        "name": "ShowSystemMenu",
+        "signature": "void ShowSystemMenu(Point clientPosition, UIElement* owner)"
+      },
+      {
         "name": "Close",
         "signature": "void Close()"
       },
@@ -11201,6 +11262,22 @@
       {
         "name": "CaptionHeight",
         "signature": "float CaptionHeight() const noexcept"
+      },
+      {
+        "name": "SystemCaptionButtons",
+        "signature": "bool SystemCaptionButtons() const noexcept"
+      },
+      {
+        "name": "SystemCaptionButtonsComposited",
+        "signature": "bool SystemCaptionButtonsComposited() const noexcept"
+      },
+      {
+        "name": "SystemCaptionButtonsBounds",
+        "signature": "Rect SystemCaptionButtonsBounds() const noexcept"
+      },
+      {
+        "name": "SystemCaptionButtonsWidth",
+        "signature": "float SystemCaptionButtonsWidth() const noexcept"
       },
       {
         "name": "SetTitle",

@@ -1,4 +1,4 @@
-<Window Title="LumaUI Control Gallery - v1.20.28" CustomCaption="True" SystemCaptionButtons="True" CaptionHeight="44" Width="1500" Height="900" Theme="Dark" ShowFpsOverlay="True" FrostedGlassQuality="Auto" FrostedGlassCacheMargin="192" FrostedGlassInteractiveFps="30" FrostedGlassPreferGpu="True" FrostedGlassMoveResizeMode="SolidColor" FrostedGlassOutlineThickness="4" ResourceZipId="201" ResourceZipPassword="LumaDemo#2026">
+<Window Title="LumaUI Control Gallery - v1.20.29" CustomCaption="True" SystemCaptionButtons="False" CaptionHeight="44" Width="1500" Height="900" Theme="Dark" ShowFpsOverlay="True" FrostedGlassQuality="Auto" FrostedGlassCacheMargin="192" FrostedGlassInteractiveFps="30" FrostedGlassPreferGpu="True" FrostedGlassMoveResizeMode="SolidColor" FrostedGlassOutlineThickness="4" ResourceZipId="201" ResourceZipPassword="LumaDemo#2026">
   <Window.Resources>
     <ResourceDictionary>
       <String Key="AlertDemoDescription" Value="Review the update before installing."/>
@@ -9,10 +9,15 @@
   <Window.Caption>
     <Border Name="demoCaption" Padding="0" BorderThickness="0" CornerRadius="0" CaptionHitTest="Drag">
       <Grid Rows="*,1">
-        <Grid Name="captionLayout" Columns="184,*,46">
+        <Grid Name="captionLayout" Columns="184,*,184">
           <Icon Name="captionSystemMenu" Icon="ControlWindow" IconSize="20" Width="46" Height="43" HorizontalAlignment="Left" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="Window menu"/>
-          <TextBlock Name="captionTitle" Grid.Column="1" Text="LumaUI Control Gallery - v1.20.28" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="False" CaptionHitTest="Drag"/>
-          <Button Name="captionAbout" Grid.Column="2" Text="?" Type="Text" FontSize="18" Width="46" Height="43" HorizontalAlignment="Right" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="About LumaUI"/>
+          <TextBlock Name="captionTitle" Grid.Column="1" Text="LumaUI Control Gallery - v1.20.29" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="False" CaptionHitTest="Drag"/>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="0">
+            <Button Name="captionAbout" Text="?" Type="Text" FontSize="18" Width="46" Height="43" Padding="0" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="About LumaUI"/>
+            <Button Name="captionMinimize" Text="" Icon="WindowMinimize" IconGap="0" Type="Text" Width="46" Height="43" Padding="0" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="Minimize"/>
+            <Button Name="captionMaximize" Text="" Icon="WindowMaximize" IconGap="0" Type="Text" Width="46" Height="43" Padding="0" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="Maximize"/>
+            <Button Name="captionClose" Text="" Icon="Close" IconGap="0" Type="Text" Width="46" Height="43" Padding="0" CornerRadius="0" BorderThickness="0" CaptionHitTest="Client" Focusable="False" IsTabStop="False" ToolTip="Close"/>
+          </StackPanel>
         </Grid>
         <Separator Grid.Row="1" Orientation="Horizontal" LineThickness="1"/>
       </Grid>
@@ -2525,7 +2530,7 @@
         <ScrollViewer HorizontalScrollEnabled="False">
           <StackPanel Spacing="12">
             <TextBlock Text="LumaUI Control Gallery" FontSize="23"/>
-            <TextBlock Text="Version 1.20.28" FontSize="14"/>
+            <TextBlock Text="Version 1.20.29" FontSize="14"/>
             <TextBlock Text="A native Windows gallery of themed controls, layouts, code editing and floating panels." TextWrapping="True"/>
             <TextBlock Text="Drag the title or caption background to move the window. The app icon opens the themed window menu." TextWrapping="True"/>
           </StackPanel>

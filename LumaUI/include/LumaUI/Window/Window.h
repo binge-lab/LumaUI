@@ -211,9 +211,9 @@ namespace LUI
 
         void SetTitle(const LKT::String& title);
 
-        // Update application-owned title text/buttons after title or native
-        // Window state changes. Set the handler after constructing the caption;
-        // applications perform their initial synchronization themselves.
+        // Update application-owned title text/buttons after title, native Window
+        // state, theme/accent or caption composition changes. Install the handler
+        // after constructing the caption and perform initial synchronization.
         typedef void (*CaptionChangedHandler)(Window& sender, void* context);
         void SetCaptionChangedHandler(CaptionChangedHandler handler, void* context = nullptr) noexcept
         {
@@ -599,6 +599,7 @@ namespace LUI
         void ShowScheduledToolTip();
         void OnMasterTimer(ULONGLONG now);
         UIElement* FindFocusableAncestor(UIElement* element) const noexcept;
+        bool IsCaptionContentElement(const UIElement* element) const noexcept;
         void ClearInteractionState();
         void ClearPointerHoverState();
         UIElement* InputRoot() const noexcept;

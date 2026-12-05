@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "source_version": "1.20.29",
+  "prepared_on": "2026-12-05",
+  "native_execution": false,
+  "native_build": {
+    "status": "not_run",
+    "reason": "Linux host; MSVC, Windows SDK and interactive Windows desktop unavailable."
+  },
+  "native_capture_count": 0,
+  "expected_capture_count": 74,
+  "manual_visual_review": "not_run",
+  "shots": [
+    {
+      "id": "dark",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/dark.png"
+    },
+    {
+      "id": "light",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/light.png"
+    },
+    {
+      "id": "ocean-blue",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/ocean-blue.png"
+    },
+    {
+      "id": "neon-violet",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/neon-violet.png"
+    },
+    {
+      "id": "crimson-ember",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/crimson-ember.png"
+    },
+    {
+      "id": "mint-teal",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/mint-teal.png"
+    },
+    {
+      "id": "sunset-surf",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/sunset-surf.png"
+    },
+    {
+      "id": "orchid-haze",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/orchid-haze.png"
+    },
+    {
+      "id": "solar-bloom",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/solar-bloom.png"
+    },
+    {
+      "id": "pearl-silk",
+      "kind": "theme",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/themes/pearl-silk.png"
+    },
+    {
+      "id": "glass",
+      "kind": "glass",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/glass/glass.png"
+    },
+    {
+      "id": "button",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/button.png"
+    },
+    {
+      "id": "toggle-button",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/toggle-button.png"
+    },
+    {
+      "id": "checkbox",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/checkbox.png"
+    },
+    {
+      "id": "radio-button",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/radio-button.png"
+    },
+    {
+      "id": "radio-group",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/radio-group.png"
+    },
+    {
+      "id": "toggle-switch",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/toggle-switch.png"
+    },
+    {
+      "id": "textbox",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/textbox.png"
+    },
+    {
+      "id": "textbox-code",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/textbox-code.png"
+    },
+    {
+      "id": "code-editor",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/code-editor.png"
+    },
+    {
+      "id": "textbox-suggestions",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/textbox-suggestions.png"
+    },
+    {
+      "id": "textbox-mask",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/textbox-mask.png"
+    },
+    {
+      "id": "combobox",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/combobox.png"
+    },
+    {
+      "id": "color-picker",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/color-picker.png"
+    },
+    {
+      "id": "date-picker",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/date-picker.png"
+    },
+    {
+      "id": "slider",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/slider.png"
+    },
+    {
+      "id": "rate",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/rate.png"
+    },
+    {
+      "id": "textblock",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/textblock.png"
+    },
+    {
+      "id": "icon",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/icon.png"
+    },
+    {
+      "id": "image",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/image.png"
+    },
+    {
+      "id": "listview",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/listview.png"
+    },
+    {
+      "id": "treeview",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/treeview.png"
+    },
+    {
+      "id": "datagrid",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/datagrid.png"
+    },
+    {
+      "id": "progress",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/progress.png"
+    },
+    {
+      "id": "badge",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/badge.png"
+    },
+    {
+      "id": "carousel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/carousel.png"
+    },
+    {
+      "id": "timeline",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/timeline.png"
+    },
+    {
+      "id": "navigation",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/navigation.png"
+    },
+    {
+      "id": "anchor",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/anchor.png"
+    },
+    {
+      "id": "breadcrumb",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/breadcrumb.png"
+    },
+    {
+      "id": "tabs",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/tabs.png"
+    },
+    {
+      "id": "menubar",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/menubar.png"
+    },
+    {
+      "id": "popup-menu",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/popup-menu.png"
+    },
+    {
+      "id": "panel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/panel.png"
+    },
+    {
+      "id": "stack-panel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/stack-panel.png"
+    },
+    {
+      "id": "grid",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/grid.png"
+    },
+    {
+      "id": "canvas",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/canvas.png"
+    },
+    {
+      "id": "wrap-panel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/wrap-panel.png"
+    },
+    {
+      "id": "scroll-viewer",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/scroll-viewer.png"
+    },
+    {
+      "id": "border",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/border.png"
+    },
+    {
+      "id": "groupbox",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/groupbox.png"
+    },
+    {
+      "id": "splitter",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/splitter.png"
+    },
+    {
+      "id": "splitter-panel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/splitter-panel.png"
+    },
+    {
+      "id": "dock-manager",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/dock-manager.png"
+    },
+    {
+      "id": "dock-pane",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/dock-pane.png"
+    },
+    {
+      "id": "collapse",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/collapse.png"
+    },
+    {
+      "id": "float-panel",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/float-panel.png"
+    },
+    {
+      "id": "popover",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/popover.png"
+    },
+    {
+      "id": "drawer",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/drawer.png"
+    },
+    {
+      "id": "dialog",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/dialog.png"
+    },
+    {
+      "id": "message",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/message.png"
+    },
+    {
+      "id": "notification",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/notification.png"
+    },
+    {
+      "id": "map",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/map.png"
+    },
+    {
+      "id": "watermark",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/watermark.png"
+    },
+    {
+      "id": "separator",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/separator.png"
+    },
+    {
+      "id": "tooltip",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/tooltip.png"
+    },
+    {
+      "id": "tray",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/tray.png"
+    },
+    {
+      "id": "window-caption",
+      "kind": "control",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/controls/window-caption.png"
+    },
+    {
+      "id": "designer-overview",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-overview.png"
+    },
+    {
+      "id": "designer-insert-controls",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-insert-controls.png"
+    },
+    {
+      "id": "designer-properties",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-properties.png"
+    },
+    {
+      "id": "designer-hierarchy",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-hierarchy.png"
+    },
+    {
+      "id": "designer-floatpanel",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-floatpanel.png"
+    },
+    {
+      "id": "designer-preview",
+      "kind": "designer",
+      "status": "pending_windows",
+      "reason": "Requires real Windows execution.",
+      "planned_path": "images/designer/designer-preview.png"
+    }
+  ]
+}

@@ -1,3 +1,32 @@
+v1.20.29 - 2026-12-05 - Theme-aware Demo caption Icon buttons
+- Replace LumaDemo's DWM caption strip with real LumaUI Button.Icon actions for Minimize, Maximize/Restore and Close; share normal, hover and pressed rendering with the active theme and Glass surface.
+- Keep normal caption backgrounds transparent and icon foreground automatic. Use the current theme Danger color for Close hover/pressed feedback and synchronize all caption appearance changes through CaptionChanged.
+- Preserve editor focus when clicking a nonfocusable caption action, including editing within a FloatPanel. Keep ordinary body focus behavior and custom-caption modal command protection.
+- Synchronize Maximize/Restore glyphs and tooltips from actual Window state, retain the Icon-driven LumaUI system menu, no-focus caption actions and full-window title centering.
+- Refresh the native caption frame when clearing an accent override; retain SystemCaptionButtons as a separate supported mode for applications that choose it.
+- Keep disk and encrypted Demo layouts synchronized. Client Icon buttons do not implement the Windows 11 maximize-hover Snap menu. See docs/CAPTION_THEME_BUTTONS_V12029.md for scope and verification.
+
+v1.20.28 - 2026-12-02 - Theme-readable Button colors and continuous Glass caption
+- Resolve automatic Button foreground against the effective background; preserve explicit Foreground and state Back overrides, including independent Split regions and button-style Radio.
+- Composite the Window-owned caption glyphs over LumaUI Glass while it is enabled; keep nonclient hit roles and Windows commands. Keep real DWM caption buttons when Glass is disabled.
+- Preserve no-focus-border Button behavior, indicator focus, LumaUI system menu, event-driven Glass refresh and release-only Splitter sizing.
+- Add direct contrast examples and focused regression records. See docs/THEME_BUTTON_GLASS_CAPTION_V12028.md for executed verification and native Windows limitations.
+
+v1.20.27 - 2026-12-01 - Native Windows caption buttons and LumaUI Window menu
+- Add opt-in SystemCaptionButtons for custom frames: Windows renders and handles the real minimize, maximize/restore and close buttons; the Demo removes its three substitute Button controls.
+- Preserve a DWM button strip in layout and Direct2D alpha composition, update its bounds for window/DPI changes, and keep the Demo title centered in the complete window.
+- Unify Icon, Alt+Space, caption context menu and ShowSystemMenu through LumaUI PopupMenu, copying localized native menu text and command state without displaying native HMENU popups.
+- Remove focus borders from ordinary Button, ToggleButton, Split Button and Radio button-style presentations; retain keyboard interaction, regular borders and separate indicator focus rules.
+- Update Demo XAML/resources, Designer option metadata, documentation and targeted regression evidence. Native Windows SDK/MSBuild and GUI verification are not claimed.
+
+v1.20.26 - 2026-11-14 - Caption Icon menu, nonfocusable actions and tooltip compatibility
+- Demo caption actions are About, Minimize, Maximize/Restore and Close; they do not enter keyboard focus and retain hover/pressed feedback.
+- Use a real Icon with a semantic click callback to show a same-window LumaUI PopupMenu containing working Window commands.
+- Add opt-in Icon interaction colors and mouse activation while retaining decorative icon rendering and tooltip hit testing.
+- Use compatible TOOLINFO sizing and check tracking-tooltip registration before activation; continue existing Window/master-timer scheduling.
+- Retain the Windowsx-safe state query names, release-only Splitter and event-only Glass refresh.
+- See docs/CAPTION_MENU_TOOLTIP_V12026.md for implementation and actual verification. Native Windows SDK/MSBuild/GUI NOT RUN here.
+
 v1.20.25 - 2026-11-14 - Windows SDK caption macro compatibility fix
 - Rename the new caption state queries to IsWindowMinimized and IsWindowMaximized, avoiding windowsx.h IsMinimized/IsMaximized macro expansion.
 - Update runtime calls, Demo, public API index and usage examples; preserve the Win32 macros for application code.
@@ -475,9 +504,9 @@ v1.16.5 - 2026-10-02
 - TreeView: expanded Ant-style check, line/icon, disabled/selectable, directory expand action, switcher icon, async-load, search, drag/drop and virtual behaviors.
 - Watermark: added reusable overlay Panel and demo.
 
-Current packaged release: 1.20.25
-Current build tag: v12018
-Current archive: LumaSln_v12018_2026_11_01.zip
+Current packaged release: 1.20.29
+Current build tag: v12029
+Current archive: LumaSln_v12029_2026_12_05.zip
 
 v1.16.4 - 2026-10-01
 - Splitter visual/interaction polish: 1-DIP default seam, wider invisible resize hit target, resize cursor, compact center grip, paired collapsible arrows, ShowCollapsibleIcon Auto/True/False, and safe in-bounds expand affordances for collapsed panes.

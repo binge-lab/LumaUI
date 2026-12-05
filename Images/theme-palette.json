@@ -1,0 +1,87 @@
+{
+  "source": "LumaUI/src/Theme.cpp",
+  "source_sha256": "5f9b224d1f31e87726d8b2c5c0f077e442bcdae6faea6473aea960d8fedd3018",
+  "kind": "source_palette_not_runtime_screenshot",
+  "palettes": [
+    {
+      "name": "Dark",
+      "windowBack": "#080D19",
+      "surface": "#0F172A",
+      "text": "#E2E8F0",
+      "accent": "#7C3AED",
+      "focus": "#22D3EE"
+    },
+    {
+      "name": "Light",
+      "windowBack": "#F5F7FA",
+      "surface": "#FFFFFF",
+      "text": "#0F172A",
+      "accent": "#1677FF",
+      "focus": "#1677FF"
+    },
+    {
+      "name": "OceanBlue",
+      "windowBack": "#0F2854",
+      "surface": "#1C4D8D",
+      "text": "#E1F6FF",
+      "accent": "#4988C4",
+      "focus": "#BDE8F5"
+    },
+    {
+      "name": "NeonViolet",
+      "windowBack": "#450693",
+      "surface": "#5A04B3",
+      "text": "#FFF9EC",
+      "accent": "#FF3F7F",
+      "focus": "#FFC400"
+    },
+    {
+      "name": "CrimsonEmber",
+      "windowBack": "#280905",
+      "surface": "#540A04",
+      "text": "#FFF1EC",
+      "accent": "#C3110C",
+      "focus": "#E6501B"
+    },
+    {
+      "name": "MintTeal",
+      "windowBack": "#E5E9C5",
+      "surface": "#F5F7E9",
+      "text": "#01534C",
+      "accent": "#016B61",
+      "focus": "#016B61"
+    },
+    {
+      "name": "SunsetSurf",
+      "windowBack": "#094278",
+      "surface": "#1862A3",
+      "text": "#F6FAFF",
+      "accent": "#FF6058",
+      "focus": "#FFCA66"
+    },
+    {
+      "name": "OrchidHaze",
+      "windowBack": "#F0F2F8",
+      "surface": "#FCF5FC",
+      "text": "#472860",
+      "accent": "#BA3EE6",
+      "focus": "#702ED9"
+    },
+    {
+      "name": "SolarBloom",
+      "windowBack": "#DCF0FB",
+      "surface": "#FFF4BA",
+      "text": "#74320E",
+      "accent": "#F58822",
+      "focus": "#41A2F1"
+    },
+    {
+      "name": "PearlSilk",
+      "windowBack": "#C4BBB2",
+      "surface": "#F2ECE5",
+      "text": "#564D48",
+      "accent": "#7E8EA7",
+      "focus": "#CDB47E"
+    }
+  ]
+}

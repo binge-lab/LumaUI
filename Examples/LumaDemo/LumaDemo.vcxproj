@@ -106,6 +106,7 @@ copy /Y "$(ProjectDir)Assets\ImageDemo.png" "$(OutDir)Assets\ImageDemo.png"</Com
     <ClCompile Include="Main.cpp"/>
     <ClCompile Include="MapDemoData.cpp"/>
     <ClCompile Include="GalleryNavigation.cpp"/>
+    <ClCompile Include="ReadmeCapture.cpp"/>
     <ClCompile Include="TextBlockDemo.cpp"/>
     <ClCompile Include="InputFormatDemo.cpp"/>
     <ClCompile Include="MaskedInputDemo.cpp"/>
@@ -120,6 +121,7 @@ copy /Y "$(ProjectDir)Assets\ImageDemo.png" "$(OutDir)Assets\ImageDemo.png"</Com
   <ItemGroup>
     <ClInclude Include="MapDemoData.h"/>
     <ClInclude Include="GalleryNavigation.h"/>
+    <ClInclude Include="ReadmeCapture.h"/>
     <ClInclude Include="TextBlockDemo.h"/>
     <ClInclude Include="InputFormatDemo.h"/>
     <ClInclude Include="MaskedInputDemo.h"/>

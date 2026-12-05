@@ -707,7 +707,7 @@ DesignerApp::~DesignerApp()
 bool DesignerApp::Create(HINSTANCE, int showCommand)
 {
     LUI::WindowOptions options;
-    options.title = L"LumaDesigner v1.20.25 · LumaUI 可视化设计器";
+    options.title = L"LumaDesigner v1.20.28 · LumaUI 可视化设计器";
     options.width = 1540;
     options.height = 940;
     options.theme = LUI::ThemeKind::Light;
@@ -1054,7 +1054,7 @@ void DesignerApp::Execute(unsigned int command)
         m_window.Close();
     break;
     case DesignerCommand::About:
-        ::MessageBoxW(m_hwnd, L"LumaDesigner v1.20.25\nLumaUI MenuBar / Splitter / TreeView / ListView / TextBox\n自绘 XAML 编辑器与设计画布，共用 LumaUI 渲染和输入。",
+        ::MessageBoxW(m_hwnd, L"LumaDesigner v1.20.28\nLumaUI MenuBar / Splitter / TreeView / ListView / TextBox\n自绘 XAML 编辑器与设计画布，共用 LumaUI 渲染和输入。",
                       L"关于 LumaDesigner", MB_OK | MB_ICONINFORMATION);
         break;
     default:
@@ -1076,7 +1076,7 @@ void DesignerApp::SetStatus(const LKT::String& text)
 
 void DesignerApp::UpdateTitle()
 {
-    LKT::String title(L"LumaDesigner v1.20.25 · ");
+    LKT::String title(L"LumaDesigner v1.20.28 · ");
     title.Append(m_currentPath.IsEmpty() ? LKT::String(L"未命名.xaml") : LKT::Path::FileName(m_currentPath));
     if (m_dirty)
         title.Append(L" *");

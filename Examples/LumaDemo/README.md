@@ -1,3 +1,19 @@
+# LumaDemo v1.20.29
+
+The Demo caption uses LumaUI `Button.Icon` for Minimize, Maximize/Restore and Close.
+Normal backgrounds are transparent, icon foreground follows the active theme,
+and Close hover/pressed backgrounds use the theme Danger color. The About action
+and app Icon menu remain nonfocusable; window state changes synchronize the
+Maximize/Restore glyph and Tooltip. Caption actions preserve existing editor focus.
+
+The client icon buttons do not implement the Windows 11 maximize-hover Snap menu.
+`SystemCaptionButtons` remains available to applications choosing native caption
+handling. See [caption behavior](../../docs/CAPTION_THEME_BUTTONS_V12029.md) and
+[verification](../../docs/VERIFICATION_V12029.md). Rebuild the encrypted RCDATA
+resource together with the application. Native Windows build/GUI checks are pending.
+
+## Earlier release notes
+
 # LumaDemo v1.20.18
 
 New: Events & Data (typed form I/O, observations, chained/TwoWay/OneTime bindings, DataGrid refresh). See ../../docs/DATA_BINDING.md. Native release gate is not yet run; rebuild RC for the updated embedded layout.

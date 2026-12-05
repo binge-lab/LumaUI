@@ -2,6 +2,7 @@
 #include <LumaKit/LumaKit.h>
 #include "MapDemoData.h"
 #include "GalleryNavigation.h"
+#include "ReadmeCapture.h"
 #include "TextBlockDemo.h"
 #include "FloatConfirmationDemo.h"
 #include "FloatingFeedbackDemo.h"
@@ -36,6 +37,9 @@ namespace
         LUI::Grid* captionLayout = nullptr;
         LUI::TextBlock* captionTitle = nullptr;
         LUI::Button* captionAbout = nullptr;
+        LUI::Button* captionMinimize = nullptr;
+        LUI::Button* captionMaximize = nullptr;
+        LUI::Button* captionClose = nullptr;
         LUI::FloatPanel* captionAboutDialog = nullptr;
         LUI::TextBox* nameBox = nullptr;
         LUI::TextBox* projectBox = nullptr;
@@ -279,6 +283,73 @@ namespace
             demo->captionAboutDialog->Open();
     }
 
+    void UpdateCaptionActionVisuals(LUI::Window& window, LUI::Button* maximize, LUI::Button* close)
+    {
+        if (maximize)
+        {
+            const bool restoredAction = window.IsWindowMaximized();
+            const wchar_t* icon = restoredAction ? L"WindowRestore" : L"WindowMaximize";
+            const wchar_t* tooltip = restoredAction ? L"Restore" : L"Maximize";
+            if (maximize->IconName() != icon)
+                maximize->SetIcon(icon);
+            if (maximize->ToolTipText() != tooltip)
+                maximize->SetToolTip(tooltip);
+        }
+        if (close)
+        {
+            // Normal Back stays transparent. Button resolves a readable icon
+            // against these themed states without a fixed Foreground override.
+            LUI::Color hover = window.ThemeColorValue(LUI::ThemeColorRole::Danger);
+            LUI::Color pressed = hover;
+            hover.a = 0.90f;
+            pressed.a = 1.0f;
+            const LUI::Color currentHover = close->HoverBackColor();
+            const LUI::Color currentPressed = close->PressedBackColor();
+            if (currentHover.r != hover.r || currentHover.g != hover.g ||
+                currentHover.b != hover.b || currentHover.a != hover.a)
+                close->SetHoverBackColor(hover);
+            if (currentPressed.r != pressed.r || currentPressed.g != pressed.g ||
+                currentPressed.b != pressed.b || currentPressed.a != pressed.a)
+                close->SetPressedBackColor(pressed);
+        }
+    }
+
+    void UpdateCaptionActionLayout(float availableWidth, LUI::Grid* layout,
+                                   LUI::Button* about, LUI::Button* minimize,
+                                   LUI::Button* maximize, LUI::Button* close)
+    {
+        if (!layout)
+            return;
+        const float preferredSideWidth = 46.0f * 4.0f;
+        // Before the first Arrange there may not be a usable caption width.
+        const float width = availableWidth > 0.0f ? availableWidth : preferredSideWidth * 2.0f;
+        const float rightWidth = LKT::Min(preferredSideWidth, width);
+        const float leftWidth = LKT::Min(preferredSideWidth, LKT::Max(0.0f, width - rightWidth));
+        const float buttonWidth = rightWidth / 4.0f;
+        LUI::Button* buttons[] = {about, minimize, maximize, close};
+        for (LUI::Button* button : buttons)
+            if (button && button->Width() != buttonWidth)
+                button->SetWidth(buttonWidth);
+
+        // Equal sides center the title when space permits. On narrow windows,
+        // reserve the action strip first and shrink all four slots together.
+        const LUI::GridLengthArray& current = layout->Columns();
+        if (current.Count() != 3 ||
+            current[0].unit != LUI::GridUnitType::Pixel || current[0].value != leftWidth ||
+            current[1].unit != LUI::GridUnitType::Star || current[1].value != 1.0f ||
+            current[2].unit != LUI::GridUnitType::Pixel || current[2].value != rightWidth)
+        {
+            LUI::GridLengthArray columns;
+            if (columns.Add({leftWidth, LUI::GridUnitType::Pixel}) &&
+                columns.Add({1.0f, LUI::GridUnitType::Star}) &&
+                columns.Add({rightWidth, LUI::GridUnitType::Pixel}))
+            {
+                layout->SetColumns(columns);
+                layout->InvalidateLayout();
+            }
+        }
+    }
+
     void OnCaptionChanged(LUI::Window& window, void* context)
     {
         DemoContext* demo = static_cast<DemoContext*>(context);
@@ -286,24 +357,11 @@ namespace
             return;
         if (demo->captionTitle && demo->captionTitle->Text() != window.Title())
             demo->captionTitle->SetText(window.Title());
-        if (demo->captionLayout)
-        {
-            // The Window reserves its system button strip outside this Grid.
-            // Compensate on the left so the title remains centered in the whole Window.
-            const float leftWidth = 46.0f + window.SystemCaptionButtonsWidth();
-            const LUI::GridLengthArray& current = demo->captionLayout->Columns();
-            if (current.Count() != 3 || demo->captionLayout->ColumnLength(0).value != leftWidth)
-            {
-                LUI::GridLengthArray columns;
-                if (columns.Add({leftWidth, LUI::GridUnitType::Pixel}) &&
-                    columns.Add({1.0f, LUI::GridUnitType::Star}) &&
-                    columns.Add({46.0f, LUI::GridUnitType::Pixel}))
-                {
-                    demo->captionLayout->SetColumns(columns);
-                    window.RequestLayout();
-                }
-            }
-        }
+        UpdateCaptionActionVisuals(window, demo->captionMaximize, demo->captionClose);
+        LUI::UIElement* caption = window.CaptionContent();
+        UpdateCaptionActionLayout(caption ? caption->Bounds().width : 0.0f, demo->captionLayout,
+                                  demo->captionAbout, demo->captionMinimize,
+                                  demo->captionMaximize, demo->captionClose);
     }
 
     void OnCaptionMenu(LUI::Icon& sender, LUI::RoutedEventArgs&, void* context)
@@ -322,11 +380,45 @@ namespace
         ShowAbout(static_cast<DemoContext*>(context));
     }
 
+    void OnCaptionMinimize(LUI::Button&, LUI::RoutedEventArgs&, void* context)
+    {
+        DemoContext* demo = static_cast<DemoContext*>(context);
+        if (demo && demo->window)
+            demo->window->Minimize();
+    }
+
+    void OnCaptionMaximize(LUI::Button&, LUI::RoutedEventArgs&, void* context)
+    {
+        DemoContext* demo = static_cast<DemoContext*>(context);
+        if (!demo || !demo->window)
+            return;
+        if (demo->window->IsWindowMaximized())
+            demo->window->Restore();
+        else
+            demo->window->Maximize();
+    }
+
+    void OnCaptionClose(LUI::Button&, LUI::RoutedEventArgs&, void* context)
+    {
+        DemoContext* demo = static_cast<DemoContext*>(context);
+        if (demo && demo->window)
+            demo->window->Close();
+    }
+
     void OnCaptionAboutClose(LUI::Button&, LUI::RoutedEventArgs&, void* context)
     {
         DemoContext* demo = static_cast<DemoContext*>(context);
         if (demo && demo->captionAboutDialog)
             demo->captionAboutDialog->Close();
+    }
+
+    void ConfigureCaptionAction(LUI::Button* button, LUI::Button::ClickHandler handler, DemoContext* context)
+    {
+        if (!button)
+            return;
+        button->SetClickHandler(handler, context);
+        button->SetFocusable(false);
+        button->SetIsTabStop(false);
     }
 
     void InitializeCaption(DemoContext& demo)
@@ -338,6 +430,9 @@ namespace
         demo.captionLayout = dynamic_cast<LUI::Grid*>(window.FindName(L"captionLayout"));
         demo.captionTitle = dynamic_cast<LUI::TextBlock*>(window.FindName(L"captionTitle"));
         demo.captionAbout = dynamic_cast<LUI::Button*>(window.FindName(L"captionAbout"));
+        demo.captionMinimize = dynamic_cast<LUI::Button*>(window.FindName(L"captionMinimize"));
+        demo.captionMaximize = dynamic_cast<LUI::Button*>(window.FindName(L"captionMaximize"));
+        demo.captionClose = dynamic_cast<LUI::Button*>(window.FindName(L"captionClose"));
         demo.captionAboutDialog = dynamic_cast<LUI::FloatPanel*>(window.FindName(L"captionAboutDialog"));
         if (demo.captionSystemMenu)
         {
@@ -345,12 +440,10 @@ namespace
             demo.captionSystemMenu->SetFocusable(false);
             demo.captionSystemMenu->SetIsTabStop(false);
         }
-        if (demo.captionAbout)
-        {
-            demo.captionAbout->SetClickHandler(&OnCaptionAbout, &demo);
-            demo.captionAbout->SetFocusable(false);
-            demo.captionAbout->SetIsTabStop(false);
-        }
+        ConfigureCaptionAction(demo.captionAbout, &OnCaptionAbout, &demo);
+        ConfigureCaptionAction(demo.captionMinimize, &OnCaptionMinimize, &demo);
+        ConfigureCaptionAction(demo.captionMaximize, &OnCaptionMaximize, &demo);
+        ConfigureCaptionAction(demo.captionClose, &OnCaptionClose, &demo);
         if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionAboutClose")))
             button->SetClickHandler(&OnCaptionAboutClose, &demo);
         window.SetCaptionChangedHandler(&OnCaptionChanged, &demo);
@@ -372,6 +465,12 @@ namespace
         }
         if (demo.captionAbout)
             demo.captionAbout->SetClickHandler(nullptr);
+        if (demo.captionMinimize)
+            demo.captionMinimize->SetClickHandler(nullptr);
+        if (demo.captionMaximize)
+            demo.captionMaximize->SetClickHandler(nullptr);
+        if (demo.captionClose)
+            demo.captionClose->SetClickHandler(nullptr);
         if (LUI::Button* button = dynamic_cast<LUI::Button*>(window.FindName(L"captionAboutClose")))
             button->SetClickHandler(nullptr);
     }
@@ -1039,7 +1138,7 @@ namespace
                     demo->trayStatus->SetText(L"Tray flashing: off");
                 break;
             case 4:
-                tray.ShowBalloon(L"LumaUI v1.20.28", L"TrayIcon notification + context menu + flashing are active.");
+                tray.ShowBalloon(L"LumaUI v1.20.29", L"TrayIcon notification + context menu + flashing are active.");
                 if (demo->trayStatus)
                     demo->trayStatus->SetText(L"Tray notification requested");
                 break;
@@ -1103,7 +1202,7 @@ namespace
         DemoContext* demo = static_cast<DemoContext*>(context);
         if (demo && demo->tray)
         {
-            demo->tray->ShowBalloon(L"LumaUI v1.20.28", L"Notification-area support is active.");
+            demo->tray->ShowBalloon(L"LumaUI v1.20.29", L"Notification-area support is active.");
             if (demo->trayStatus)
                 demo->trayStatus->SetText(L"Tray notification requested");
         }
@@ -1332,7 +1431,7 @@ namespace
 
 }
 
-int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
+int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR commandLine, int showCommand)
 {
     LUI::Application app;
     if (!app.Initialize())
@@ -1637,7 +1736,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
     tray.AddMenuItem(4, L"Show notification");
     tray.AddMenuSeparator();
     tray.AddMenuItem(9, L"Exit");
-    tray.Create(::LoadIconW(nullptr, IDI_APPLICATION), L"LumaUI v1.20.28");
+    tray.Create(::LoadIconW(nullptr, IDI_APPLICATION), L"LumaUI v1.20.29");
 
     window.AddAccelerator(MenuNewDemo, 'N', true, false, false, &OnWindowAccelerator, &context);
     window.AddAccelerator(MenuRefresh, 'R', true, false, false, &OnWindowAccelerator, &context);
@@ -1671,8 +1770,13 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
     floatingFeedbackDemo.Attach(window);
     LumaDemo::DataEventsDemo dataEventsDemo;
     dataEventsDemo.Attach(window);
+    LumaDemo::ReadmeCapture readmeCapture;
+    readmeCapture.Configure(window, commandLine);
+    if (readmeCapture.Requested())
+        galleryNavigation.Rebuild();
     window.Show(showCommand);
-    if (context.nameBox)
+    readmeCapture.Complete(window);
+    if (!readmeCapture.Requested() && context.nameBox)
         context.nameBox->Focus();
 
     const int exitCode = app.Run();

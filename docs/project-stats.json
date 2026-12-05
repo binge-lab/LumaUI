@@ -1,0 +1,3195 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "time_zone": "Asia/Shanghai",
+  "generator": "Tools/MeasureProjectStats.py",
+  "history": {
+    "source": "releases.txt",
+    "source_sha256": "f1718bccffdad4963f4e6dd213a5c7fabff7cedadac1eb9c9cd20d5c15b7a417",
+    "heading_regex": "^(?:(?:LumaUI|LumaSln)\\s+)?v(\\d+\\.\\d+\\.\\d+)\\b",
+    "method": "Count explicit release/revision headings; deduplicate version strings. Use ISO dates in headings and explicit Release date metadata. Do not infer missing versions, dates, chat rounds or unversioned work.",
+    "release_revision_records": 114,
+    "distinct_versions": 111,
+    "version_changes_after_initial": 110,
+    "additional_same_version_records": 3,
+    "repeated_versions": {
+      "1.12.0": 3,
+      "1.20.4": 2
+    },
+    "headings_with_iso_date": 87,
+    "records_with_any_explicit_date": 90,
+    "latest_recorded_version": "1.20.29",
+    "earliest_explicit_release_date": "2026-09-09",
+    "latest_explicit_release_date": "2026-12-05",
+    "elapsed_days_to_as_of": 87,
+    "calendar_dates_inclusive_to_as_of": 88,
+    "elapsed_days_first_to_last_release": 87,
+    "calendar_dates_inclusive_first_to_last_release": 88,
+    "interpretation": "Elapsed record window, not full-time workdays or a proven first-ever idea date. Release records are not conversation turns.",
+    "release_date_metadata": [
+      {
+        "line": 647,
+        "text": "Release date: 2026-09-09",
+        "version": "0.0.1",
+        "date": "2026-09-09"
+      },
+      {
+        "line": 756,
+        "text": "Release date: 2026-09-09",
+        "version": "0.0.2",
+        "date": "2026-09-09"
+      },
+      {
+        "line": 1238,
+        "text": "Release date: 2026-09-12",
+        "version": "1.1.0",
+        "date": "2026-09-12"
+      }
+    ],
+    "records": [
+      {
+        "line": 1,
+        "heading": "v1.20.29 - 2026-12-05 - Theme-aware Demo caption Icon buttons",
+        "version": "1.20.29",
+        "date": "2026-12-05",
+        "date_source": "heading"
+      },
+      {
+        "line": 9,
+        "heading": "v1.20.28 - 2026-12-02 - Theme-readable Button colors and continuous Glass caption",
+        "version": "1.20.28",
+        "date": "2026-12-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 15,
+        "heading": "v1.20.27 - 2026-12-01 - Native Windows caption buttons and LumaUI Window menu",
+        "version": "1.20.27",
+        "date": "2026-12-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 22,
+        "heading": "v1.20.26 - 2026-11-14 - Caption Icon menu, nonfocusable actions and tooltip compatibility",
+        "version": "1.20.26",
+        "date": "2026-11-14",
+        "date_source": "heading"
+      },
+      {
+        "line": 30,
+        "heading": "v1.20.25 - 2026-11-14 - Windows SDK caption macro compatibility fix",
+        "version": "1.20.25",
+        "date": "2026-11-14",
+        "date_source": "heading"
+      },
+      {
+        "line": 38,
+        "heading": "v1.20.24 - 2026-11-14 - Application-defined Window caption",
+        "version": "1.20.24",
+        "date": "2026-11-14",
+        "date_source": "heading"
+      },
+      {
+        "line": 47,
+        "heading": "v1.20.23 - 2026-11-13 - Focus, current-row, Tab hover, event-driven glass and Splitter preview",
+        "version": "1.20.23",
+        "date": "2026-11-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 57,
+        "heading": "v1.20.22 - 2026-11-12 - Edit code mode and indicator focus",
+        "version": "1.20.22",
+        "date": "2026-11-12",
+        "date_source": "heading"
+      },
+      {
+        "line": 67,
+        "heading": "v1.20.21 - 2026-11-03 - Designer FloatPanel placement targets",
+        "version": "1.20.21",
+        "date": "2026-11-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 76,
+        "heading": "v1.20.20 - 2026-11-03 - LumaUI-hosted Designer shell",
+        "version": "1.20.20",
+        "date": "2026-11-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 85,
+        "heading": "v1.20.19 - 2026-11-02 - Designer workspace and custom XAML source editor",
+        "version": "1.20.19",
+        "date": "2026-11-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 92,
+        "heading": "v1.20.18 - 2026-11-01 - LumaDesigner visual authoring",
+        "version": "1.20.18",
+        "date": "2026-11-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 99,
+        "heading": "v1.20.17 - 2026-10-31 - targeted PropertyEngine build fix",
+        "version": "1.20.17",
+        "date": "2026-10-31",
+        "date_source": "heading"
+      },
+      {
+        "line": 107,
+        "heading": "v1.20.16 - 2026-10-31 - release-readiness developer preview",
+        "version": "1.20.16",
+        "date": "2026-10-31",
+        "date_source": "heading"
+      },
+      {
+        "line": 117,
+        "heading": "v1.20.15 - 2026-10-23",
+        "version": "1.20.15",
+        "date": "2026-10-23",
+        "date_source": "heading"
+      },
+      {
+        "line": 123,
+        "heading": "v1.20.14 - 2026-10-21",
+        "version": "1.20.14",
+        "date": "2026-10-21",
+        "date_source": "heading"
+      },
+      {
+        "line": 137,
+        "heading": "v1.20.13 - 2026-10-21",
+        "version": "1.20.13",
+        "date": "2026-10-21",
+        "date_source": "heading"
+      },
+      {
+        "line": 146,
+        "heading": "v1.20.12 - 2026-10-21",
+        "version": "1.20.12",
+        "date": "2026-10-21",
+        "date_source": "heading"
+      },
+      {
+        "line": 152,
+        "heading": "v1.20.11 - 2026-10-19",
+        "version": "1.20.11",
+        "date": "2026-10-19",
+        "date_source": "heading"
+      },
+      {
+        "line": 165,
+        "heading": "v1.20.10 - 2026-10-19",
+        "version": "1.20.10",
+        "date": "2026-10-19",
+        "date_source": "heading"
+      },
+      {
+        "line": 172,
+        "heading": "v1.20.9 - 2026-10-18",
+        "version": "1.20.9",
+        "date": "2026-10-18",
+        "date_source": "heading"
+      },
+      {
+        "line": 194,
+        "heading": "v1.20.8 - 2026-10-18",
+        "version": "1.20.8",
+        "date": "2026-10-18",
+        "date_source": "heading"
+      },
+      {
+        "line": 204,
+        "heading": "v1.20.7 - 2026-10-18",
+        "version": "1.20.7",
+        "date": "2026-10-18",
+        "date_source": "heading"
+      },
+      {
+        "line": 211,
+        "heading": "v1.20.6 - 2026-10-16",
+        "version": "1.20.6",
+        "date": "2026-10-16",
+        "date_source": "heading"
+      },
+      {
+        "line": 218,
+        "heading": "v1.20.5 - 2026-10-16",
+        "version": "1.20.5",
+        "date": "2026-10-16",
+        "date_source": "heading"
+      },
+      {
+        "line": 226,
+        "heading": "v1.20.4 readability revision - 2026-10-15",
+        "version": "1.20.4",
+        "date": "2026-10-15",
+        "date_source": "heading"
+      },
+      {
+        "line": 235,
+        "heading": "v1.20.4 - 2026-10-15",
+        "version": "1.20.4",
+        "date": "2026-10-15",
+        "date_source": "heading"
+      },
+      {
+        "line": 241,
+        "heading": "v1.20.3 - 2026-10-15",
+        "version": "1.20.3",
+        "date": "2026-10-15",
+        "date_source": "heading"
+      },
+      {
+        "line": 249,
+        "heading": "v1.20.2 - 2026-10-14",
+        "version": "1.20.2",
+        "date": "2026-10-14",
+        "date_source": "heading"
+      },
+      {
+        "line": 258,
+        "heading": "v1.20.1 - 2026-10-14",
+        "version": "1.20.1",
+        "date": "2026-10-14",
+        "date_source": "heading"
+      },
+      {
+        "line": 267,
+        "heading": "v1.20.0 - 2026-10-13",
+        "version": "1.20.0",
+        "date": "2026-10-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 276,
+        "heading": "v1.19.9 - 2026-10-13",
+        "version": "1.19.9",
+        "date": "2026-10-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 284,
+        "heading": "v1.19.8 - 2026-10-13",
+        "version": "1.19.8",
+        "date": "2026-10-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 293,
+        "heading": "v1.19.7 - 2026-10-13",
+        "version": "1.19.7",
+        "date": "2026-10-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 301,
+        "heading": "v1.19.6 - 2026-10-12",
+        "version": "1.19.6",
+        "date": "2026-10-12",
+        "date_source": "heading"
+      },
+      {
+        "line": 308,
+        "heading": "v1.19.5 - 2026-10-12",
+        "version": "1.19.5",
+        "date": "2026-10-12",
+        "date_source": "heading"
+      },
+      {
+        "line": 317,
+        "heading": "v1.19.4 - 2026-10-11",
+        "version": "1.19.4",
+        "date": "2026-10-11",
+        "date_source": "heading"
+      },
+      {
+        "line": 325,
+        "heading": "v1.19.3 - 2026-10-11",
+        "version": "1.19.3",
+        "date": "2026-10-11",
+        "date_source": "heading"
+      },
+      {
+        "line": 332,
+        "heading": "v1.19.2 - 2026-10-11",
+        "version": "1.19.2",
+        "date": "2026-10-11",
+        "date_source": "heading"
+      },
+      {
+        "line": 340,
+        "heading": "v1.19.1 - 2026-10-11",
+        "version": "1.19.1",
+        "date": "2026-10-11",
+        "date_source": "heading"
+      },
+      {
+        "line": 347,
+        "heading": "v1.19.0 - 2026-10-10",
+        "version": "1.19.0",
+        "date": "2026-10-10",
+        "date_source": "heading"
+      },
+      {
+        "line": 353,
+        "heading": "v1.18.9 - 2026-10-08",
+        "version": "1.18.9",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 360,
+        "heading": "v1.18.8 - 2026-10-08",
+        "version": "1.18.8",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 366,
+        "heading": "v1.18.7 - 2026-10-08",
+        "version": "1.18.7",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 371,
+        "heading": "v1.18.6 - 2026-10-08",
+        "version": "1.18.6",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 379,
+        "heading": "v1.18.5 - 2026-10-08",
+        "version": "1.18.5",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 385,
+        "heading": "v1.18.4 - 2026-10-08",
+        "version": "1.18.4",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 392,
+        "heading": "v1.18.3 - 2026-10-08",
+        "version": "1.18.3",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 399,
+        "heading": "v1.18.2 - 2026-10-08",
+        "version": "1.18.2",
+        "date": "2026-10-08",
+        "date_source": "heading"
+      },
+      {
+        "line": 404,
+        "heading": "v1.18.1 - 2026-10-07",
+        "version": "1.18.1",
+        "date": "2026-10-07",
+        "date_source": "heading"
+      },
+      {
+        "line": 410,
+        "heading": "v1.18.0 - 2026-10-07",
+        "version": "1.18.0",
+        "date": "2026-10-07",
+        "date_source": "heading"
+      },
+      {
+        "line": 417,
+        "heading": "v1.17.9 - 2026-10-06",
+        "version": "1.17.9",
+        "date": "2026-10-06",
+        "date_source": "heading"
+      },
+      {
+        "line": 424,
+        "heading": "v1.17.8 - 2026-10-06",
+        "version": "1.17.8",
+        "date": "2026-10-06",
+        "date_source": "heading"
+      },
+      {
+        "line": 432,
+        "heading": "v1.17.7 - 2026-10-04",
+        "version": "1.17.7",
+        "date": "2026-10-04",
+        "date_source": "heading"
+      },
+      {
+        "line": 436,
+        "heading": "v1.17.6 - 2026-10-03",
+        "version": "1.17.6",
+        "date": "2026-10-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 442,
+        "heading": "v1.17.5 - 2026-10-03",
+        "version": "1.17.5",
+        "date": "2026-10-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 447,
+        "heading": "v1.17.4 - 2026-10-03",
+        "version": "1.17.4",
+        "date": "2026-10-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 453,
+        "heading": "v1.17.3 - 2026-10-03",
+        "version": "1.17.3",
+        "date": "2026-10-03",
+        "date_source": "heading"
+      },
+      {
+        "line": 458,
+        "heading": "v1.17.2 - 2026-10-02",
+        "version": "1.17.2",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 466,
+        "heading": "v1.17.1 - 2026-10-02",
+        "version": "1.17.1",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 473,
+        "heading": "v1.17.0 - 2026-10-02",
+        "version": "1.17.0",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 478,
+        "heading": "v1.16.9 - 2026-10-02",
+        "version": "1.16.9",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 482,
+        "heading": "v1.16.8 - 2026-10-02",
+        "version": "1.16.8",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 488,
+        "heading": "v1.16.7 - 2026-10-02",
+        "version": "1.16.7",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 494,
+        "heading": "v1.16.6 - 2026-10-02",
+        "version": "1.16.6",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 498,
+        "heading": "v1.16.5 - 2026-10-02",
+        "version": "1.16.5",
+        "date": "2026-10-02",
+        "date_source": "heading"
+      },
+      {
+        "line": 511,
+        "heading": "v1.16.4 - 2026-10-01",
+        "version": "1.16.4",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 520,
+        "heading": "v1.16.3 - 2026-10-01",
+        "version": "1.16.3",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 523,
+        "heading": "LumaUI v1.16.0 (2026-10-01)",
+        "version": "1.16.0",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 535,
+        "heading": "LumaUI v1.15.4 (2026-10-01)",
+        "version": "1.15.4",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 541,
+        "heading": "LumaUI v1.15.3 (2026-10-01)",
+        "version": "1.15.3",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 546,
+        "heading": "LumaUI v1.15.2 (2026-10-01)",
+        "version": "1.15.2",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 552,
+        "heading": "LumaUI v1.15.1 (2026-10-01)",
+        "version": "1.15.1",
+        "date": "2026-10-01",
+        "date_source": "heading"
+      },
+      {
+        "line": 559,
+        "heading": "v1.15.0 control consolidation and theme consistency (2026-09-30)",
+        "version": "1.15.0",
+        "date": "2026-09-30",
+        "date_source": "heading"
+      },
+      {
+        "line": 572,
+        "heading": "v1.14.1",
+        "version": "1.14.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 577,
+        "heading": "v1.14.0 RadioGroup block and segmented geometry (2026-09-30)",
+        "version": "1.14.0",
+        "date": "2026-09-30",
+        "date_source": "heading"
+      },
+      {
+        "line": 584,
+        "heading": "v1.13.0 hierarchical menus and theme-only demo (2026-09-29)",
+        "version": "1.13.0",
+        "date": "2026-09-29",
+        "date_source": "heading"
+      },
+      {
+        "line": 596,
+        "heading": "v1.12.1 theme presets (2026-09-29)",
+        "version": "1.12.1",
+        "date": "2026-09-29",
+        "date_source": "heading"
+      },
+      {
+        "line": 606,
+        "heading": "v1.12.0 hover re-entrancy hotfix (2026-09-28)",
+        "version": "1.12.0",
+        "date": "2026-09-28",
+        "date_source": "heading"
+      },
+      {
+        "line": 613,
+        "heading": "v1.12.0 build fix (2026-09-28)",
+        "version": "1.12.0",
+        "date": "2026-09-28",
+        "date_source": "heading"
+      },
+      {
+        "line": 621,
+        "heading": "v1.12.0",
+        "version": "1.12.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 627,
+        "heading": "v1.11.0",
+        "version": "1.11.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 633,
+        "heading": "v1.10.1",
+        "version": "1.10.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 651,
+        "heading": "v0.0.1 - Initial development baseline",
+        "version": "0.0.1",
+        "date": "2026-09-09",
+        "date_source": "release_date_metadata",
+        "date_evidence_lines": [
+          647
+        ]
+      },
+      {
+        "line": 760,
+        "heading": "v0.0.2 - Layout, focus, text input, brushes and acceptance demo",
+        "version": "0.0.2",
+        "date": "2026-09-09",
+        "date_source": "release_date_metadata",
+        "date_evidence_lines": [
+          756
+        ]
+      },
+      {
+        "line": 912,
+        "heading": "LumaSln v0.0.3",
+        "version": "0.0.3",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1071,
+        "heading": "LumaSln v1.0.0 - 2026-09-12",
+        "version": "1.0.0",
+        "date": "2026-09-12",
+        "date_source": "heading"
+      },
+      {
+        "line": 1241,
+        "heading": "v1.1.0 - Framework completion pass",
+        "version": "1.1.0",
+        "date": "2026-09-12",
+        "date_source": "release_date_metadata",
+        "date_evidence_lines": [
+          1238
+        ]
+      },
+      {
+        "line": 1355,
+        "heading": "LumaSln v1.1.1 - 2026-09-13",
+        "version": "1.1.1",
+        "date": "2026-09-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 1366,
+        "heading": "LumaSln v1.1.2 - 2026-09-13",
+        "version": "1.1.2",
+        "date": "2026-09-13",
+        "date_source": "heading"
+      },
+      {
+        "line": 1401,
+        "heading": "LumaSln v1.2.0 - 2026-09-20",
+        "version": "1.2.0",
+        "date": "2026-09-20",
+        "date_source": "heading"
+      },
+      {
+        "line": 1472,
+        "heading": "LumaSln v1.2.1 - 2026-09-20",
+        "version": "1.2.1",
+        "date": "2026-09-20",
+        "date_source": "heading"
+      },
+      {
+        "line": 1485,
+        "heading": "LumaSln v1.3.0 - 2026-09-20",
+        "version": "1.3.0",
+        "date": "2026-09-20",
+        "date_source": "heading"
+      },
+      {
+        "line": 1534,
+        "heading": "LumaSln v1.4.0 - 2026-09-21",
+        "version": "1.4.0",
+        "date": "2026-09-21",
+        "date_source": "heading"
+      },
+      {
+        "line": 1593,
+        "heading": "v1.5.0",
+        "version": "1.5.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1647,
+        "heading": "v1.5.1",
+        "version": "1.5.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1660,
+        "heading": "v1.6.0",
+        "version": "1.6.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1705,
+        "heading": "v1.6.1",
+        "version": "1.6.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1720,
+        "heading": "LumaUI v1.6.3 - 2026-09-24",
+        "version": "1.6.3",
+        "date": "2026-09-24",
+        "date_source": "heading"
+      },
+      {
+        "line": 1727,
+        "heading": "v1.6.4",
+        "version": "1.6.4",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1746,
+        "heading": "v1.6.5",
+        "version": "1.6.5",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1764,
+        "heading": "v1.9.0",
+        "version": "1.9.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1784,
+        "heading": "v1.9.1",
+        "version": "1.9.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1806,
+        "heading": "v1.9.2",
+        "version": "1.9.2",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1832,
+        "heading": "v1.9.3",
+        "version": "1.9.3",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1848,
+        "heading": "v1.9.4",
+        "version": "1.9.4",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1865,
+        "heading": "v1.9.5",
+        "version": "1.9.5",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1878,
+        "heading": "v1.9.6",
+        "version": "1.9.6",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1895,
+        "heading": "v1.9.9",
+        "version": "1.9.9",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1903,
+        "heading": "v1.9.8",
+        "version": "1.9.8",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1912,
+        "heading": "v1.9.7",
+        "version": "1.9.7",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1922,
+        "heading": "v1.10.0",
+        "version": "1.10.0",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1938,
+        "heading": "v1.16.1",
+        "version": "1.16.1",
+        "date": null,
+        "date_source": null
+      },
+      {
+        "line": 1948,
+        "heading": "v1.16.2",
+        "version": "1.16.2",
+        "date": null,
+        "date_source": null
+      }
+    ]
+  },
+  "source": {
+    "scope": [
+      "LumaKit",
+      "LumaUI",
+      "LumaDesigner",
+      "Examples"
+    ],
+    "cpp_extensions": [
+      ".c",
+      ".cc",
+      ".cpp",
+      ".cxx",
+      ".h",
+      ".hh",
+      ".hpp",
+      ".hxx",
+      ".inl"
+    ],
+    "method": "UTF-8 with optional BOM; str.splitlines() counts physical lines. Nonblank means line.strip() is nonempty. Both counts include comments.",
+    "exclusions": [
+      "Tests/ and Tools/ are outside the measured source roots.",
+      "The main C/C++ total excludes XAML, project files, resource scripts, documents, images, archives, logs and build outputs.",
+      "Examples/LumaDemo/MapDemoData.cpp is reported separately because it embeds externally sourced Natural Earth geometry as well as synthetic demo data."
+    ],
+    "primary_cpp": {
+      "summary": {
+        "files": 272,
+        "physical_lines": 84560,
+        "nonblank_lines": 78502,
+        "blank_lines": 6058,
+        "utf8_bytes": 3025410
+      },
+      "by_module": {
+        "LumaKit": {
+          "files": 19,
+          "physical_lines": 1507,
+          "nonblank_lines": 1287,
+          "blank_lines": 220,
+          "utf8_bytes": 37392
+        },
+        "LumaUI": {
+          "files": 187,
+          "physical_lines": 70198,
+          "nonblank_lines": 65078,
+          "blank_lines": 5120,
+          "utf8_bytes": 2507849
+        },
+        "LumaDesigner": {
+          "files": 29,
+          "physical_lines": 7214,
+          "nonblank_lines": 6849,
+          "blank_lines": 365,
+          "utf8_bytes": 262323
+        },
+        "Examples": {
+          "files": 37,
+          "physical_lines": 5641,
+          "nonblank_lines": 5288,
+          "blank_lines": 353,
+          "utf8_bytes": 217846
+        }
+      },
+      "files": [
+        {
+          "path": "Examples/HelloLuma/Main.cpp",
+          "physical_lines": 31,
+          "nonblank_lines": 27,
+          "blank_lines": 4,
+          "utf8_bytes": 720,
+          "sha256": "c431802264ffae7d699a01f63bbbfd78144d1bbf09dfc55bd9c4cf16570d9cac"
+        },
+        {
+          "path": "Examples/LumaDemo/CodeEditingDemo.cpp",
+          "physical_lines": 301,
+          "nonblank_lines": 284,
+          "blank_lines": 17,
+          "utf8_bytes": 9743,
+          "sha256": "adb71346a405d76646870a956495c349d1e58ea884207b6c81c99daeafc5e031"
+        },
+        {
+          "path": "Examples/LumaDemo/CodeEditingDemo.h",
+          "physical_lines": 39,
+          "nonblank_lines": 35,
+          "blank_lines": 4,
+          "utf8_bytes": 1227,
+          "sha256": "85932af6e73ed57682922ff6f220b8cbfa874e57604baee836db5ecfd5bbeef8"
+        },
+        {
+          "path": "Examples/LumaDemo/CollapseDrawerDemo.cpp",
+          "physical_lines": 155,
+          "nonblank_lines": 150,
+          "blank_lines": 5,
+          "utf8_bytes": 5138,
+          "sha256": "fffe04055cbb69f9ebbb54f8bf8e85a1fdb39661dcf4cd19315737c221f83b18"
+        },
+        {
+          "path": "Examples/LumaDemo/CollapseDrawerDemo.h",
+          "physical_lines": 32,
+          "nonblank_lines": 28,
+          "blank_lines": 4,
+          "utf8_bytes": 871,
+          "sha256": "c9dbd144008b16d8d14d5ee7741f8c33cbd39382a1a39bd7d2f84694974c7172"
+        },
+        {
+          "path": "Examples/LumaDemo/ComponentUpgradeDemo.cpp",
+          "physical_lines": 224,
+          "nonblank_lines": 212,
+          "blank_lines": 12,
+          "utf8_bytes": 9426,
+          "sha256": "85a3d2b9beb48a1990019d059adc51f65b8188063c5f161430c2c4a286660e4b"
+        },
+        {
+          "path": "Examples/LumaDemo/ComponentUpgradeDemo.h",
+          "physical_lines": 46,
+          "nonblank_lines": 41,
+          "blank_lines": 5,
+          "utf8_bytes": 1444,
+          "sha256": "10b2b0f06c7c3a3e556be91ec8cebf0f62a41ca36aa8b8ea0643087b887e52eb"
+        },
+        {
+          "path": "Examples/LumaDemo/DataEventsDemo.cpp",
+          "physical_lines": 168,
+          "nonblank_lines": 158,
+          "blank_lines": 10,
+          "utf8_bytes": 6468,
+          "sha256": "6b55e92469186b3e5b3d439db25a192a295e80a2d9e3b65c45db78ec3cb38cb5"
+        },
+        {
+          "path": "Examples/LumaDemo/DataEventsDemo.h",
+          "physical_lines": 55,
+          "nonblank_lines": 53,
+          "blank_lines": 2,
+          "utf8_bytes": 2024,
+          "sha256": "a35a87c9d920a39ef34a43a1239a3ee7f359435afc5644f3500383916779a28c"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatConfirmationDemo.cpp",
+          "physical_lines": 132,
+          "nonblank_lines": 125,
+          "blank_lines": 7,
+          "utf8_bytes": 5254,
+          "sha256": "544020ad41604035ef4ccc17bcc92b95c1a4f034e09b198f7262d89aff5f7c86"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatConfirmationDemo.h",
+          "physical_lines": 33,
+          "nonblank_lines": 30,
+          "blank_lines": 3,
+          "utf8_bytes": 1052,
+          "sha256": "1cdc6c255334a011c823de92c95c93eda5aa373bbc7325b85166371c395fdc6b"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatPanelDemo.cpp",
+          "physical_lines": 248,
+          "nonblank_lines": 240,
+          "blank_lines": 8,
+          "utf8_bytes": 10493,
+          "sha256": "ec1d13354b28f48a4b61e2ee333b724eb2b78349cbaad470a555e9d85a55d898"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatPanelDemo.h",
+          "physical_lines": 39,
+          "nonblank_lines": 36,
+          "blank_lines": 3,
+          "utf8_bytes": 1169,
+          "sha256": "07db804e253a1612385947c84048f6a430e42e31de3ce51f9b2b9fa882dc666c"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatingFeedbackDemo.cpp",
+          "physical_lines": 397,
+          "nonblank_lines": 385,
+          "blank_lines": 12,
+          "utf8_bytes": 14668,
+          "sha256": "a9a528be97f8e2cafb75c9cda8b439e0c0e0b0426a85394b15da2ab607938cac"
+        },
+        {
+          "path": "Examples/LumaDemo/FloatingFeedbackDemo.h",
+          "physical_lines": 60,
+          "nonblank_lines": 56,
+          "blank_lines": 4,
+          "utf8_bytes": 2067,
+          "sha256": "1fe31d33f75ce691e180b2d5b4c34773380bccdfd43befef54b953dab4a24829"
+        },
+        {
+          "path": "Examples/LumaDemo/GalleryNavigation.cpp",
+          "physical_lines": 296,
+          "nonblank_lines": 279,
+          "blank_lines": 17,
+          "utf8_bytes": 12182,
+          "sha256": "0c1ba3df58bb9bb3c61d7ceed9b1c1bd48168b1cbb8f4774e17907d54e5de6bd"
+        },
+        {
+          "path": "Examples/LumaDemo/GalleryNavigation.h",
+          "physical_lines": 48,
+          "nonblank_lines": 40,
+          "blank_lines": 8,
+          "utf8_bytes": 1397,
+          "sha256": "45e437d7913abe0f8c755c760e3905e1149d3b14a1cd56a2a87e0a67360b7a65"
+        },
+        {
+          "path": "Examples/LumaDemo/InputEditingDemo.cpp",
+          "physical_lines": 49,
+          "nonblank_lines": 45,
+          "blank_lines": 4,
+          "utf8_bytes": 1775,
+          "sha256": "4edff6777b567be47ea2120ff5fedf74c90fb7b5ac1d02a9ea2e8b4cf7c5f6b0"
+        },
+        {
+          "path": "Examples/LumaDemo/InputEditingDemo.h",
+          "physical_lines": 25,
+          "nonblank_lines": 22,
+          "blank_lines": 3,
+          "utf8_bytes": 535,
+          "sha256": "f6d25bb392c4122855ebce5a4754354acc1e32c22de7f4bc31bd08db3039a635"
+        },
+        {
+          "path": "Examples/LumaDemo/InputFormatDemo.cpp",
+          "physical_lines": 190,
+          "nonblank_lines": 178,
+          "blank_lines": 12,
+          "utf8_bytes": 7146,
+          "sha256": "94aa502bb7aa16cd06f380499d6fa314ad429ca8fd168fb26926bec295e1b136"
+        },
+        {
+          "path": "Examples/LumaDemo/InputFormatDemo.h",
+          "physical_lines": 43,
+          "nonblank_lines": 39,
+          "blank_lines": 4,
+          "utf8_bytes": 1325,
+          "sha256": "5f735d627dcabc085f85607776164fe5e0231194073e7cf5ecdc2e6d702fd3e6"
+        },
+        {
+          "path": "Examples/LumaDemo/Main.cpp",
+          "physical_lines": 1791,
+          "nonblank_lines": 1661,
+          "blank_lines": 130,
+          "utf8_bytes": 74964,
+          "sha256": "7b5e3a0e6a1f5db6df012fc2cf3bb4aa86b86fb7a67d7fda61835bc8e4166e14"
+        },
+        {
+          "path": "Examples/LumaDemo/MapDemoData.h",
+          "physical_lines": 11,
+          "nonblank_lines": 9,
+          "blank_lines": 2,
+          "utf8_bytes": 112,
+          "sha256": "2aeee2c5de8d4b63e811c5380aee11212dd959e1e079fee1e4023583594f3952"
+        },
+        {
+          "path": "Examples/LumaDemo/MaskedInputDemo.cpp",
+          "physical_lines": 140,
+          "nonblank_lines": 132,
+          "blank_lines": 8,
+          "utf8_bytes": 5235,
+          "sha256": "7defb5ccc594b34c5981bf9f2b0674c4faa1a9cf9073ac059a12e70ad3dc8c46"
+        },
+        {
+          "path": "Examples/LumaDemo/MaskedInputDemo.h",
+          "physical_lines": 39,
+          "nonblank_lines": 35,
+          "blank_lines": 4,
+          "utf8_bytes": 1046,
+          "sha256": "f44068a23e1e615e093ae0d624709cd77208df0dd2dd3507c6c7d9741d5abea0"
+        },
+        {
+          "path": "Examples/LumaDemo/MenuPlacementDemo.cpp",
+          "physical_lines": 77,
+          "nonblank_lines": 72,
+          "blank_lines": 5,
+          "utf8_bytes": 2670,
+          "sha256": "c585d3d37887fb02cd4df9b523c6fa1b4beb2701ae4f7b84bb827ccfd60707fb"
+        },
+        {
+          "path": "Examples/LumaDemo/MenuPlacementDemo.h",
+          "physical_lines": 27,
+          "nonblank_lines": 24,
+          "blank_lines": 3,
+          "utf8_bytes": 618,
+          "sha256": "4e68b0d0620378e2f5a1d810b8126f942365bfcdf7e32212685431780f65e85e"
+        },
+        {
+          "path": "Examples/LumaDemo/NavigationDemo.cpp",
+          "physical_lines": 183,
+          "nonblank_lines": 173,
+          "blank_lines": 10,
+          "utf8_bytes": 7639,
+          "sha256": "0bfca023107a4ad74e43719763112f73541737ac0331f25888bfe52c4a6e0404"
+        },
+        {
+          "path": "Examples/LumaDemo/NavigationDemo.h",
+          "physical_lines": 36,
+          "nonblank_lines": 33,
+          "blank_lines": 3,
+          "utf8_bytes": 1146,
+          "sha256": "822e875c998e5ea62e53ff7186828bf1b603a68e5a0f60d60c25f35f6a1312b8"
+        },
+        {
+          "path": "Examples/LumaDemo/ProgressBarDemo.cpp",
+          "physical_lines": 102,
+          "nonblank_lines": 98,
+          "blank_lines": 4,
+          "utf8_bytes": 3271,
+          "sha256": "62adcbc0a7f99c2d4995af542fcf73b1bc04b9861d4d3ea3244f05d82e1fdb62"
+        },
+        {
+          "path": "Examples/LumaDemo/ProgressBarDemo.h",
+          "physical_lines": 29,
+          "nonblank_lines": 25,
+          "blank_lines": 4,
+          "utf8_bytes": 592,
+          "sha256": "7d8b3e6f662df4048e1e7eb7b53121d4543e29420bb38fc1ab19aa20761878fc"
+        },
+        {
+          "path": "Examples/LumaDemo/ReadmeCapture.cpp",
+          "physical_lines": 430,
+          "nonblank_lines": 415,
+          "blank_lines": 15,
+          "utf8_bytes": 18939,
+          "sha256": "ad5ba0611db5ecda6af521eeb4e6442d1c5c1b44ea781b87d1f9e8e1444aef2a"
+        },
+        {
+          "path": "Examples/LumaDemo/ReadmeCapture.h",
+          "physical_lines": 34,
+          "nonblank_lines": 31,
+          "blank_lines": 3,
+          "utf8_bytes": 1190,
+          "sha256": "1f20a026d48045aff5912bbf33fc799f416ac03dc95b2e22749cf763b16aa71a"
+        },
+        {
+          "path": "Examples/LumaDemo/ResourceIds.h",
+          "physical_lines": 5,
+          "nonblank_lines": 4,
+          "blank_lines": 1,
+          "utf8_bytes": 179,
+          "sha256": "77156feaa40e829e4d1c7af259860b54fad5be13668c5958ed89fd0b60cca581"
+        },
+        {
+          "path": "Examples/LumaDemo/TextBlockDemo.cpp",
+          "physical_lines": 92,
+          "nonblank_lines": 85,
+          "blank_lines": 7,
+          "utf8_bytes": 3370,
+          "sha256": "8d150e0c8884029ca0b058027c5624fd3be9c7c2bff66de355f5eb707c96f3ef"
+        },
+        {
+          "path": "Examples/LumaDemo/TextBlockDemo.h",
+          "physical_lines": 12,
+          "nonblank_lines": 10,
+          "blank_lines": 2,
+          "utf8_bytes": 213,
+          "sha256": "99ae83d5fec358e156f2fec6137994f1f9d4dcddf4fbc242083ce4939fb73d78"
+        },
+        {
+          "path": "Examples/LumaDemo/resource.h",
+          "physical_lines": 22,
+          "nonblank_lines": 18,
+          "blank_lines": 4,
+          "utf8_bytes": 538,
+          "sha256": "a16fc700ed98ad716e193faf382d7501a6ebdfa62cc2b0c0c37b73630bf803f6"
+        },
+        {
+          "path": "LumaDesigner/DesignerApp.cpp",
+          "physical_lines": 1513,
+          "nonblank_lines": 1444,
+          "blank_lines": 69,
+          "utf8_bytes": 53381,
+          "sha256": "11bc3d5a536a84f02faa20b62d0c1ce93a644eb027ee499b9e6ee91c78a73340"
+        },
+        {
+          "path": "LumaDesigner/DesignerApp.h",
+          "physical_lines": 133,
+          "nonblank_lines": 130,
+          "blank_lines": 3,
+          "utf8_bytes": 5469,
+          "sha256": "7449564374cf4636396912072280b8d8a817673dbc03e87ba9ca933f2983cb19"
+        },
+        {
+          "path": "LumaDesigner/DesignerCatalog.cpp",
+          "physical_lines": 333,
+          "nonblank_lines": 319,
+          "blank_lines": 14,
+          "utf8_bytes": 22748,
+          "sha256": "e4c64d319daeed2a71023d5f8aa536007235a0fa11adc50d93258e5e6b3af4d4"
+        },
+        {
+          "path": "LumaDesigner/DesignerCatalog.h",
+          "physical_lines": 41,
+          "nonblank_lines": 37,
+          "blank_lines": 4,
+          "utf8_bytes": 1448,
+          "sha256": "b6ee96e07872c607f9178dff5b6f37a0be7ec74e7650fc6220d162d7cdc9dc5a"
+        },
+        {
+          "path": "LumaDesigner/DesignerCodeEditor.cpp",
+          "physical_lines": 983,
+          "nonblank_lines": 928,
+          "blank_lines": 55,
+          "utf8_bytes": 32137,
+          "sha256": "9dd872cbfb7941fa89c05e5eee670bed7f33feb4ade70c0a00c8c81b5f24c2bd"
+        },
+        {
+          "path": "LumaDesigner/DesignerCodeEditor.h",
+          "physical_lines": 111,
+          "nonblank_lines": 110,
+          "blank_lines": 1,
+          "utf8_bytes": 4361,
+          "sha256": "01e1c9b437eace539d0d330d452e68446ce67938b053d755062a72d19c642cd9"
+        },
+        {
+          "path": "LumaDesigner/DesignerCodeModel.cpp",
+          "physical_lines": 835,
+          "nonblank_lines": 791,
+          "blank_lines": 44,
+          "utf8_bytes": 30036,
+          "sha256": "2803dfd3391aaa67e3dff330356a73f5877613a0a68c9a3e1d9e3a1a45c3950a"
+        },
+        {
+          "path": "LumaDesigner/DesignerCodeModel.h",
+          "physical_lines": 115,
+          "nonblank_lines": 104,
+          "blank_lines": 11,
+          "utf8_bytes": 3702,
+          "sha256": "9bfbb9eedbf3c20d13f85241fd8889e3e256ed6f88a6965cc6022d358d44faff"
+        },
+        {
+          "path": "LumaDesigner/DesignerDocument.cpp",
+          "physical_lines": 82,
+          "nonblank_lines": 79,
+          "blank_lines": 3,
+          "utf8_bytes": 2888,
+          "sha256": "ab2933ffa68b45279d6eb83a0dbbc4ef07cb0e76155036851487b8b185681f74"
+        },
+        {
+          "path": "LumaDesigner/DesignerDocument.h",
+          "physical_lines": 11,
+          "nonblank_lines": 10,
+          "blank_lines": 1,
+          "utf8_bytes": 393,
+          "sha256": "15bbcc3800f7e43525be47332a0f8a7f618d87ef60e9f2ae5f88e9926172cfd9"
+        },
+        {
+          "path": "LumaDesigner/DesignerHistory.cpp",
+          "physical_lines": 80,
+          "nonblank_lines": 71,
+          "blank_lines": 9,
+          "utf8_bytes": 2212,
+          "sha256": "3878489acd1628c2794719dca4f3f936c1b66e03feddfc273f6e0be715e43e30"
+        },
+        {
+          "path": "LumaDesigner/DesignerHistory.h",
+          "physical_lines": 30,
+          "nonblank_lines": 28,
+          "blank_lines": 2,
+          "utf8_bytes": 697,
+          "sha256": "7be83297a7633f2f9d1ecc234bda38740dbd3cfe95f203a3f7c169250cf09d9e"
+        },
+        {
+          "path": "LumaDesigner/DesignerIcons.cpp",
+          "physical_lines": 117,
+          "nonblank_lines": 114,
+          "blank_lines": 3,
+          "utf8_bytes": 4159,
+          "sha256": "2459054e87226b63a613e2704a1203b10e2c2a3746fc90372ee40537cc218c31"
+        },
+        {
+          "path": "LumaDesigner/DesignerIcons.h",
+          "physical_lines": 8,
+          "nonblank_lines": 8,
+          "blank_lines": 0,
+          "utf8_bytes": 229,
+          "sha256": "92f7ae9ce5857d473f1d2304af39635c7482847f176762837216af738a36fa1a"
+        },
+        {
+          "path": "LumaDesigner/DesignerMarkup.cpp",
+          "physical_lines": 540,
+          "nonblank_lines": 516,
+          "blank_lines": 24,
+          "utf8_bytes": 17195,
+          "sha256": "0da831df7309085f88acbb7eb8215a072fee6cc084f074ebf1257a2c6f215888"
+        },
+        {
+          "path": "LumaDesigner/DesignerMarkup.h",
+          "physical_lines": 70,
+          "nonblank_lines": 63,
+          "blank_lines": 7,
+          "utf8_bytes": 2282,
+          "sha256": "72395e6fe31d381d2c4cd73cf0fcbe1f9abf5f92780d65d1ec7114892c4ec858"
+        },
+        {
+          "path": "LumaDesigner/DesignerPlacementTargets.cpp",
+          "physical_lines": 229,
+          "nonblank_lines": 221,
+          "blank_lines": 8,
+          "utf8_bytes": 7568,
+          "sha256": "e4e6b94f35b0319d1a7cb0f1ca334c5af404614e49d46367d10ce725cf95d804"
+        },
+        {
+          "path": "LumaDesigner/DesignerPlacementTargets.h",
+          "physical_lines": 18,
+          "nonblank_lines": 17,
+          "blank_lines": 1,
+          "utf8_bytes": 949,
+          "sha256": "f56d55af4b7202fbaca5ddb6e3e173b2f5a73a3bb15ec1f6becf1ab13b39e3b7"
+        },
+        {
+          "path": "LumaDesigner/DesignerPropertyList.cpp",
+          "physical_lines": 503,
+          "nonblank_lines": 475,
+          "blank_lines": 28,
+          "utf8_bytes": 17570,
+          "sha256": "f32fdbbde17c7571c60c02425d2d67f9bb3a264aced9c1beb1350e5185855c21"
+        },
+        {
+          "path": "LumaDesigner/DesignerPropertyList.h",
+          "physical_lines": 72,
+          "nonblank_lines": 71,
+          "blank_lines": 1,
+          "utf8_bytes": 3081,
+          "sha256": "41a417b5b2869c2f84410691d8366b13ab67dab70cfa5b3bf3b141bffd09b5c1"
+        },
+        {
+          "path": "LumaDesigner/DesignerShell.cpp",
+          "physical_lines": 219,
+          "nonblank_lines": 205,
+          "blank_lines": 14,
+          "utf8_bytes": 7489,
+          "sha256": "c011537f8e728a0b01ad94633a5d5b99785a5abb12587abcef0234b9e3e361e9"
+        },
+        {
+          "path": "LumaDesigner/DesignerShell.h",
+          "physical_lines": 54,
+          "nonblank_lines": 53,
+          "blank_lines": 1,
+          "utf8_bytes": 2132,
+          "sha256": "18b60fb5fe814510852c90b3e87cea7b3059d2ffe692bba5dc187d58b0e8df44"
+        },
+        {
+          "path": "LumaDesigner/DesignerSurface.cpp",
+          "physical_lines": 631,
+          "nonblank_lines": 596,
+          "blank_lines": 35,
+          "utf8_bytes": 22970,
+          "sha256": "2e2580870d6fb45d81ebcc642c59862247b2cd47d0dbc87b173c9bc1ec8e6d4f"
+        },
+        {
+          "path": "LumaDesigner/DesignerSurface.h",
+          "physical_lines": 87,
+          "nonblank_lines": 85,
+          "blank_lines": 2,
+          "utf8_bytes": 3371,
+          "sha256": "b5e6c47211867eb28a1b900129d591412f90f3436083992bd50f9cefe21d508b"
+        },
+        {
+          "path": "LumaDesigner/DesignerTreeDrop.cpp",
+          "physical_lines": 134,
+          "nonblank_lines": 132,
+          "blank_lines": 2,
+          "utf8_bytes": 5298,
+          "sha256": "3e309b18d82e4abc141012dec6affe32ff329a0d04f3b9b8b45f47017ef15d22"
+        },
+        {
+          "path": "LumaDesigner/DesignerTreeDrop.h",
+          "physical_lines": 25,
+          "nonblank_lines": 22,
+          "blank_lines": 3,
+          "utf8_bytes": 858,
+          "sha256": "57dccb821aaf61ecf740086306c4f3094c51995dcdd678e45263438efe51c590"
+        },
+        {
+          "path": "LumaDesigner/DesignerTreeView.cpp",
+          "physical_lines": 170,
+          "nonblank_lines": 152,
+          "blank_lines": 18,
+          "utf8_bytes": 4938,
+          "sha256": "5e74ce68db38b1581f30f1cf0758da62805e1154b22198f8c2c6e6c0c718230d"
+        },
+        {
+          "path": "LumaDesigner/DesignerTreeView.h",
+          "physical_lines": 48,
+          "nonblank_lines": 47,
+          "blank_lines": 1,
+          "utf8_bytes": 2003,
+          "sha256": "500326c3b089778872bd3c71c4bdd266d1541256e358339a53be64c20c3b638e"
+        },
+        {
+          "path": "LumaDesigner/Main.cpp",
+          "physical_lines": 22,
+          "nonblank_lines": 21,
+          "blank_lines": 1,
+          "utf8_bytes": 759,
+          "sha256": "754fe4c225a2bd826d2c4435e70b7cccc492f461d7b7f041cd595b9807ef1477"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Collections/FloatArray.h",
+          "physical_lines": 117,
+          "nonblank_lines": 100,
+          "blank_lines": 17,
+          "utf8_bytes": 2694,
+          "sha256": "3179b6dfe7efa3d9ff843947b26ce6cd68d898ef9b75ac79ee7f76a903cd262b"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Collections/PointerArray.h",
+          "physical_lines": 121,
+          "nonblank_lines": 104,
+          "blank_lines": 17,
+          "utf8_bytes": 3081,
+          "sha256": "300915b55e179eb45d2e39a4391f59a61a001b5df40c5bc5f6709d66462ce369"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Core/NonCopyable.h",
+          "physical_lines": 15,
+          "nonblank_lines": 13,
+          "blank_lines": 2,
+          "utf8_bytes": 273,
+          "sha256": "3cd2cc4c43b073bc508eb55342e1b909cc0fc4126b08ef6b7498a7e98ae60f45"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Core/Types.h",
+          "physical_lines": 16,
+          "nonblank_lines": 14,
+          "blank_lines": 2,
+          "utf8_bytes": 339,
+          "sha256": "9807ed2bc9c0e88687b3fc5264df59a9410f5c6bfef0da1947265b1613e02c3d"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Core/Utility.h",
+          "physical_lines": 81,
+          "nonblank_lines": 65,
+          "blank_lines": 16,
+          "utf8_bytes": 2004,
+          "sha256": "01b800f21def62422e957ecc87f2ca71d1141af8667413f9b231f0051d5f8d8d"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/IO/File.h",
+          "physical_lines": 17,
+          "nonblank_lines": 15,
+          "blank_lines": 2,
+          "utf8_bytes": 499,
+          "sha256": "e92142c828df50e93c9a4f94f5c41971695e367658f5982fb4034c41adf244d1"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/IO/Path.h",
+          "physical_lines": 16,
+          "nonblank_lines": 14,
+          "blank_lines": 2,
+          "utf8_bytes": 396,
+          "sha256": "e14e8837dc7aca2b75ccb96d78e613fd5a7fa80103e50cf8ce0b49374ba77ab7"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/LumaKit.h",
+          "physical_lines": 17,
+          "nonblank_lines": 15,
+          "blank_lines": 2,
+          "utf8_bytes": 514,
+          "sha256": "ca28de0175bde2d86ff0b40de540b0aed00b233d6a72ff690884f8a97cdfe2d9"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Memory/ByteBuffer.h",
+          "physical_lines": 111,
+          "nonblank_lines": 93,
+          "blank_lines": 18,
+          "utf8_bytes": 2290,
+          "sha256": "3344cc642067cad7adb90e653bf739ad0d33b5a5a17242eddf09f201e519c4fd"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/System/Threading.h",
+          "physical_lines": 208,
+          "nonblank_lines": 170,
+          "blank_lines": 38,
+          "utf8_bytes": 4250,
+          "sha256": "3ac66ccec916257f450913fa10f4a11ceb9616199dfaba019db3cb8bdc9893e8"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/System/Time.h",
+          "physical_lines": 14,
+          "nonblank_lines": 12,
+          "blank_lines": 2,
+          "utf8_bytes": 228,
+          "sha256": "520e2df9de88d17293c9f7165ea02ddddcb41bc46269bbb5808838807fa59551"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Text/String.h",
+          "physical_lines": 296,
+          "nonblank_lines": 252,
+          "blank_lines": 44,
+          "utf8_bytes": 7185,
+          "sha256": "a684688fb99f390ce3c0e0d3e5aaf4c47b587fa30d17bfb150d6f6365501b561"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Text/StringArray.h",
+          "physical_lines": 146,
+          "nonblank_lines": 126,
+          "blank_lines": 20,
+          "utf8_bytes": 3599,
+          "sha256": "05bfa01e6dd7bb586ee3b0b8c2e4900205d7dcf3c8cb1cabaa8a4c3ddd9c0b01"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Text/StringUtil.h",
+          "physical_lines": 19,
+          "nonblank_lines": 17,
+          "blank_lines": 2,
+          "utf8_bytes": 652,
+          "sha256": "65da5987054f6a17175251e1374753f44d03b31f0ac5571842d1c26fd11c77ad"
+        },
+        {
+          "path": "LumaKit/include/LumaKit/Version.h",
+          "physical_lines": 5,
+          "nonblank_lines": 5,
+          "blank_lines": 0,
+          "utf8_bytes": 149,
+          "sha256": "4abaeaa029c2bd1bd47edad3a37dc939c02cf8805c3881a10c9ad29f6d29abf1"
+        },
+        {
+          "path": "LumaKit/src/File.cpp",
+          "physical_lines": 112,
+          "nonblank_lines": 97,
+          "blank_lines": 15,
+          "utf8_bytes": 3921,
+          "sha256": "f5cfc770cfc0b3b4eb3a527d59b550f4d19d8a8b6e7ca30fc8cdb1be297ec056"
+        },
+        {
+          "path": "LumaKit/src/Path.cpp",
+          "physical_lines": 76,
+          "nonblank_lines": 68,
+          "blank_lines": 8,
+          "utf8_bytes": 2069,
+          "sha256": "c85d4acf35243296e74adb6574a4f6ac195e16f2659ca8cc920f9842b2b0373c"
+        },
+        {
+          "path": "LumaKit/src/StringUtil.cpp",
+          "physical_lines": 88,
+          "nonblank_lines": 78,
+          "blank_lines": 10,
+          "utf8_bytes": 2530,
+          "sha256": "7a5cda8b768d950171e9e857fe5d600b8a803cad1f981c3f85afd23b21f29c5a"
+        },
+        {
+          "path": "LumaKit/src/Time.cpp",
+          "physical_lines": 32,
+          "nonblank_lines": 29,
+          "blank_lines": 3,
+          "utf8_bytes": 719,
+          "sha256": "74bd32ef37c11683e7c53a5e8c275442c9b3cd2b2352ee5ae3a623ab01c5ff3e"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Animation.h",
+          "physical_lines": 71,
+          "nonblank_lines": 62,
+          "blank_lines": 9,
+          "utf8_bytes": 1822,
+          "sha256": "53d8fded559e57b7ccab8fc5ea4a054ea5919c9d4381920c201665726c2443b9"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Application.h",
+          "physical_lines": 80,
+          "nonblank_lines": 66,
+          "blank_lines": 14,
+          "utf8_bytes": 1905,
+          "sha256": "9a9b3efe4f5813c61dca414a6736efbd5291e615808d03f44ec92dc077d4c713"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Binding.h",
+          "physical_lines": 88,
+          "nonblank_lines": 77,
+          "blank_lines": 11,
+          "utf8_bytes": 2346,
+          "sha256": "e5873f8c031e2fc7df5101f51a6c440a1a56251452d9345c5a51d078e09c68e3"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/CodeDocument.h",
+          "physical_lines": 159,
+          "nonblank_lines": 146,
+          "blank_lines": 13,
+          "utf8_bytes": 5867,
+          "sha256": "2d005073bd36aabc32065a4e1cc200aeb8f0d409bec18f6551020a2bee8a64af"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Dispatcher.h",
+          "physical_lines": 57,
+          "nonblank_lines": 46,
+          "blank_lines": 11,
+          "utf8_bytes": 1507,
+          "sha256": "d933ac5f11b2e007e1550268b54a6b16b1dbaf8d4ae8508f297f77c2d9fabe37"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Events.h",
+          "physical_lines": 77,
+          "nonblank_lines": 66,
+          "blank_lines": 11,
+          "utf8_bytes": 1673,
+          "sha256": "2338a63b7d05a502a47ac1e36417f87feb34dc2879e3c66712b72d4b0d1d56ec"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/InputFormatValidator.h",
+          "physical_lines": 131,
+          "nonblank_lines": 124,
+          "blank_lines": 7,
+          "utf8_bytes": 3867,
+          "sha256": "a6003a25eaf84e7848d0f02a5574576a59c8be7400c3cec337f286ec75d7495c"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/MaskedInput.h",
+          "physical_lines": 99,
+          "nonblank_lines": 90,
+          "blank_lines": 9,
+          "utf8_bytes": 3887,
+          "sha256": "ca61afa6ecd63677de6a43cedc8f3a606f042cce910e0d9301298675ac2254fb"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Property.h",
+          "physical_lines": 27,
+          "nonblank_lines": 24,
+          "blank_lines": 3,
+          "utf8_bytes": 1059,
+          "sha256": "15bb7fa3c05218a8556b7b1738360e367e866554ca63261939c2c848ff8a1417"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/ResourceArchive.h",
+          "physical_lines": 68,
+          "nonblank_lines": 58,
+          "blank_lines": 10,
+          "utf8_bytes": 2349,
+          "sha256": "c7004395cbb416e8b6c0f2d1588df3f5a768bad8b449d43f14267559d4062207"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Resources.h",
+          "physical_lines": 147,
+          "nonblank_lines": 117,
+          "blank_lines": 30,
+          "utf8_bytes": 3750,
+          "sha256": "790120278aefc21a23ff4d3dba51b92f1a3b3cf0fb05e0d63e2ee5b8210e701e"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Core/Theme.h",
+          "physical_lines": 57,
+          "nonblank_lines": 52,
+          "blank_lines": 5,
+          "utf8_bytes": 1165,
+          "sha256": "5a04d94b288544ed1bebd1f8b79c223128033e83f7e8f3e779d3fe860c68fe17"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Graphics/Brush.h",
+          "physical_lines": 82,
+          "nonblank_lines": 67,
+          "blank_lines": 15,
+          "utf8_bytes": 2056,
+          "sha256": "c96289cb375e516e2834ff2b6e7468dc9a4eddb9eb4f4627133fc65c5c819110"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Graphics/Color.h",
+          "physical_lines": 33,
+          "nonblank_lines": 27,
+          "blank_lines": 6,
+          "utf8_bytes": 801,
+          "sha256": "33720a01f8cedc9251328d3138278ff88959e8772aabfdb66a0c2a80648b9466"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Graphics/Geometry.h",
+          "physical_lines": 77,
+          "nonblank_lines": 66,
+          "blank_lines": 11,
+          "utf8_bytes": 2058,
+          "sha256": "74ca9c6732cdd02f84849ccb191481194c2150c7010a7418543a1c06ec61dbbf"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Graphics/RenderContext.h",
+          "physical_lines": 177,
+          "nonblank_lines": 165,
+          "blank_lines": 12,
+          "utf8_bytes": 8173,
+          "sha256": "58dfbbd07eacf54f14da7d3a8d46677e13703ce61da4011dce396571b345a66c"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Graphics/StrokeStyle.h",
+          "physical_lines": 13,
+          "nonblank_lines": 12,
+          "blank_lines": 1,
+          "utf8_bytes": 150,
+          "sha256": "5ec9afef12c702b6c27445b0017d37d08ca3cc77d8f9d6f271447254764214c7"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/LumaUI.h",
+          "physical_lines": 82,
+          "nonblank_lines": 81,
+          "blank_lines": 1,
+          "utf8_bytes": 2721,
+          "sha256": "75a63b74b90c57f4ca9fbfa650e1b01531e885ebb2c5f969295905da1ea54d8d"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Platform/Automation.h",
+          "physical_lines": 11,
+          "nonblank_lines": 9,
+          "blank_lines": 2,
+          "utf8_bytes": 204,
+          "sha256": "ec0a0cbc504d8117b94b8d8c231064b6c3a5d5b103d924ec2d9bc3598aa4292c"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Platform/Clipboard.h",
+          "physical_lines": 14,
+          "nonblank_lines": 12,
+          "blank_lines": 2,
+          "utf8_bytes": 298,
+          "sha256": "c336889e36dc499e5d7bf37ddad737d840fb2a3255edae0559a4a607f7dd01f8"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Platform/ToolTip.h",
+          "physical_lines": 23,
+          "nonblank_lines": 20,
+          "blank_lines": 3,
+          "utf8_bytes": 486,
+          "sha256": "341c667b38f8136760ac2fb7090a5209706fdc03d75352e0564fe3eff267f5e8"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Platform/TrayIcon.h",
+          "physical_lines": 104,
+          "nonblank_lines": 86,
+          "blank_lines": 18,
+          "utf8_bytes": 3408,
+          "sha256": "23c06b8efb626b5a77e09083aaf70cce69aa8f56db6f402b2b951c1f2cafa139"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/AdvancedControls.h",
+          "physical_lines": 10,
+          "nonblank_lines": 9,
+          "blank_lines": 1,
+          "utf8_bytes": 327,
+          "sha256": "d6e52e1720ccda4f20da85337bfacc6376fc2b0e93963f3c017819a78fb14fd7"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Anchor.h",
+          "physical_lines": 92,
+          "nonblank_lines": 78,
+          "blank_lines": 14,
+          "utf8_bytes": 2521,
+          "sha256": "b16e891fa24861900cde86d76775ce93fc6fb181edbe11e751681a324a2f4268"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/AnchorItem.h",
+          "physical_lines": 106,
+          "nonblank_lines": 89,
+          "blank_lines": 17,
+          "utf8_bytes": 2466,
+          "sha256": "7a5c8af5ba2397726cd4f6faa153c0b9c624785da2a65bfeae7e4a8621e422f4"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/AutoComplete.h",
+          "physical_lines": 19,
+          "nonblank_lines": 16,
+          "blank_lines": 3,
+          "utf8_bytes": 403,
+          "sha256": "f5d074bb640ab62d94d3679657419346ebf90f275e56f7e7f9c147f569126c31"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Badge.h",
+          "physical_lines": 170,
+          "nonblank_lines": 165,
+          "blank_lines": 5,
+          "utf8_bytes": 4631,
+          "sha256": "3c8d23b30f7482ef34af9a063051b7a4d2e156ea24e349e5601e7a8e115a1300"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Border.h",
+          "physical_lines": 148,
+          "nonblank_lines": 129,
+          "blank_lines": 19,
+          "utf8_bytes": 3957,
+          "sha256": "b75ab420f60a819c5bb6ac8c23027de29f394350d4f77fe43ef3dfc27da44bb3"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Breadcrumb.h",
+          "physical_lines": 154,
+          "nonblank_lines": 134,
+          "blank_lines": 20,
+          "utf8_bytes": 4641,
+          "sha256": "b8c067521ebbf490ba876876c9fb8aecbeeaa523fdbcdcdb9ae6d1851ab941fc"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Button.h",
+          "physical_lines": 401,
+          "nonblank_lines": 369,
+          "blank_lines": 32,
+          "utf8_bytes": 11248,
+          "sha256": "7060406dfda12fedfaaac4167b48b9cf5a8a7f74839896f26aa00b178a5d5606"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Canvas.h",
+          "physical_lines": 13,
+          "nonblank_lines": 11,
+          "blank_lines": 2,
+          "utf8_bytes": 256,
+          "sha256": "05fd74a9496a1681295cb4436146400744b4c5dfae5959507b5c648a848dcccd"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Carousel.h",
+          "physical_lines": 127,
+          "nonblank_lines": 113,
+          "blank_lines": 14,
+          "utf8_bytes": 3710,
+          "sha256": "0b981a0a26bee545cb7cef3b180db14a2b9593c6b575033c7759185167dda28f"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/CheckBox.h",
+          "physical_lines": 78,
+          "nonblank_lines": 63,
+          "blank_lines": 15,
+          "utf8_bytes": 2047,
+          "sha256": "b02a173b0e230397486f171126d422c0f03343b13aae221f7f3463eaa91ed1da"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/CodeEditor.h",
+          "physical_lines": 175,
+          "nonblank_lines": 163,
+          "blank_lines": 12,
+          "utf8_bytes": 8194,
+          "sha256": "f21847a33a00876c8e573b4b693626a37d50738a1aff37e31af332936d4dd1f4"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Collapse.h",
+          "physical_lines": 65,
+          "nonblank_lines": 61,
+          "blank_lines": 4,
+          "utf8_bytes": 2800,
+          "sha256": "d80eda9ade657614f048afc395bb45188d6f877c8eedcf8359ae6f83c37aefa1"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/CollapseItem.h",
+          "physical_lines": 116,
+          "nonblank_lines": 107,
+          "blank_lines": 9,
+          "utf8_bytes": 4593,
+          "sha256": "c0496ec5f7b38bc8c9a497e2a223a0cfe5338f1f8b05abfe9414459fc9a5c572"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ColorPicker.h",
+          "physical_lines": 49,
+          "nonblank_lines": 39,
+          "blank_lines": 10,
+          "utf8_bytes": 1384,
+          "sha256": "beba3e0e4e3120520be8eb9f320e9d3c572f99f5f03dbef3064e4d9e8cdcaa27"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ComboBox.h",
+          "physical_lines": 166,
+          "nonblank_lines": 142,
+          "blank_lines": 24,
+          "utf8_bytes": 5523,
+          "sha256": "f0fd374489f9cee2c6c407c332aae94c5281a3de18e9791cf5c19b6dd23ec2d9"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/CommonControls.h",
+          "physical_lines": 15,
+          "nonblank_lines": 14,
+          "blank_lines": 1,
+          "utf8_bytes": 500,
+          "sha256": "c89632c2e3351e3d066f2ca7b6e6bcd2a5bbb8f92af9de005c0f6edba1205d49"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Control.h",
+          "physical_lines": 364,
+          "nonblank_lines": 307,
+          "blank_lines": 57,
+          "utf8_bytes": 10961,
+          "sha256": "7bb76a73661ba8ea1cf8e00d1a47e308a0892de993a9fdc4c5f1c23f2c279614"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/DataGrid.h",
+          "physical_lines": 321,
+          "nonblank_lines": 272,
+          "blank_lines": 49,
+          "utf8_bytes": 9669,
+          "sha256": "28847dd656d92a45a97dff5b2c21bc1d3328732970d50d1043d3baaf58598097"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/DatePicker.h",
+          "physical_lines": 58,
+          "nonblank_lines": 47,
+          "blank_lines": 11,
+          "utf8_bytes": 1513,
+          "sha256": "b1e872585f8bf7a6ebdddcb3122bbcd8c96273fc1b4e1e62ad4a613e14077235"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Docking.h",
+          "physical_lines": 172,
+          "nonblank_lines": 146,
+          "blank_lines": 26,
+          "utf8_bytes": 4210,
+          "sha256": "45ed640c9ec33979468f6d259c425338d9a0bcbe9535d931ce2821a60a7aa34d"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Edit.h",
+          "physical_lines": 9,
+          "nonblank_lines": 7,
+          "blank_lines": 2,
+          "utf8_bytes": 170,
+          "sha256": "c536889579e8e5906f95eef5793f67619e0621ebf873c6eb38ea624bafdbe966"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/FloatPanel.h",
+          "physical_lines": 711,
+          "nonblank_lines": 614,
+          "blank_lines": 97,
+          "utf8_bytes": 24318,
+          "sha256": "e5945894cae99cb936875323dc2f506c53c524db6bb703739c5dff2f67763fd4"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/FrameworkElement.h",
+          "physical_lines": 13,
+          "nonblank_lines": 11,
+          "blank_lines": 2,
+          "utf8_bytes": 277,
+          "sha256": "41a3f3fc70ed4f36aa1bd3628af6a405039498f1c62135ec6b70e83a41a1df67"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Grid.h",
+          "physical_lines": 141,
+          "nonblank_lines": 116,
+          "blank_lines": 25,
+          "utf8_bytes": 3382,
+          "sha256": "1f9cbf9a9c511fad7199c9b792e08b7b50c15b86d49da6af247d94ce05d14fcd"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/GroupBox.h",
+          "physical_lines": 49,
+          "nonblank_lines": 42,
+          "blank_lines": 7,
+          "utf8_bytes": 1132,
+          "sha256": "778a94370e20468ff5b97e12ca25102a1dc8ae381e207816cae8a4214fd29cf4"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Icon.h",
+          "physical_lines": 234,
+          "nonblank_lines": 202,
+          "blank_lines": 32,
+          "utf8_bytes": 7461,
+          "sha256": "494d45ea32f10dc6452c921395c01114026bb1f8fdec64a52e52f6ff7e08916b"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ImageControl.h",
+          "physical_lines": 176,
+          "nonblank_lines": 151,
+          "blank_lines": 25,
+          "utf8_bytes": 4428,
+          "sha256": "a2ec12606aa9ccd3fb87c7450138b11a4548d62a000c2994e2cee365d7d3adb7"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ItemsControl.h",
+          "physical_lines": 67,
+          "nonblank_lines": 55,
+          "blank_lines": 12,
+          "utf8_bytes": 1549,
+          "sha256": "b4dff8d8d1bcd2e5fe0016fafa0b5fd425bfe26dc465e62ab4765cf597d9040c"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ListView.h",
+          "physical_lines": 693,
+          "nonblank_lines": 590,
+          "blank_lines": 103,
+          "utf8_bytes": 23185,
+          "sha256": "2bc19216d32eb3abdbafd44cfd551baf00c3233f0de7769fc705db243ba7463d"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Map.h",
+          "physical_lines": 433,
+          "nonblank_lines": 366,
+          "blank_lines": 67,
+          "utf8_bytes": 12216,
+          "sha256": "673c3ede604eace4110b0c7913cccd569293724613371dd5572d2a81080884dc"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/MenuBar.h",
+          "physical_lines": 82,
+          "nonblank_lines": 68,
+          "blank_lines": 14,
+          "utf8_bytes": 2474,
+          "sha256": "9c8973ed111e52fb7e6256dde8e7f85a341fcbf814b80e22b1be7b103af12e36"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Navigation.h",
+          "physical_lines": 418,
+          "nonblank_lines": 354,
+          "blank_lines": 64,
+          "utf8_bytes": 15133,
+          "sha256": "cf71beb48365645036612b624805fd5295023ed357e2b0590590ccff83a57b6a"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/NavigationItem.h",
+          "physical_lines": 129,
+          "nonblank_lines": 110,
+          "blank_lines": 19,
+          "utf8_bytes": 3245,
+          "sha256": "05a2083b279681264d70f0ef73d0372140e088f767c7cae8b2a802eceffb270f"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Panel.h",
+          "physical_lines": 93,
+          "nonblank_lines": 73,
+          "blank_lines": 20,
+          "utf8_bytes": 2521,
+          "sha256": "1c8013e56bf70fb21c7ca6fcb039d918fa5f3b7284b3e829939895c30408af1e"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/PopupMenu.h",
+          "physical_lines": 225,
+          "nonblank_lines": 190,
+          "blank_lines": 35,
+          "utf8_bytes": 7552,
+          "sha256": "df35845f091fd91bfd3d1c516b853decf7e4bc83e51102324ec9952ff0af19f5"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ProgressBar.h",
+          "physical_lines": 162,
+          "nonblank_lines": 152,
+          "blank_lines": 10,
+          "utf8_bytes": 4918,
+          "sha256": "a56d853c6869440590f424efd6930e22de159fb34b618d0e294d0ad2f52dab3e"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/RadioButton.h",
+          "physical_lines": 78,
+          "nonblank_lines": 65,
+          "blank_lines": 13,
+          "utf8_bytes": 1982,
+          "sha256": "92b707974b38ec15138428ef2a62c05d084ef631c8502d5f1b07ddfed58a2cca"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/RadioGroup.h",
+          "physical_lines": 112,
+          "nonblank_lines": 98,
+          "blank_lines": 14,
+          "utf8_bytes": 2958,
+          "sha256": "3952b53e126bc5b92af2d7108b7a9345bd2f4d656302c56a45299be4c9aa7f38"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/RadioTypes.h",
+          "physical_lines": 15,
+          "nonblank_lines": 14,
+          "blank_lines": 1,
+          "utf8_bytes": 179,
+          "sha256": "118ecbb897b09de0aa185534739425fdd818b38c2be76ccb3d4b8979cb49add2"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Rate.h",
+          "physical_lines": 122,
+          "nonblank_lines": 105,
+          "blank_lines": 17,
+          "utf8_bytes": 3118,
+          "sha256": "c4ee3037e317faff40fea633851a4962c3c2fd64a4789f6a3a78a2fc8b2ec026"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ScrollViewer.h",
+          "physical_lines": 205,
+          "nonblank_lines": 169,
+          "blank_lines": 36,
+          "utf8_bytes": 5735,
+          "sha256": "f33f8ab31e92e58401e69d06c900b80431ec9c9a2cc285e0a1df4b40787c453a"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Selector.h",
+          "physical_lines": 41,
+          "nonblank_lines": 32,
+          "blank_lines": 9,
+          "utf8_bytes": 992,
+          "sha256": "4a7195c37461bf9fda144f42a0dfc895a1c86ed21967fcaf59716162860533de"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Separator.h",
+          "physical_lines": 82,
+          "nonblank_lines": 72,
+          "blank_lines": 10,
+          "utf8_bytes": 2331,
+          "sha256": "e8c95d51a43c3a7cd9d4e974c575193bc1143c0b1f8f8b27a6d016117bad6627"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Slider.h",
+          "physical_lines": 423,
+          "nonblank_lines": 362,
+          "blank_lines": 61,
+          "utf8_bytes": 12076,
+          "sha256": "7dea3132e0b82918b1a95d4841e60962619fe581b78ac210c202ec15786444ec"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Splitter.h",
+          "physical_lines": 167,
+          "nonblank_lines": 150,
+          "blank_lines": 17,
+          "utf8_bytes": 5743,
+          "sha256": "a1084b715935d61f777fba95ecbb1d6d3a8e657363a7e64685117ecbc32c8ae6"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/SplitterPanel.h",
+          "physical_lines": 123,
+          "nonblank_lines": 106,
+          "blank_lines": 17,
+          "utf8_bytes": 2894,
+          "sha256": "73b6ed82e5a73c7119ce907cc6f049425edbd2910259f0d385ad8d1dc63d544a"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/StackPanel.h",
+          "physical_lines": 61,
+          "nonblank_lines": 51,
+          "blank_lines": 10,
+          "utf8_bytes": 1327,
+          "sha256": "743d5697f4cd6d1c79a02605aca242ea1cb162b5f2ab2d6cb258df365557fc29"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TabControl.h",
+          "physical_lines": 430,
+          "nonblank_lines": 398,
+          "blank_lines": 32,
+          "utf8_bytes": 14844,
+          "sha256": "e7a61606a25d9c1ce3b2ffdc37a3879e45dd8c2006f9247b7627c0e118ab327a"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TabItem.h",
+          "physical_lines": 216,
+          "nonblank_lines": 185,
+          "blank_lines": 31,
+          "utf8_bytes": 5266,
+          "sha256": "d6b27dd8bf6f91f4aaf3fa992a764ffbc74a608fb5220c1d37f3fed99bea54b1"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TabTypes.h",
+          "physical_lines": 71,
+          "nonblank_lines": 65,
+          "blank_lines": 6,
+          "utf8_bytes": 1489,
+          "sha256": "8e2654d9cd6aace6e27f0f4b896273430702760a6eb1670b62e59221c1976d07"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TextBlock.h",
+          "physical_lines": 403,
+          "nonblank_lines": 371,
+          "blank_lines": 32,
+          "utf8_bytes": 13716,
+          "sha256": "f7d13c8fff81bee357d7cdb254a656ad33e5b59ac5b7f94bf0b4072b28628aed"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TextBox.h",
+          "physical_lines": 1183,
+          "nonblank_lines": 1013,
+          "blank_lines": 170,
+          "utf8_bytes": 36195,
+          "sha256": "dcce2bd96d3685bdbe0477b1c10bf8b0c2c3dada8bdeca968c3eeae3e6ffbeb6"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Timeline.h",
+          "physical_lines": 79,
+          "nonblank_lines": 70,
+          "blank_lines": 9,
+          "utf8_bytes": 1946,
+          "sha256": "b83fbe44353af65b9509f60cf89d67c45efdf3f25ede735e0bbe9b7ed4842cdf"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TimelineItem.h",
+          "physical_lines": 110,
+          "nonblank_lines": 93,
+          "blank_lines": 17,
+          "utf8_bytes": 2436,
+          "sha256": "22bdff8f3b7e1fcc806dafcd67ff10b44c9775622e3fba15f1c83d429d421a15"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ToggleButton.h",
+          "physical_lines": 37,
+          "nonblank_lines": 30,
+          "blank_lines": 7,
+          "utf8_bytes": 887,
+          "sha256": "bf605aebe62b1085e9ec4732e14d64a31a18d4c2a3920f41e46606e901f1eaf6"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/ToggleSwitch.h",
+          "physical_lines": 106,
+          "nonblank_lines": 92,
+          "blank_lines": 14,
+          "utf8_bytes": 2782,
+          "sha256": "5269ac230f790e38b9d3af393d98891c2da2661ba908bd6f593cf284988cac10"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/TreeView.h",
+          "physical_lines": 386,
+          "nonblank_lines": 332,
+          "blank_lines": 54,
+          "utf8_bytes": 12440,
+          "sha256": "49643af2d04e5033d56fa0a94fe5ad25de446d26ba2758eb6800a016d37fca59"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/UIElement.h",
+          "physical_lines": 915,
+          "nonblank_lines": 758,
+          "blank_lines": 157,
+          "utf8_bytes": 25089,
+          "sha256": "6e1363afa8332412b04154e0769b9bf528cd3f31ab93644d8fc983eed7646c00"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/Watermark.h",
+          "physical_lines": 113,
+          "nonblank_lines": 99,
+          "blank_lines": 14,
+          "utf8_bytes": 2713,
+          "sha256": "71c6ac1c9e197bf083205364aa5ac68054d089a92ec2e38f7a42654fdb0501d4"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/UI/WrapPanel.h",
+          "physical_lines": 105,
+          "nonblank_lines": 93,
+          "blank_lines": 12,
+          "utf8_bytes": 3798,
+          "sha256": "281cbce73aebcc4c3b679497433f56920ad8cf8adc7b2e81d35549b08a1711b9"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Version.h",
+          "physical_lines": 5,
+          "nonblank_lines": 5,
+          "blank_lines": 0,
+          "utf8_bytes": 149,
+          "sha256": "67d98099261d4405388a9a542fda81390d40e780bb2fe1165fa8cba4508faaae"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Window/Window.h",
+          "physical_lines": 754,
+          "nonblank_lines": 661,
+          "blank_lines": 93,
+          "utf8_bytes": 28764,
+          "sha256": "6a7c9fe0f1df42ac4e3e1144f8ca3e4625a021dad45328aa23e701db1cd1003f"
+        },
+        {
+          "path": "LumaUI/include/LumaUI/Xaml/XamlReader.h",
+          "physical_lines": 136,
+          "nonblank_lines": 120,
+          "blank_lines": 16,
+          "utf8_bytes": 6424,
+          "sha256": "2a3ce5af20dd993092345779ec85b7f72b89ad9f219449887ea2fcbcdcc66637"
+        },
+        {
+          "path": "LumaUI/src/Anchor.cpp",
+          "physical_lines": 234,
+          "nonblank_lines": 222,
+          "blank_lines": 12,
+          "utf8_bytes": 8333,
+          "sha256": "7a5e35810b3f40e0ad9c1b5118ed9137e16ffde208f375f1323984d9bb02e2ea"
+        },
+        {
+          "path": "LumaUI/src/AnchorItem.cpp",
+          "physical_lines": 81,
+          "nonblank_lines": 72,
+          "blank_lines": 9,
+          "utf8_bytes": 2557,
+          "sha256": "5c8dead03de81cbda54404683cf9e1446ff8a8db49a8a546e30af5394837d15c"
+        },
+        {
+          "path": "LumaUI/src/Animation.cpp",
+          "physical_lines": 157,
+          "nonblank_lines": 149,
+          "blank_lines": 8,
+          "utf8_bytes": 5323,
+          "sha256": "cf8f785eec046d11fa9cb96453aa76653f29986842bb9ba36dd897d64a326574"
+        },
+        {
+          "path": "LumaUI/src/Application.cpp",
+          "physical_lines": 221,
+          "nonblank_lines": 194,
+          "blank_lines": 27,
+          "utf8_bytes": 6869,
+          "sha256": "edfedcba0c7467526c92c8e0bea30da400bdadb83c144e089aea802c2608101f"
+        },
+        {
+          "path": "LumaUI/src/AutoComplete.cpp",
+          "physical_lines": 2,
+          "nonblank_lines": 2,
+          "blank_lines": 0,
+          "utf8_bytes": 85,
+          "sha256": "416ee6f878e206fef701a15429574d670c1a0206d2cf6329826c23c75af55303"
+        },
+        {
+          "path": "LumaUI/src/Automation.cpp",
+          "physical_lines": 527,
+          "nonblank_lines": 494,
+          "blank_lines": 33,
+          "utf8_bytes": 20960,
+          "sha256": "1ee7e44fecdaeb338671afe45f7da044a1f8034df30fbef1d530e7e65d54d5a4"
+        },
+        {
+          "path": "LumaUI/src/Badge.cpp",
+          "physical_lines": 355,
+          "nonblank_lines": 326,
+          "blank_lines": 29,
+          "utf8_bytes": 10724,
+          "sha256": "3ec1db8d90c333240db723e0c127b4f539297cd131c22ee66f65fd4895ec539d"
+        },
+        {
+          "path": "LumaUI/src/Binding.cpp",
+          "physical_lines": 285,
+          "nonblank_lines": 269,
+          "blank_lines": 16,
+          "utf8_bytes": 10240,
+          "sha256": "f1eb9f0723940ac1f10e2ad46d2bacb68fe1da2411dc3aa4221b76bbcc7f1b25"
+        },
+        {
+          "path": "LumaUI/src/Border.cpp",
+          "physical_lines": 123,
+          "nonblank_lines": 114,
+          "blank_lines": 9,
+          "utf8_bytes": 4643,
+          "sha256": "6005fde52f1cfd74093430944144e8ab28a03b27318181496b1c0f0bbff3a678"
+        },
+        {
+          "path": "LumaUI/src/Breadcrumb.cpp",
+          "physical_lines": 573,
+          "nonblank_lines": 535,
+          "blank_lines": 38,
+          "utf8_bytes": 19409,
+          "sha256": "87daaf20c2d97a26dd1cf7f49cad1aee968c3aef9106e26bc920acd83cbf81c4"
+        },
+        {
+          "path": "LumaUI/src/BreadcrumbEditor.cpp",
+          "physical_lines": 42,
+          "nonblank_lines": 39,
+          "blank_lines": 3,
+          "utf8_bytes": 967,
+          "sha256": "6d8e98d7606ba55a8dba92c043566b15efc750715c33ffa66f28cade865ee82d"
+        },
+        {
+          "path": "LumaUI/src/BreadcrumbEditor.h",
+          "physical_lines": 18,
+          "nonblank_lines": 15,
+          "blank_lines": 3,
+          "utf8_bytes": 378,
+          "sha256": "b736958a66848b7faa7e9f02772dbad6ae5fc004c2df482f5e97476978e6f52c"
+        },
+        {
+          "path": "LumaUI/src/Brush.cpp",
+          "physical_lines": 89,
+          "nonblank_lines": 75,
+          "blank_lines": 14,
+          "utf8_bytes": 3323,
+          "sha256": "8d7da47fef55e8a93853c3637ad5436fb5a4a6aa6818bc1ae8250723a7f07c3a"
+        },
+        {
+          "path": "LumaUI/src/Button.cpp",
+          "physical_lines": 746,
+          "nonblank_lines": 688,
+          "blank_lines": 58,
+          "utf8_bytes": 27060,
+          "sha256": "b8ce5e7f06566cd23c90b95494ad2e732f61487fe955df5ef1ae03a67b5757a1"
+        },
+        {
+          "path": "LumaUI/src/Canvas.cpp",
+          "physical_lines": 32,
+          "nonblank_lines": 30,
+          "blank_lines": 2,
+          "utf8_bytes": 1210,
+          "sha256": "ef51e8f242130d54fa6488b388b4d1310c7bfa91be9b32fefa2d3cb128a887c3"
+        },
+        {
+          "path": "LumaUI/src/Carousel.cpp",
+          "physical_lines": 363,
+          "nonblank_lines": 340,
+          "blank_lines": 23,
+          "utf8_bytes": 12966,
+          "sha256": "de651d83da963709290e09552dcf2e581727a489739af24754620cb02aa58a33"
+        },
+        {
+          "path": "LumaUI/src/CheckBox.cpp",
+          "physical_lines": 161,
+          "nonblank_lines": 151,
+          "blank_lines": 10,
+          "utf8_bytes": 6081,
+          "sha256": "43f1f8cbeef1891ea41c3f73f231bd54d9652c546f5dbc99d6deea3628be784a"
+        },
+        {
+          "path": "LumaUI/src/Clipboard.cpp",
+          "physical_lines": 35,
+          "nonblank_lines": 34,
+          "blank_lines": 1,
+          "utf8_bytes": 1073,
+          "sha256": "2f4395d1f98d40b3abfe2ef06f444de8378d003761031a84e62572ca48c5220a"
+        },
+        {
+          "path": "LumaUI/src/CodeDocument.cpp",
+          "physical_lines": 1893,
+          "nonblank_lines": 1822,
+          "blank_lines": 71,
+          "utf8_bytes": 71891,
+          "sha256": "a99f884888ae3b639b168a39408c03a40156534936c59263f74090bb5ff6c3c0"
+        },
+        {
+          "path": "LumaUI/src/CodeEditor.cpp",
+          "physical_lines": 1499,
+          "nonblank_lines": 1417,
+          "blank_lines": 82,
+          "utf8_bytes": 48473,
+          "sha256": "3b1a75a32640343e8495752cef499c1d9484667ea4ffb8c2aeb7fab48c12ad6e"
+        },
+        {
+          "path": "LumaUI/src/Collapse.cpp",
+          "physical_lines": 451,
+          "nonblank_lines": 416,
+          "blank_lines": 35,
+          "utf8_bytes": 12062,
+          "sha256": "7125c5986413616e155ee997cb63b1e79c4fca0fd57e3341ff77a2fa4b3bd8f8"
+        },
+        {
+          "path": "LumaUI/src/CollapseItem.cpp",
+          "physical_lines": 700,
+          "nonblank_lines": 642,
+          "blank_lines": 58,
+          "utf8_bytes": 20140,
+          "sha256": "dd87b6e3f35ea3f7c84a5609f772aed188fe65785269e073c82bb11e7ded5805"
+        },
+        {
+          "path": "LumaUI/src/Color.cpp",
+          "physical_lines": 80,
+          "nonblank_lines": 74,
+          "blank_lines": 6,
+          "utf8_bytes": 2761,
+          "sha256": "9fa7f5370365b324bf928ebcc322abde3408121f411ff89b3a01f49a7c992cac"
+        },
+        {
+          "path": "LumaUI/src/ColorPicker.cpp",
+          "physical_lines": 899,
+          "nonblank_lines": 820,
+          "blank_lines": 79,
+          "utf8_bytes": 32846,
+          "sha256": "1ef5eb31e30a51730e694a602616dc801ada4408b8639f074e2d2efe929aff8a"
+        },
+        {
+          "path": "LumaUI/src/ComboBox.cpp",
+          "physical_lines": 804,
+          "nonblank_lines": 745,
+          "blank_lines": 59,
+          "utf8_bytes": 28956,
+          "sha256": "c9455552ec12dfb46fc043dbec947b1b6c4334b2bbd5e83ae95dc5cf4331f1a6"
+        },
+        {
+          "path": "LumaUI/src/ComponentExtensionProperties.cpp",
+          "physical_lines": 674,
+          "nonblank_lines": 664,
+          "blank_lines": 10,
+          "utf8_bytes": 25605,
+          "sha256": "eed93a18733565372a5895df3d1f2f9111a4acd4fcbe4654d04e6fcb43535ca3"
+        },
+        {
+          "path": "LumaUI/src/ComponentExtensionProperties.h",
+          "physical_lines": 9,
+          "nonblank_lines": 8,
+          "blank_lines": 1,
+          "utf8_bytes": 316,
+          "sha256": "4f7fe3efb340d8fa1a5070315c0cd483675041e242c026aeb04c96f47af52abf"
+        },
+        {
+          "path": "LumaUI/src/Control.cpp",
+          "physical_lines": 353,
+          "nonblank_lines": 322,
+          "blank_lines": 31,
+          "utf8_bytes": 12681,
+          "sha256": "524cfeec8be56a83f627ba9deb67899994e34141d4053c5ea1b1320e75646df4"
+        },
+        {
+          "path": "LumaUI/src/ControlIconCatalog.cpp",
+          "physical_lines": 295,
+          "nonblank_lines": 291,
+          "blank_lines": 4,
+          "utf8_bytes": 11047,
+          "sha256": "5ead9d922f135410342ebdbc58905b609d3299d561f2ebbddce4712ec57400a5"
+        },
+        {
+          "path": "LumaUI/src/ControlIconCatalog.h",
+          "physical_lines": 14,
+          "nonblank_lines": 12,
+          "blank_lines": 2,
+          "utf8_bytes": 384,
+          "sha256": "8f3854ee42e54f2de0ef3c801c74309e7c2f8a5d07942036e91354732cd4221f"
+        },
+        {
+          "path": "LumaUI/src/Cursor.cpp",
+          "physical_lines": 181,
+          "nonblank_lines": 174,
+          "blank_lines": 7,
+          "utf8_bytes": 6423,
+          "sha256": "518b129806f902d5d5e17dc730ed12a5b78bf94148d3a1ddc8bf6a3319ee5a29"
+        },
+        {
+          "path": "LumaUI/src/DataGrid.cpp",
+          "physical_lines": 735,
+          "nonblank_lines": 677,
+          "blank_lines": 58,
+          "utf8_bytes": 25292,
+          "sha256": "78254c25d65572156cf8c1d8ff6a242b5631f223ffcc3db6cd4d5576834d0de0"
+        },
+        {
+          "path": "LumaUI/src/DatePicker.cpp",
+          "physical_lines": 342,
+          "nonblank_lines": 314,
+          "blank_lines": 28,
+          "utf8_bytes": 11572,
+          "sha256": "0c1032ded7402c35a03d64edfed90ef316e03643dde537b25e9b8e7621993ad7"
+        },
+        {
+          "path": "LumaUI/src/Dispatcher.cpp",
+          "physical_lines": 154,
+          "nonblank_lines": 141,
+          "blank_lines": 13,
+          "utf8_bytes": 4258,
+          "sha256": "7179afe40745efb1b6f61443e4c3add689a6fc73b78592325209a41c3bb52227"
+        },
+        {
+          "path": "LumaUI/src/Docking.cpp",
+          "physical_lines": 362,
+          "nonblank_lines": 339,
+          "blank_lines": 23,
+          "utf8_bytes": 11788,
+          "sha256": "3fcdb19e827d95caf98647cc978221639f2be9ed7d8db5401d7f16c93fa17338"
+        },
+        {
+          "path": "LumaUI/src/FloatPanel.cpp",
+          "physical_lines": 1381,
+          "nonblank_lines": 1276,
+          "blank_lines": 105,
+          "utf8_bytes": 46133,
+          "sha256": "aabf4fd011b4b23b005844e7a4ed0339b6920973c437b3f9b263b2392757cf00"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelContent.cpp",
+          "physical_lines": 288,
+          "nonblank_lines": 276,
+          "blank_lines": 12,
+          "utf8_bytes": 11633,
+          "sha256": "10848b21b0e1889e9b282b61298cc357d5a66acd87d3671ee89c771e42d30bdb"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelContent.h",
+          "physical_lines": 46,
+          "nonblank_lines": 42,
+          "blank_lines": 4,
+          "utf8_bytes": 1460,
+          "sha256": "dfffb8f2612897d66b25ffcc9e7c95eb8c54265a852f93fd90bb32e0f3333bd0"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelDrawer.cpp",
+          "physical_lines": 418,
+          "nonblank_lines": 383,
+          "blank_lines": 35,
+          "utf8_bytes": 12013,
+          "sha256": "14f03db2d72d98d0028a47393ff13dfe9ae1c37ee27265f1889309656cf17fe8"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelPresentation.cpp",
+          "physical_lines": 813,
+          "nonblank_lines": 759,
+          "blank_lines": 54,
+          "utf8_bytes": 24480,
+          "sha256": "1fab0bbf67d43a5be39e952783c196a7ffda21b3670c432534a1ba8cd93c841b"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelPresentationProperties.cpp",
+          "physical_lines": 364,
+          "nonblank_lines": 360,
+          "blank_lines": 4,
+          "utf8_bytes": 10881,
+          "sha256": "a6c63100480a453ae612a91bf66bbd0ca66dd6995023fc00a5a2d2604c715cb5"
+        },
+        {
+          "path": "LumaUI/src/FloatPanelPresentationProperties.h",
+          "physical_lines": 9,
+          "nonblank_lines": 8,
+          "blank_lines": 1,
+          "utf8_bytes": 281,
+          "sha256": "9fa959b937dacb23998e7d390823c979822e99f3516c9bb3a208feef2aae2929"
+        },
+        {
+          "path": "LumaUI/src/FrostedGlassBackdrop.cpp",
+          "physical_lines": 1269,
+          "nonblank_lines": 1182,
+          "blank_lines": 87,
+          "utf8_bytes": 48674,
+          "sha256": "ffc792b1d85e6286e24ab0d111f08240ffc1f9747fe44d7ea6fc78628d3015d1"
+        },
+        {
+          "path": "LumaUI/src/FrostedGlassBackdrop.h",
+          "physical_lines": 192,
+          "nonblank_lines": 160,
+          "blank_lines": 32,
+          "utf8_bytes": 6540,
+          "sha256": "1490d7ddc3034a39bbe099b3e40e2083ec140b9231ad15e32228e45e5ac550b4"
+        },
+        {
+          "path": "LumaUI/src/Grid.cpp",
+          "physical_lines": 311,
+          "nonblank_lines": 282,
+          "blank_lines": 29,
+          "utf8_bytes": 12127,
+          "sha256": "c977240e293d5a30cad93ddf668d905307a7ecfb7d109f3d5ed844b6f8555401"
+        },
+        {
+          "path": "LumaUI/src/GroupBox.cpp",
+          "physical_lines": 104,
+          "nonblank_lines": 96,
+          "blank_lines": 8,
+          "utf8_bytes": 4315,
+          "sha256": "a06724e57438b226b1eb096b49c93974da472b7f9e5ccc4bb6686d27166f667a"
+        },
+        {
+          "path": "LumaUI/src/Icon.cpp",
+          "physical_lines": 475,
+          "nonblank_lines": 444,
+          "blank_lines": 31,
+          "utf8_bytes": 18274,
+          "sha256": "13b6ce92505cc209c1fd016560796890135d2a3e44a88c15f4659f638be90abb"
+        },
+        {
+          "path": "LumaUI/src/ImageControl.cpp",
+          "physical_lines": 332,
+          "nonblank_lines": 306,
+          "blank_lines": 26,
+          "utf8_bytes": 11979,
+          "sha256": "6b3b82fb9128dc58999d11146dad345ce2bc9dc374041ffd70dc09f7204f21cb"
+        },
+        {
+          "path": "LumaUI/src/InputFormatValidator.cpp",
+          "physical_lines": 1248,
+          "nonblank_lines": 1202,
+          "blank_lines": 46,
+          "utf8_bytes": 40788,
+          "sha256": "b5e70f3d77a385cba860c3d116cba9db76270f43c2a9c2a01b1637e2049ae1dd"
+        },
+        {
+          "path": "LumaUI/src/ItemsControl.cpp",
+          "physical_lines": 35,
+          "nonblank_lines": 31,
+          "blank_lines": 4,
+          "utf8_bytes": 1011,
+          "sha256": "a999234dd107e2e9663ac82387e43481f076357c32e170a108c867ff0bfd7d6f"
+        },
+        {
+          "path": "LumaUI/src/ListView.cpp",
+          "physical_lines": 2327,
+          "nonblank_lines": 2190,
+          "blank_lines": 137,
+          "utf8_bytes": 84475,
+          "sha256": "8bdfd79d5a3c20f187daa011df28b0b59548ed8f626d21a281a2173f6734d74a"
+        },
+        {
+          "path": "LumaUI/src/Map.cpp",
+          "physical_lines": 807,
+          "nonblank_lines": 755,
+          "blank_lines": 52,
+          "utf8_bytes": 30460,
+          "sha256": "dde5c93dfa1647afe29e90049f8195c88ae4bbf223f124ee7835f7e25f26fdf5"
+        },
+        {
+          "path": "LumaUI/src/MaskedInput.cpp",
+          "physical_lines": 610,
+          "nonblank_lines": 575,
+          "blank_lines": 35,
+          "utf8_bytes": 19822,
+          "sha256": "a8c03f6de3a13e3df17493ba2f6d37842e1b4fbd531b95b3c56cff5e081a5cb4"
+        },
+        {
+          "path": "LumaUI/src/MenuBar.cpp",
+          "physical_lines": 298,
+          "nonblank_lines": 276,
+          "blank_lines": 22,
+          "utf8_bytes": 10585,
+          "sha256": "403c31f721dc9d80929663842761c6fa731e7405ba9134e9bcddc16ebcd609d8"
+        },
+        {
+          "path": "LumaUI/src/MenuText.h",
+          "physical_lines": 99,
+          "nonblank_lines": 94,
+          "blank_lines": 5,
+          "utf8_bytes": 3820,
+          "sha256": "5676ec98a0fa81317784e5895f03a26ceb9459dd068afcbc9889e9079b4c4300"
+        },
+        {
+          "path": "LumaUI/src/Navigation.cpp",
+          "physical_lines": 1958,
+          "nonblank_lines": 1846,
+          "blank_lines": 112,
+          "utf8_bytes": 67717,
+          "sha256": "5142106df40a69e90c6ef43c876f41dbb601c81e4d625d1bbdbbb8025096f997"
+        },
+        {
+          "path": "LumaUI/src/NavigationItem.cpp",
+          "physical_lines": 105,
+          "nonblank_lines": 93,
+          "blank_lines": 12,
+          "utf8_bytes": 2528,
+          "sha256": "f942ed1e29151b2aa3b7c2c6bb276299468a7477dc7701fa65a1edde2790e59a"
+        },
+        {
+          "path": "LumaUI/src/Panel.cpp",
+          "physical_lines": 209,
+          "nonblank_lines": 194,
+          "blank_lines": 15,
+          "utf8_bytes": 6415,
+          "sha256": "725e75d644f92f18a1e05dcbd7cab5fb84d6792e0a6add6bd20a1b83bf074718"
+        },
+        {
+          "path": "LumaUI/src/PopupMenu.cpp",
+          "physical_lines": 194,
+          "nonblank_lines": 178,
+          "blank_lines": 16,
+          "utf8_bytes": 6184,
+          "sha256": "4178762ac76e6965d228a6e44420e4697ae535142845eee07acabce0689a7d1d"
+        },
+        {
+          "path": "LumaUI/src/PopupMenuView.cpp",
+          "physical_lines": 815,
+          "nonblank_lines": 775,
+          "blank_lines": 40,
+          "utf8_bytes": 34165,
+          "sha256": "4822a51201035e8ae4660e3f3662d9b9dd2ba7418f594f07ee970155289184b8"
+        },
+        {
+          "path": "LumaUI/src/PopupMenuView.h",
+          "physical_lines": 107,
+          "nonblank_lines": 96,
+          "blank_lines": 11,
+          "utf8_bytes": 4260,
+          "sha256": "9ab93db8c0775415038aaa2198647c222a84912e0813b3a7d932e02e3c3ab4db"
+        },
+        {
+          "path": "LumaUI/src/ProgressBar.cpp",
+          "physical_lines": 478,
+          "nonblank_lines": 443,
+          "blank_lines": 35,
+          "utf8_bytes": 18003,
+          "sha256": "386952bf519ad86a4de7ec5cf485edf08ccaea0d8798479b7ccf21bfa3ee5042"
+        },
+        {
+          "path": "LumaUI/src/Property.cpp",
+          "physical_lines": 4023,
+          "nonblank_lines": 3980,
+          "blank_lines": 43,
+          "utf8_bytes": 168129,
+          "sha256": "e53ef58a72c14981b4f3ee35c8901d90d7034ffd1395bb2b1e512dab31546756"
+        },
+        {
+          "path": "LumaUI/src/RadioButton.cpp",
+          "physical_lines": 260,
+          "nonblank_lines": 249,
+          "blank_lines": 11,
+          "utf8_bytes": 11107,
+          "sha256": "387ac47c57bdc2e7e10022a19487692307fbb9aa465b939456606c2cedcd50cc"
+        },
+        {
+          "path": "LumaUI/src/RadioGroup.cpp",
+          "physical_lines": 216,
+          "nonblank_lines": 203,
+          "blank_lines": 13,
+          "utf8_bytes": 8181,
+          "sha256": "3343a8835d9a4d11f7c7355d881b99b9417da2cc86656d62f5fafc416fc45ca4"
+        },
+        {
+          "path": "LumaUI/src/Rate.cpp",
+          "physical_lines": 149,
+          "nonblank_lines": 138,
+          "blank_lines": 11,
+          "utf8_bytes": 4421,
+          "sha256": "8deab748848515a3a2e72a8363a74e2fa3c93f96e95d3985e85a9a91492f0b92"
+        },
+        {
+          "path": "LumaUI/src/RenderContext.cpp",
+          "physical_lines": 1273,
+          "nonblank_lines": 1207,
+          "blank_lines": 66,
+          "utf8_bytes": 49012,
+          "sha256": "d81fc07020098cd58cbb6616bd6a1838c0655558107319ee65b938201d712113"
+        },
+        {
+          "path": "LumaUI/src/ResourceArchive.cpp",
+          "physical_lines": 325,
+          "nonblank_lines": 297,
+          "blank_lines": 28,
+          "utf8_bytes": 12092,
+          "sha256": "fe005dcfef2bb6ef5c44f15a8c235dec2c17619c1af18edfb22575122fcbd39a"
+        },
+        {
+          "path": "LumaUI/src/Resources.cpp",
+          "physical_lines": 277,
+          "nonblank_lines": 257,
+          "blank_lines": 20,
+          "utf8_bytes": 9785,
+          "sha256": "2eb0f90da55175d652112b3268603523f5f5932d92912bc26aee1983b65d0aa8"
+        },
+        {
+          "path": "LumaUI/src/ScrollViewer.cpp",
+          "physical_lines": 405,
+          "nonblank_lines": 367,
+          "blank_lines": 38,
+          "utf8_bytes": 13560,
+          "sha256": "9bc934b75b9a98917f27ad7ac117ed691146b1a9c79121b28c65f75eacb32253"
+        },
+        {
+          "path": "LumaUI/src/Selector.cpp",
+          "physical_lines": 29,
+          "nonblank_lines": 27,
+          "blank_lines": 2,
+          "utf8_bytes": 935,
+          "sha256": "a17b2f094d71146a812aa1a102f27caf6a90d8800da3a6bd240be8c1e8451aa8"
+        },
+        {
+          "path": "LumaUI/src/Separator.cpp",
+          "physical_lines": 133,
+          "nonblank_lines": 125,
+          "blank_lines": 8,
+          "utf8_bytes": 4586,
+          "sha256": "8c8f532d8fd40be3a1597b3f5d5cf2a6c3b034b9ffc6a4e0190e67bda2f7d250"
+        },
+        {
+          "path": "LumaUI/src/Slider.cpp",
+          "physical_lines": 1023,
+          "nonblank_lines": 972,
+          "blank_lines": 51,
+          "utf8_bytes": 39164,
+          "sha256": "5d07d7d542f131b4cc3f69bda1f3c788a2a261eb40052dfd6a2fcbe4d652f2e0"
+        },
+        {
+          "path": "LumaUI/src/Splitter.cpp",
+          "physical_lines": 667,
+          "nonblank_lines": 628,
+          "blank_lines": 39,
+          "utf8_bytes": 27659,
+          "sha256": "a9a8986bbb001da16765d4b91dcfa7d2080b96c27f4f14c4f77dca14be18952f"
+        },
+        {
+          "path": "LumaUI/src/SplitterPanel.cpp",
+          "physical_lines": 22,
+          "nonblank_lines": 20,
+          "blank_lines": 2,
+          "utf8_bytes": 540,
+          "sha256": "5db98cec2cfcb2c780755cd2bbe0163b1ab4062316704d5c1881d41ff137dcc3"
+        },
+        {
+          "path": "LumaUI/src/StackPanel.cpp",
+          "physical_lines": 69,
+          "nonblank_lines": 63,
+          "blank_lines": 6,
+          "utf8_bytes": 2639,
+          "sha256": "d58e8e7ef93fee6976a508c2b3b5772280466522aa232f1b7cd2cee95a5c9072"
+        },
+        {
+          "path": "LumaUI/src/TabControl.cpp",
+          "physical_lines": 1473,
+          "nonblank_lines": 1393,
+          "blank_lines": 80,
+          "utf8_bytes": 61158,
+          "sha256": "b0f9569b24c94df5a32b26d73df41956fb9e5253a3ed8c4bbcd9bbca08587c3f"
+        },
+        {
+          "path": "LumaUI/src/TabItem.cpp",
+          "physical_lines": 28,
+          "nonblank_lines": 27,
+          "blank_lines": 1,
+          "utf8_bytes": 786,
+          "sha256": "37feeebd96439590a330aa9870a17e9400d6ec17faea9c07079ffd426c3042a9"
+        },
+        {
+          "path": "LumaUI/src/TextBlock.cpp",
+          "physical_lines": 951,
+          "nonblank_lines": 885,
+          "blank_lines": 66,
+          "utf8_bytes": 32150,
+          "sha256": "714b4395b9aaf6bff55bf0d8c2773daebee0c3b252c33f540f64589fe4e9df9a"
+        },
+        {
+          "path": "LumaUI/src/TextBlockParagraph.cpp",
+          "physical_lines": 479,
+          "nonblank_lines": 451,
+          "blank_lines": 28,
+          "utf8_bytes": 17588,
+          "sha256": "f49c191e14ede7d2d3c0dd02e2deec5f164ddde83db63b136c2999df3def6c76"
+        },
+        {
+          "path": "LumaUI/src/TextBox.cpp",
+          "physical_lines": 3607,
+          "nonblank_lines": 3409,
+          "blank_lines": 198,
+          "utf8_bytes": 133547,
+          "sha256": "6e1e2936acbc28ebd34dee0525c4f8fe65a196991e8d7b6ca360b20cdb8a313c"
+        },
+        {
+          "path": "LumaUI/src/Theme.cpp",
+          "physical_lines": 223,
+          "nonblank_lines": 209,
+          "blank_lines": 14,
+          "utf8_bytes": 10794,
+          "sha256": "5f9b224d1f31e87726d8b2c5c0f077e442bcdae6faea6473aea960d8fedd3018"
+        },
+        {
+          "path": "LumaUI/src/Timeline.cpp",
+          "physical_lines": 174,
+          "nonblank_lines": 166,
+          "blank_lines": 8,
+          "utf8_bytes": 7073,
+          "sha256": "99bbef0279565dcd0ab3b8b740d4dafe0be98bf97dcdd34f3e9a858e60e7027a"
+        },
+        {
+          "path": "LumaUI/src/TimelineItem.cpp",
+          "physical_lines": 57,
+          "nonblank_lines": 53,
+          "blank_lines": 4,
+          "utf8_bytes": 2126,
+          "sha256": "19cd6d72b685c37e891fb8060d2d5bc7e53011703aae25528de96909d99f2d6a"
+        },
+        {
+          "path": "LumaUI/src/ToggleButton.cpp",
+          "physical_lines": 23,
+          "nonblank_lines": 21,
+          "blank_lines": 2,
+          "utf8_bytes": 514,
+          "sha256": "0608805d4323025fa9257ae53cc286390a41fc2044c61fa151f72c49a1fde944"
+        },
+        {
+          "path": "LumaUI/src/ToggleSwitch.cpp",
+          "physical_lines": 215,
+          "nonblank_lines": 201,
+          "blank_lines": 14,
+          "utf8_bytes": 8766,
+          "sha256": "08cd3c4e0a0e61777895a50c44e17ca506e0e0966f3c2b1b8732e03c5a9e4823"
+        },
+        {
+          "path": "LumaUI/src/ToolTip.cpp",
+          "physical_lines": 76,
+          "nonblank_lines": 71,
+          "blank_lines": 5,
+          "utf8_bytes": 2787,
+          "sha256": "8f03a773e3c38eaf6baac9590066acd6e7b22f490b5304404fe6bd4a373310de"
+        },
+        {
+          "path": "LumaUI/src/TrayIcon.cpp",
+          "physical_lines": 364,
+          "nonblank_lines": 339,
+          "blank_lines": 25,
+          "utf8_bytes": 12291,
+          "sha256": "384f961f7b16ac5e7f0e51b657860604c7ce26530341355edc2eecaec2d1641c"
+        },
+        {
+          "path": "LumaUI/src/TreeView.cpp",
+          "physical_lines": 1228,
+          "nonblank_lines": 1152,
+          "blank_lines": 76,
+          "utf8_bytes": 42440,
+          "sha256": "920900d5d33902ea2ae1045763eb2775c18ce11cca84d54dd0b67276dc994cee"
+        },
+        {
+          "path": "LumaUI/src/UIElement.cpp",
+          "physical_lines": 571,
+          "nonblank_lines": 505,
+          "blank_lines": 66,
+          "utf8_bytes": 19025,
+          "sha256": "d079b02678614e3ec4eda7f9d692697f066a97114fdc2e9c68055eeaa968436c"
+        },
+        {
+          "path": "LumaUI/src/Watermark.cpp",
+          "physical_lines": 67,
+          "nonblank_lines": 63,
+          "blank_lines": 4,
+          "utf8_bytes": 2247,
+          "sha256": "196565bcd734e4ca20fe9886fdaf09a1794562aa6ea9ee00bae5c5423d9b46e2"
+        },
+        {
+          "path": "LumaUI/src/Window.cpp",
+          "physical_lines": 3645,
+          "nonblank_lines": 3461,
+          "blank_lines": 184,
+          "utf8_bytes": 145944,
+          "sha256": "1391f2616d12f3e3d59ac6c4ad370ccc63856f7d5b82062490da6355d52626d2"
+        },
+        {
+          "path": "LumaUI/src/WindowAssets.cpp",
+          "physical_lines": 29,
+          "nonblank_lines": 27,
+          "blank_lines": 2,
+          "utf8_bytes": 930,
+          "sha256": "46be139eb2554bced28558ac5a4ddda4e471c6c696f9b07e2822e563660f5f3c"
+        },
+        {
+          "path": "LumaUI/src/WindowBadges.cpp",
+          "physical_lines": 55,
+          "nonblank_lines": 50,
+          "blank_lines": 5,
+          "utf8_bytes": 1509,
+          "sha256": "6a3c729c58d5ecebbee9788cd05ebc139c996dea4e6f80c24abed38bc30ba9df"
+        },
+        {
+          "path": "LumaUI/src/WindowFloatPanels.cpp",
+          "physical_lines": 631,
+          "nonblank_lines": 605,
+          "blank_lines": 26,
+          "utf8_bytes": 22365,
+          "sha256": "81ee14eb0a42a6c15944b45f91df6e851693848bd5fd796655bd26398b92b8f5"
+        },
+        {
+          "path": "LumaUI/src/WindowFloatPresentations.cpp",
+          "physical_lines": 188,
+          "nonblank_lines": 182,
+          "blank_lines": 6,
+          "utf8_bytes": 7550,
+          "sha256": "0cd1b42eaed0696ea3f3346dee4c2487de9a6b613cd904da69340f689155f3df"
+        },
+        {
+          "path": "LumaUI/src/WindowSystemMenu.cpp",
+          "physical_lines": 226,
+          "nonblank_lines": 212,
+          "blank_lines": 14,
+          "utf8_bytes": 9657,
+          "sha256": "00d3279d6858eb85696f41d32d858a2a8ff42c2c5da8b608bcb938621c3ad9a1"
+        },
+        {
+          "path": "LumaUI/src/WrapPanel.cpp",
+          "physical_lines": 556,
+          "nonblank_lines": 527,
+          "blank_lines": 29,
+          "utf8_bytes": 19857,
+          "sha256": "f3e5c62eb297c7daf87707a6eccf319fb5078d64c011b9d18246802a7ce605a8"
+        },
+        {
+          "path": "LumaUI/src/XamlReader.cpp",
+          "physical_lines": 2874,
+          "nonblank_lines": 2738,
+          "blank_lines": 136,
+          "utf8_bytes": 130528,
+          "sha256": "e230628af91fbe0ded2b8a388c2a4d86fa71033a5b489968829b2a880ba803bc"
+        },
+        {
+          "path": "LumaUI/src/XamlValidation.cpp",
+          "physical_lines": 188,
+          "nonblank_lines": 184,
+          "blank_lines": 4,
+          "utf8_bytes": 7086,
+          "sha256": "019a6a3d29f87501126ff111127b9f328db0ac634a24bee74fe6550974cfe8d8"
+        },
+        {
+          "path": "LumaUI/src/XamlValidation.h",
+          "physical_lines": 9,
+          "nonblank_lines": 8,
+          "blank_lines": 1,
+          "utf8_bytes": 262,
+          "sha256": "3fe7b9c424c3b35c6bed6a232b09609536720e470ff57d244e7195ead7ced9dc"
+        }
+      ]
+    },
+    "excluded_map_data": {
+      "summary": {
+        "files": 1,
+        "physical_lines": 2292,
+        "nonblank_lines": 2288,
+        "blank_lines": 4,
+        "utf8_bytes": 225090
+      },
+      "files": [
+        {
+          "path": "Examples/LumaDemo/MapDemoData.cpp",
+          "physical_lines": 2292,
+          "nonblank_lines": 2288,
+          "blank_lines": 4,
+          "utf8_bytes": 225090,
+          "sha256": "deefc61180b97554963392d0ef819dd6b9796b8ba78567b5add29213e4ffe5c8"
+        }
+      ]
+    },
+    "all_primary_cpp_including_map_data": {
+      "files": 273,
+      "physical_lines": 86852,
+      "nonblank_lines": 80790,
+      "blank_lines": 6062,
+      "utf8_bytes": 3250500
+    },
+    "xaml": {
+      "method": "Count each byte-identical layout once; retain the first path in lexicographic order and identify excluded copies explicitly.",
+      "distinct_summary": {
+        "files": 3,
+        "physical_lines": 2764,
+        "nonblank_lines": 2764,
+        "blank_lines": 0,
+        "utf8_bytes": 232402
+      },
+      "all_files_summary": {
+        "files": 4,
+        "physical_lines": 5454,
+        "nonblank_lines": 5454,
+        "blank_lines": 0,
+        "utf8_bytes": 459262
+      },
+      "files": [
+        {
+          "path": "Examples/HelloLuma/MainWindow.xaml",
+          "physical_lines": 9,
+          "nonblank_lines": 9,
+          "blank_lines": 0,
+          "utf8_bytes": 724,
+          "sha256": "66fd2d8ad18c841152f57584faed85ea8af443caaf9ba0a06dd3008d1b6eda43"
+        },
+        {
+          "path": "Examples/LumaDemo/MainWindow.xaml",
+          "physical_lines": 2690,
+          "nonblank_lines": 2690,
+          "blank_lines": 0,
+          "utf8_bytes": 226860,
+          "sha256": "1afa8d5ff74b24b88d3f409d88a0cf106b2eddb91003f9e92ce46e8b2e4b608e"
+        },
+        {
+          "path": "LumaDesigner/DesignerSample.xaml",
+          "physical_lines": 65,
+          "nonblank_lines": 65,
+          "blank_lines": 0,
+          "utf8_bytes": 4818,
+          "sha256": "fef1e4f346744c3f19f9bd9a6ca30acb625bab11fac03266cfd887566a32bc0e"
+        }
+      ],
+      "duplicate_copies": [
+        {
+          "path": "Examples/LumaDemo/Resources/MainPackageInput/MainWindow.xaml",
+          "physical_lines": 2690,
+          "nonblank_lines": 2690,
+          "blank_lines": 0,
+          "utf8_bytes": 226860,
+          "sha256": "1afa8d5ff74b24b88d3f409d88a0cf106b2eddb91003f9e92ce46e8b2e4b608e",
+          "duplicate_of": "Examples/LumaDemo/MainWindow.xaml"
+        }
+      ]
+    },
+    "interpretation": "Current retained source snapshot, not cumulative AI output, unique statements, executable lines, or proof of line authorship."
+  },
+  "conversation": {
+    "status": "unavailable",
+    "user_message_count": null,
+    "non_whitespace_characters": null,
+    "word_count": null,
+    "reason": "The complete raw project conversation history is unavailable. Visible excerpts, retrieval summaries, release notes and code cannot substitute for the user's original descriptions."
+  },
+  "lifetime_generated_code": {
+    "status": "unavailable",
+    "physical_lines": null,
+    "characters": null,
+    "reason": "The current tree does not contain every historical model output, including discarded, replaced and deleted code."
+  }
+}

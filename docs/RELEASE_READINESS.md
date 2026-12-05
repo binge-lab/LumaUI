@@ -1,5 +1,11 @@
 # v1.20.16 发布就绪评估
 
+v1.20.28 增量：Button 主题文字／背景配对、Split 状态色，以及 Glass Caption 的连续背景。当前实际验证和原生验收边界见 [THEME_BUTTON_GLASS_CAPTION_V12028](THEME_BUTTON_GLASS_CAPTION_V12028.md)。Glass 开启时三键符号与跟踪由 Window 宿主实现；Windows 命令与 HTMAXBUTTON 语义保留，Snap 仍需实机验证。
+
+v1.20.27 增量：Windows 原生 Caption 三键、统一 LumaUI 窗口系统菜单，以及普通按钮无 focus 描边。DWM 原生绘制和 Snap 的实际效果需要 Windows 10/11 验收；当前执行范围见 [NATIVE_CAPTION_MENU_V12027](NATIVE_CAPTION_MENU_V12027.md)。
+
+v1.20.26 增量：Demo 标题栏四按钮调整、真实 Icon 的语义点击和视觉状态、LumaUI PopupMenu，以及 Tooltip 结构版本兼容修复。实际验证见 [CAPTION_MENU_TOOLTIP_V12026](CAPTION_MENU_TOOLTIP_V12026.md)。原生 Windows 构建与 GUI 仍待执行。
+
 v1.20.25 修复：新增 Caption 状态查询避开 windowsx.h 同名宏；两种包含顺序和原版负向对照纳入回归。详见 [WINDOWS_MACRO_FIX_V12025](WINDOWS_MACRO_FIX_V12025.md)。本版仍未执行原生 Windows SDK / MSBuild 构建，不把便携宏验证视为完整 Windows 构建通过。
 
 v1.20.24 增量：Window.Caption、CaptionHitTest、系统菜单与窗口命令、Demo 真居中标题和 About 对话框、Designer 内容槽支持。实际验证见 [VERIFICATION_V12024](VERIFICATION_V12024.md)。原生 Windows 构建和 GUI 尚未验收。

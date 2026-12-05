@@ -1,10 +1,21 @@
-# 已知边界（更新至 v1.20.25）
+# 已知边界（更新至 v1.20.28）
+
+## v1.20.28 的 Button 与 Glass Caption
+
+默认 Button 前景按有效填充选择，显式 Foreground 保持用户设置。任意图片／复杂渐变以及未知桌面内容上的每个像素对比度不属于主题配对保证；测试覆盖范围见本版说明。
+
+纯 Win32 DWM Caption 颜色接口不能接收 LumaUI 自研模糊位图。Glass 开启时三键采用 Window 宿主绘制与指针跟踪，保持非客户区命中和 Windows 命令；Glass 关闭恢复原生 DWM。该模式不声称与 Windows 系统按钮每个像素一致，不引入 Windows App SDK 或系统 backdrop。真实 Windows 合成、缩放、Snap、辅助功能与交互仍须原生验收。
+
+[本版实现与验证](THEME_BUTTON_GLASS_CAPTION_V12028.md)。下面旧版本条目按当时版本阅读；v1.20.27 中“运行时三键始终由 DWM 绘制”在 Glass 模式下已被本版取代。
 
 | 领域 | 当前边界 |
 |---|---|
 | 发布状态 | 无真实Windows构建/GUI记录；不保证生产可用性，不附未经验证二进制 |
+| Tooltip | 使用现有系统 tracking tooltip；已修复 TOOLINFO 结构版本兼容和注册失败处理，真实 Common Controls 显示、DPI 与像素仍需 Windows 验收 |
 | Caption 查询接口迁移 | v1.20.24 的 IsMinimized / IsMaximized 与 windowsx.h 宏冲突；v1.20.25 改为 IsWindowMinimized / IsWindowMaximized，调用方需同步改名并全量重编 |
-| 自定义 Caption | Window.Caption 仅用于 CustomCaption=True；自定义非聚焦交互控件需标记 CaptionHitTest=Client。使用普通自绘按钮，未实现 Windows 11 最大化悬停 Snap Layout；真实 Windows 消息、系统菜单、DPI 和像素仍待原生验收 |
+| 自定义 Caption | SystemCaptionButtons 为显式启用项，需 CustomCaption=True 和具备系统 Caption／菜单样式的顶层窗口。Glass 关闭由 Windows/DWM 绘制和跟踪；Glass 开启由 Window 在同一毛玻璃表面绘制标准符号并跟踪非客户区点击，保留系统命令。当前环境没有原生 DWM 像素、Win11 Snap、DPI／远程桌面 GUI 验收记录。设计器离屏预览仅保留系统按钮占位，实际三键见运行窗口 |
+| 窗口系统菜单 | 用 LumaUI PopupMenu 呈现系统菜单的文字、状态与文字子菜单；原生 owner-draw／纯位图且无文字的自定义菜单项不能映射到当前文字菜单控件。弹出层受当前 Window 客户区约束 |
+| 按钮焦点 | 普通 Button 家族不显示 focus 描边，但仍接收键盘焦点和键盘触发；原正常 Border 保留。复选框、Classic Radio、开关指示器及输入控件的 focus 规则独立保留 |
 | 代码编辑 | v1.20.22 的 TextBox / Edit 代码模式与 CodeEditor 提供词法高亮、折叠和重缩进；没有编译执行、LSP、语义诊断或完整 AST 格式化。代码模式不软换行，密码/数字/掩码模式不能同时使用 |
 | 代码格式化 | 保留原有换行及行内内容；保护字符串、注释、宏、HTML 混合内容和已识别的预格式化区域。HTML 外部 CSS / class 的 white-space 语义不能完整推断；不承诺任意 HTML 渲染等价。结构不完整时可拒绝格式化并保留原文，详见 CODE_EDITING_V12022.md |
 | Designer | v1.20.18已支持工具箱拖放、Canvas拖动缩放和属性回写；未实现多选对齐、缩放倍率、事件代码生成、数据服务设计；原生GUI仍待验收，见DESIGNER.md |

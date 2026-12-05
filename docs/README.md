@@ -1,4 +1,40 @@
-# LumaUI 文档入口（v1.20.25）
+# LumaUI 文档入口（v1.20.29）
+
+## GitHub 项目首页与使用指南
+
+- [中文首页](../readme.md) · [English](../readme_en.md)
+- [开发过程与项目统计](PROJECT_STATS.md) · [Development process and statistics](PROJECT_STATS_EN.md)
+- [控件示例](COMPONENTS.md) · [Component examples](COMPONENTS_EN.md)
+- [Designer 使用指南](DESIGNER_GUIDE.md) · [Designer guide](DESIGNER_GUIDE_EN.md)
+- [截图维护](SCREENSHOTS.md) · [Screenshot maintenance](SCREENSHOTS_EN.md)
+
+
+## v1.20.29：标题栏图标按钮跟随主题
+
+- [Button.Icon、窗口动作、焦点与 Glass](CAPTION_THEME_BUTTONS_V12029.md)
+- [本版验证记录](VERIFICATION_V12029.md)
+- [本版改动清单](CHANGED_FILES_V12029.md)
+
+Demo 右侧采用 LumaUI 图标按钮；正常背景透明，状态与图标颜色随主题更新。系统原生按钮模式继续保留为可选能力。下方各版本记录保留其历史含义。
+
+## v1.20.28：Button 主题配色与 Glass Caption
+
+- [实现、验证与兼容性](THEME_BUTTON_GLASS_CAPTION_V12028.md)
+- [完整改动清单](CHANGED_FILES_V12028.md)
+- [当前 Caption 接入说明](CUSTOM_CAPTION_V12024.md)
+
+普通按钮默认前景与最终背景成对解析。Glass 下的系统三键区域复用 LumaUI 毛玻璃；关闭 Glass 时恢复原生 DWM 绘制。下面的旧版本条目保留历史含义。
+
+## v1.20.27 Windows 原生三键与 LumaUI 系统菜单
+
+- [原生 Caption、统一系统菜单、按钮无 focus 描边及验证](NATIVE_CAPTION_MENU_V12027.md)
+- [当前 Caption 使用说明](CUSTOM_CAPTION_V12024.md)
+- [本版文件改动清单](CHANGED_FILES_V12027.md)
+
+## v1.20.26 Caption 菜单与 Tooltip
+
+- [四按钮、Icon 语义点击、LumaUI 菜单与 Tooltip 兼容修复](CAPTION_MENU_TOOLTIP_V12026.md)
+- [本版文件改动清单](CHANGED_FILES_V12026.md)
 
 ## v1.20.25 Windows SDK 编译修复
 

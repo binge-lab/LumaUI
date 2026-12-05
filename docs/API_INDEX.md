@@ -1,4 +1,4 @@
-# 当前公开 API 源码索引（v1.20.25）
+# 当前公开 API 源码索引（v1.20.28）
 
 由 `Tools/GenerateApiIndex.py` 从当前公开头文件生成。这里只列本类公开声明的方法名/回调签名；继承方法请看基类。方法名不是 XAML/Binding 属性承诺。内部重写、默认参数与所有权以链接头文件为准。
 
@@ -81,7 +81,7 @@
 | **Grid** · [Grid.h](../LumaUI/include/LumaUI/UI/Grid.h) | — | `ActualColumnSize`, `ActualRowSize`, `ColumnLength`, `Columns`, `Padding`, `RowLength`, `Rows` |
 | **GroupBox** · [GroupBox.h](../LumaUI/include/LumaUI/UI/GroupBox.h) | — | `Header` |
 | **IconDefinition** · [Icon.h](../LumaUI/include/LumaUI/UI/Icon.h) | — | — |
-| **Icon** · [Icon.h](../LumaUI/include/LumaUI/UI/Icon.h) | — | `Data`, `IconName`, `IconSize`, `Rotation`, `Spin` |
+| **Icon** · [Icon.h](../LumaUI/include/LumaUI/UI/Icon.h) | `SetClickHandler` | `AcceptsPointerAction`, `Data`, `HoverColor`, `IconName`, `IconSize`, `PressedColor`, `QueryCursor`, `Rotation`, `Spin` |
 | **ImageControl** · [ImageControl.h](../LumaUI/include/LumaUI/UI/ImageControl.h) | — | `GetImageAlignmentX`, `GetImageAlignmentY`, `ImageOpacity`, `Interpolation`, `IsLoaded`, `IsSourceLoaded`, `PixelHeight`, `PixelWidth`, `Source`, `Stretch` |
 | **ItemsControl** · [ItemsControl.h](../LumaUI/include/LumaUI/UI/ItemsControl.h) | — | `FontSize`, `ItemAt`, `ItemCount`, `ItemHeight` |
 | **IListViewSource** · [ListView.h](../LumaUI/include/LumaUI/UI/ListView.h) | — | `GetItemDescription`, `GetItemIcon`, `GetItemText`, `ItemCount` |
@@ -128,7 +128,7 @@
 | **Watermark** · [Watermark.h](../LumaUI/include/LumaUI/UI/Watermark.h) | — | `Inherit` |
 | **WrapPanel** · [WrapPanel.h](../LumaUI/include/LumaUI/UI/WrapPanel.h) | — | `GetOrientation`, `HorizontalSpacing`, `ItemHeight`, `ItemWidth`, `Padding`, `VerticalSpacing` |
 | **WindowOptions** · [Window.h](../LumaUI/include/LumaUI/Window/Window.h) | — | — |
-| **Window** · [Window.h](../LumaUI/include/LumaUI/Window/Window.h) | `SetCaptionChangedHandler` | `ActiveModalPanel`, `Animations`, `AssetBaseDirectory`, `AssetResources`, `AutomationRootAt`, `AutomationRootCount`, `BackColor`, `Background`, `BadgeAt`, `BadgeCount`, `CaptionContent`, `CaptionHeight`, `CheckAccess`, `ClientDipToScreen`, `Content`, `CurrentFps`, `CurrentRenderPassId`, `DipToPixelsValue`, `Dpi`, `DpiScale`, `ElementScreenRect`, `FindName`, `FloatPanelAt`, `FloatPanelCount`, `FloatPanelViewport`, `FocusTransitionAnimating`, `FocusedElement`, `FpsOverlayEnabled`, `FrostedGlassBlurRadius`, `FrostedGlassCacheMargin`, `FrostedGlassCaptureExclusionActive`, `FrostedGlassEnabled`, `FrostedGlassGpuAccelerated`, `FrostedGlassInteractiveFps`, `FrostedGlassMoveResizeModeValue`, `FrostedGlassOutlineThickness`, `FrostedGlassPreferGpu`, `FrostedGlassQualityMode`, `FrostedGlassTint`, `FrostedGlassWorkerActive`, `FrostedGlassWorkerBusy`, `Handle`, `HasModal`, `HasPopup`, `HasThemeAccentOverride`, `HitTestScreenPoint`, `IsPopupOpenFor`, `IsVisible`, `IsWindowMaximized`, `IsWindowMinimized`, `LastFrameMs`, `OwnerHandle`, `PixelsToDipValue`, `PlacementTargetViewport`, `PopupContent`, `QuitOnClose`, `ResolveAssetPath`, `Resources`, `ScreenPixelToClientDip`, `Theme`, `ThemeColorValue`, `ThemePaletteValue`, `Title` |
+| **Window** · [Window.h](../LumaUI/include/LumaUI/Window/Window.h) | `SetCaptionChangedHandler` | `ActiveModalPanel`, `Animations`, `AssetBaseDirectory`, `AssetResources`, `AutomationRootAt`, `AutomationRootCount`, `BackColor`, `Background`, `BadgeAt`, `BadgeCount`, `CaptionContent`, `CaptionHeight`, `CheckAccess`, `ClientDipToScreen`, `Content`, `CurrentFps`, `CurrentRenderPassId`, `DipToPixelsValue`, `Dpi`, `DpiScale`, `ElementScreenRect`, `FindName`, `FloatPanelAt`, `FloatPanelCount`, `FloatPanelViewport`, `FocusTransitionAnimating`, `FocusedElement`, `FpsOverlayEnabled`, `FrostedGlassBlurRadius`, `FrostedGlassCacheMargin`, `FrostedGlassCaptureExclusionActive`, `FrostedGlassEnabled`, `FrostedGlassGpuAccelerated`, `FrostedGlassInteractiveFps`, `FrostedGlassMoveResizeModeValue`, `FrostedGlassOutlineThickness`, `FrostedGlassPreferGpu`, `FrostedGlassQualityMode`, `FrostedGlassTint`, `FrostedGlassWorkerActive`, `FrostedGlassWorkerBusy`, `Handle`, `HasModal`, `HasPopup`, `HasThemeAccentOverride`, `HitTestScreenPoint`, `IsPopupOpenFor`, `IsVisible`, `IsWindowMaximized`, `IsWindowMinimized`, `LastFrameMs`, `OwnerHandle`, `PixelsToDipValue`, `PlacementTargetViewport`, `PopupContent`, `QuitOnClose`, `ResolveAssetPath`, `Resources`, `ScreenPixelToClientDip`, `SystemCaptionButtons`, `SystemCaptionButtonsBounds`, `SystemCaptionButtonsComposited`, `SystemCaptionButtonsWidth`, `Theme`, `ThemeColorValue`, `ThemePaletteValue`, `Title` |
 | **XamlDiagnostic** · [XamlReader.h](../LumaUI/include/LumaUI/Xaml/XamlReader.h) | — | — |
 | **XamlWindowLoadOptions** · [XamlReader.h](../LumaUI/include/LumaUI/Xaml/XamlReader.h) | — | — |
 | **XamlReader** · [XamlReader.h](../LumaUI/include/LumaUI/Xaml/XamlReader.h) | — | — |
@@ -152,6 +152,7 @@
 | [DatePicker.cpp](../LumaUI/src/DatePicker.cpp) | `Date`, `Value` |
 | [FloatPanel.cpp](../LumaUI/src/FloatPanel.cpp) | `AutoHide`, `AutoHideState`, `IsAutoHidden`, `IsOpen` |
 | [FloatPanelDrawer.cpp](../LumaUI/src/FloatPanelDrawer.cpp) | `IsOpen` |
+| [Icon.cpp](../LumaUI/src/Icon.cpp) | `HoverColor`, `PressedColor` |
 | [ImageControl.cpp](../LumaUI/src/ImageControl.cpp) | `Source` |
 | [ListView.cpp](../LumaUI/src/ListView.cpp) | `SelectedIndex`, `SelectedItem` |
 | [Navigation.cpp](../LumaUI/src/Navigation.cpp) | `Collapsed`, `InlineCollapsed`, `Mode`, `OpenKeys`, `SelectedKey`, `SelectedKeys` |
