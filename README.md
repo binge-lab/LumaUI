@@ -261,14 +261,14 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### Icons
 
-<img src="./Images/icons.png" />
+<img src="./Images/Icons.png" />
 
 #### FloatPanel
 
-<img src="./Images/floatpanel-1.png" />
-<img src="./Images/floatpanel-2.png" />
-<img src="./Images/floatpanel-3.png" />
-<img src="./Images/floatpanel-4.png" />
+<img src="./Images/FloatPanel-1.png" />
+<img src="./Images/FloatPanel-2.png" />
+<img src="./Images/FloatPanel-3.png" />
+<img src="./Images/FloatPanel-4.png" />
 
 #### CheckBox
 
@@ -276,23 +276,23 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### Radio
 
-<img src="./Images/radiobutton.png" />
+<img src="./Images/Radio.png" />
 
 #### Toggle
 
-<img src="./Images/toggleswitch.png" />
+<img src="./Images/Toggleswitch.png" />
 
 #### Input
 
-<img src="./Images/input.png" />
-<img src="./Images/input-2.png" />
-<img src="./Images/input-3.png" />
-<img src="./Images/input-4.png" />
-<img src="./Images/input-5.png" />
+<img src="./Images/Input-1.png" />
+<img src="./Images/Input-2.png" />
+<img src="./Images/Input-3.png" />
+<img src="./Images/Input-4.png" />
+<img src="./Images/Input-5.png" />
 
-#### Combox
+#### ComboBox
 
-<img src="./Images/combox.png" />
+<img src="./Images/Combobox.png" />
 
 #### ListView
 
@@ -302,11 +302,11 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### Badge
 
-<img src="./Images/badge.png" />
+<img src="./Images/Badge.png" />
 
 #### TreeView
 
-<img src="./Images/treeview.png" />
+<img src="./Images/Treeview.png" />
 
 #### Slider
 
@@ -330,13 +330,13 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### WrapPanel
 
-<img src="./Images/WrapPanel.png" />
+<img src="./Images/WrapPanel-1.png" />
 <img src="./Images/WrapPanel-2.png" />
 <img src="./Images/WrapPanel-3.png" />
 
 #### Map
 
-<img src="./Images/map.png" />
+<img src="./Images/Map.png" />
 
 #### Watermark
 
