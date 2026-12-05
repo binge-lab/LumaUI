@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./images/branding/lumaui-banner-zh.svg" alt="LumaUI：用 C++ 与 XAML 构建 Windows 桌面界面" width="100%">
+  <img src="./Images/branding/lumaui-banner-zh.svg" alt="LumaUI：用 C++ 与 XAML 构建 Windows 桌面界面" width="100%">
 </p>
 
 <h1 align="center">LumaUI</h1>
@@ -146,7 +146,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int showCommand)
 
 ## 🎨 主题与 Glass
 
-![10 套主题的实际源码配色及切换用法](images/diagrams/theme-palette.svg)
+![10 套主题的实际源码配色及切换用法](Images/diagrams/theme-palette.svg)
 
 *上图从 `Theme.cpp` 的色值生成，展示 WindowBack、Surface、Accent、Focus 和文字色；它是配色说明图。*
 
@@ -159,7 +159,7 @@ window.ClearThemeAccent(); // Restore the selected theme's default accent.
 主题枚举：`Dark`、`Light`、`OceanBlue`、`NeonViolet`、`CrimsonEmber`、`MintTeal`、`SunsetSurf`、`OrchidHaze`、`SolarBloom`、`PearlSilk`。
 
 <!-- LUMA:THEMES:BEGIN -->
-**已采集 0/10 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](images/capture-result.json)。
+**已采集 0/10 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](Images/capture-result.json)。
 <!-- LUMA:THEMES:END -->
 
 <img src="./Images/theme_dark.png">
@@ -181,7 +181,7 @@ Demo 使用 `Button.Icon` 实现最小化、最大化／还原和关闭：正常
 <img src="./Images/glass-oecan-blue.png">
 
 <!-- LUMA:GLASS:BEGIN -->
-**已采集 0/1 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](images/capture-result.json)。
+**已采集 0/1 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](Images/capture-result.json)。
 <!-- LUMA:GLASS:END -->
 
 ## 📦 控件与使用示例
@@ -198,7 +198,7 @@ Demo 使用 `Button.Icon` 实现最小化、最大化／还原和关闭：正常
 每个示例的用途、最小代码、Demo 位置和操作说明都整理在 [控件使用指南](docs/COMPONENTS.md)。辅助 Item 类型随所属控件介绍；`AutoComplete` 为兼容入口，新的建议输入使用 TextBox Suggestions。
 
 <!-- LUMA:CONTROLS:BEGIN -->
-**已采集 0/57 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](images/capture-result.json)。
+**已采集 0/57 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](Images/capture-result.json)。
 <!-- LUMA:CONTROLS:END -->
 
 <a id="designer"></a>
@@ -207,7 +207,7 @@ Demo 使用 `Button.Icon` 实现最小化、最大化／还原和关闭：正常
 
 LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器放在同一工作台，提供 **6 类、40 个控件／布局模板**。
 
-![Designer 的新建、拖放、编辑、预览和保存流程](images/diagrams/designer-workflow.svg)
+![Designer 的新建、拖放、编辑、预览和保存流程](Images/diagrams/designer-workflow.svg)
 
 <img src="./Images/designer.png" />
 1. 运行 **LumaDesigner**，打开示例或按 **Ctrl+N** 新建。
@@ -219,14 +219,14 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 **应用与保存相互独立**：建议先成功应用，再保存。Grid / StackPanel 中的位置由布局计算；自由拖动位置针对 Canvas。Designer 保存布局，业务回调仍由 C++ 注册。
 
 <!-- LUMA:DESIGNER:BEGIN -->
-**已采集 0/6 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](images/capture-result.json)。
+**已采集 0/6 项真实界面。** 图片已附使用说明；其余项目仍待采集。详见 [采集记录](Images/capture-result.json)。
 <!-- LUMA:DESIGNER:END -->
 
 [阅读 Designer 完整使用指南 →](docs/DESIGNER_GUIDE.md)
 
 ## 🏗 项目结构
 
-![LumaUI 从应用和 XAML 到 Win32 渲染的结构](images/diagrams/runtime-stack.svg)
+![LumaUI 从应用和 XAML 到 Win32 渲染的结构](Images/diagrams/runtime-stack.svg)
 
 | 目录 | 内容 |
 |---|---|
@@ -235,7 +235,7 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 | `LumaDesigner/` | 可视化布局编辑工具 |
 | `Examples/LumaDemo/` | 控件 Gallery 与交互示例 |
 | `Examples/HelloLuma/` | 最小源代码示例 |
-| `images/` | 项目视觉、说明图、主题／Glass／控件／Designer 截图及采集清单 |
+| `Images/` | 项目视觉、说明图、主题／Glass／控件／Designer 截图及采集清单 |
 | `docs/` | 使用指南、API、资源、版本与验证记录 |
 | `Tools/`、`Tests/` | 资源、构建、截图和定向回归工具 |
 
@@ -378,6 +378,6 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 | 微信支付 | PayPal |
 |:---:|:---:|
-| <a href="images/donate/wechat-qr.webp"><img src="images/donate/wechat-qr.webp" alt="微信支付打赏二维码" width="260"></a> | <a href="images/donate/paypal-qr.webp"><img src="images/donate/paypal-qr.webp" alt="PayPal 打赏二维码" width="260"></a> |
+| <a href="Images/donate/wechat-qr.webp"><img src="Images/donate/wechat-qr.webp" alt="微信支付打赏二维码" width="260"></a> | <a href="Images/donate/paypal-qr.webp"><img src="Images/donate/paypal-qr.webp" alt="PayPal 打赏二维码" width="260"></a> |
 
 点击二维码可查看原图。

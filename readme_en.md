@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./images/branding/lumaui-banner-en.svg" alt="LumaUI: native Windows interfaces with C++ and XAML" width="100%">
+  <img src="./Images/branding/lumaui-banner-en.svg" alt="LumaUI: native Windows interfaces with C++ and XAML" width="100%">
 </p>
 
 <h1 align="center">LumaUI</h1>
@@ -146,7 +146,7 @@ Set the working directory to the folder containing `MainWindow.xaml`, or supply 
 
 ## 🎨 Themes and Glass
 
-![Source colors and usage for all ten built-in themes](images/diagrams/theme-palette.svg)
+![Source colors and usage for all ten built-in themes](Images/diagrams/theme-palette.svg)
 
 *This palette diagram is generated from `Theme.cpp`. It shows WindowBack, Surface, Accent, Focus and text colors.*
 
@@ -159,7 +159,7 @@ window.ClearThemeAccent(); // Restore the selected theme's default accent.
 Available themes: `Dark`, `Light`, `OceanBlue`, `NeonViolet`, `CrimsonEmber`, `MintTeal`, `SunsetSurf`, `OrchidHaze`, `SolarBloom` and `PearlSilk`.
 
 <!-- LUMA:THEMES:BEGIN -->
-**0/10 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](images/capture-result.json).
+**0/10 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](Images/capture-result.json).
 <!-- LUMA:THEMES:END -->
 
 ### Application-owned Glass and captions
@@ -174,7 +174,7 @@ Glass uses LumaUI's own desktop-capture and blur pipeline. Automatic refreshes a
 The Demo uses `Button.Icon` for Minimize, Maximize/Restore and Close. Normal backgrounds remain transparent; icons and interaction states follow the theme through the same rendering path with Glass on or off. Window state changes synchronize the Maximize/Restore icon, and nonfocusable caption actions preserve editor focus. Native `SystemCaptionButtons` remains available as a separate mode. See [Caption icon buttons](docs/CAPTION_THEME_BUTTONS_V12029.md) for integration and the Windows 11 Snap-menu boundary, and [Glass refresh behavior](docs/GLASS_EVENT_REFRESH_V12023.md) (Chinese).
 
 <!-- LUMA:GLASS:BEGIN -->
-**0/1 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](images/capture-result.json).
+**0/1 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](Images/capture-result.json).
 <!-- LUMA:GLASS:END -->
 
 ## 📦 Components and examples
@@ -191,7 +191,7 @@ The Demo uses `Button.Icon` for Minimize, Maximize/Restore and Close. Normal bac
 The [component guide](docs/COMPONENTS_EN.md) provides purpose, minimal code, Demo locations and usage instructions. Helper Item types are documented with their owning controls. `AutoComplete` remains a compatibility entry point; use TextBox Suggestions for new suggestion inputs.
 
 <!-- LUMA:CONTROLS:BEGIN -->
-**0/57 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](images/capture-result.json).
+**0/57 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](Images/capture-result.json).
 <!-- LUMA:CONTROLS:END -->
 
 <a id="designer"></a>
@@ -200,7 +200,7 @@ The [component guide](docs/COMPONENTS_EN.md) provides purpose, minimal code, Dem
 
 LumaDesigner combines a toolbox, design surface, structure tree, property list and XAML editor. The current toolbox contains **40 control/layout templates in six categories**.
 
-![Designer workflow: create, place, edit, preview and save](images/diagrams/designer-workflow.svg)
+![Designer workflow: create, place, edit, preview and save](Images/diagrams/designer-workflow.svg)
 
 1. Run **LumaDesigner**, open the sample or press **Ctrl+N** to create a document.
 2. Drag controls from the toolbox. Direct Canvas children can be moved freely; the lower-right handle changes width and height.
@@ -211,14 +211,14 @@ LumaDesigner combines a toolbox, design surface, structure tree, property list a
 **Applying and saving are separate operations.** Apply successfully before saving a layout for use. Grid and StackPanel determine child positions through layout; free positioning applies to Canvas children. Designer saves layouts, while C++ supplies application callbacks.
 
 <!-- LUMA:DESIGNER:BEGIN -->
-**0/6 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](images/capture-result.json).
+**0/6 native captures available.** Images include usage annotations. Remaining entries require capture; see [the capture record](Images/capture-result.json).
 <!-- LUMA:DESIGNER:END -->
 
 [Read the complete Designer guide →](docs/DESIGNER_GUIDE_EN.md)
 
 ## 🏗 Project layout
 
-![LumaUI architecture from application and XAML to Win32 rendering](images/diagrams/runtime-stack.svg)
+![LumaUI architecture from application and XAML to Win32 rendering](Images/diagrams/runtime-stack.svg)
 
 | Directory | Contents |
 |---|---|
@@ -227,7 +227,7 @@ LumaDesigner combines a toolbox, design surface, structure tree, property list a
 | `LumaDesigner/` | Visual layout editor |
 | `Examples/LumaDemo/` | Control gallery and interactive examples |
 | `Examples/HelloLuma/` | Minimal source example |
-| `images/` | Branding, diagrams, theme/Glass/component/Designer captures and capture catalog |
+| `Images/` | Branding, diagrams, theme/Glass/component/Designer captures and capture catalog |
 | `docs/` | Guides, API references, resources, releases and verification records |
 | `Tools/`, `Tests/` | Resource, build, screenshot and targeted regression tools |
 
@@ -255,7 +255,7 @@ The script builds and launches the Demo, captures the catalog entries, and adds 
 ### Verification status
 
 <!-- LUMA:CAPTURE_STATUS:BEGIN -->
-**Windows runtime screenshots are pending.** This documentation was prepared on Linux; no Windows SDK / MSVC build or native screenshot capture was performed here. SVG assets are branding and explanatory diagrams. [Capture status](images/capture-result.json).
+**Windows runtime screenshots are pending.** This documentation was prepared on Linux; no Windows SDK / MSVC build or native screenshot capture was performed here. SVG assets are branding and explanatory diagrams. [Capture status](Images/capture-result.json).
 <!-- LUMA:CAPTURE_STATUS:END -->
 
 See [v1.20.29 verification](docs/VERIFICATION_V12029.md) for the checks actually executed. Portable behavior/syntax checks do not establish a Windows build, GUI run or native screenshot-tool execution.
@@ -276,6 +276,6 @@ If LumaUI has been useful to you, consider buying the author a coffee to support
 
 | WeChat Pay | PayPal |
 |:---:|:---:|
-| <a href="images/donate/wechat-qr.webp"><img src="images/donate/wechat-qr.webp" alt="WeChat Pay donation QR code" width="260"></a> | <a href="images/donate/paypal-qr.webp"><img src="images/donate/paypal-qr.webp" alt="PayPal donation QR code" width="260"></a> |
+| <a href="Images/donate/wechat-qr.webp"><img src="Images/donate/wechat-qr.webp" alt="WeChat Pay donation QR code" width="260"></a> | <a href="Images/donate/paypal-qr.webp"><img src="Images/donate/paypal-qr.webp" alt="PayPal donation QR code" width="260"></a> |
 
 Click a QR code to view the original image.
