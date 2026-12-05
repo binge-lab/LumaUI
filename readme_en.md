@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/branding/lumaui-banner-en.svg" alt="LumaUI: native Windows interfaces with C++ and XAML" width="100%">
+  <img src="./images/branding/lumaui-banner-en.svg" alt="LumaUI: native Windows interfaces with C++ and XAML" width="100%">
 </p>
 
 <h1 align="center">LumaUI</h1>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/branding/lumaui-banner-zh.svg" alt="LumaUI：用 C++ 与 XAML 构建 Windows 桌面界面" width="100%">
+  <img src="./images/branding/lumaui-banner-zh.svg" alt="LumaUI：用 C++ 与 XAML 构建 Windows 桌面界面" width="100%">
 </p>
 
 <h1 align="center">LumaUI</h1>
