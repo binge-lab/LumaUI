@@ -292,13 +292,13 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### ComboBox
 
-<img src="./Images/Combobox.png" />
+<img src="./Images/ComboBox.png" />
 
 #### ListView
 
-<img src="./Images/listview-1.png" />
-<img src="./Images/listview-2.png" />
-<img src="./Images/listview-3.png" />
+<img src="./Images/ListView-1.png" />
+<img src="./Images/ListView-2.png" />
+<img src="./Images/ListView-3.png" />
 
 #### Badge
 
@@ -306,7 +306,7 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 #### TreeView
 
-<img src="./Images/Treeview.png" />
+<img src="./Images/TreeView.png" />
 
 #### Slider
 
@@ -370,7 +370,7 @@ LumaDesigner 将工具箱、画布、结构树、属性列表和 XAML 编辑器�
 
 ## 许可证
 
-当前源码包尚未提供统一的 `LICENSE`。使用和分发授权以维护者补充的许可为准；本 README 不替源码及第三方资源指定许可证。
+使用和分发授权以维护者补充的许可为准 [许可说明](docs/License.txt)
 
 ## ☕ 支持与打赏
 
